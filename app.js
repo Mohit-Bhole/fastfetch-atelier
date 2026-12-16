@@ -11,7 +11,7 @@
     DENSITY: "ff_density",
   };
 
-  const DEFAULT_REPO = "VedantBakre/FastFetch";
+  const DEFAULT_REPO = "Mohit-Bhole/fastfetch-stickers";
   const DEFAULT_BRANCH = "main";
   const ALLOWED_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
 
@@ -136,8 +136,8 @@
     el.repoSubtitle.textContent = `${state.repo} · Images/`;
     el.syncBtnLabel.textContent = state.token ? "GitHub Connected" : "GitHub Sync";
     el.uploadModeText.innerHTML = state.token
-      ? `Connected to <strong>${state.repo}</strong> (${state.branch}). Uploading will commit directly to <code>Images/</code>.`
-      : `No GitHub token connected. Stickers added here will preview in your current session—connect <strong>GitHub Sync</strong> to commit directly to <code>Images/</code>.`;
+      ? `Connected to <strong>${state.repo}</strong> (${state.branch}). Collaborators with write access can commit directly to <code>Images/</code>.`
+      : `<strong>Collaborator access required:</strong> Connect a GitHub token with write access in <strong>GitHub Sync</strong> to upload directly to <code>Images/</code>, or add here for local session preview only.`;
   }
 
   async function loadStickers() {

@@ -1,23 +1,139 @@
-# FastFetch Stickers
+<h1 align="center">FastFetch Stickers</h1>
 
-A Material 3 sticker gallery for previewing, downloading, and managing stickers in `Images/`.
+<p align="center">
+  A curated collection of transparent PNG stickers for Fastfetch terminal logos,<br>
+  with a searchable Material 3 gallery, terminal mockup preview, and collaborator upload support.
+</p>
+
+<p align="center">
+  <a href="https://mohit-bhole.github.io/fastfetch-stickers/">
+    <img src="https://img.shields.io/badge/EXPLORE%20GALLERY-6750A4?style=for-the-badge&logo=githubpages&logoColor=white" alt="Explore the gallery">
+  </a>
+</p>
+
+<p align="center">
+  <a href="#preview">Preview</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#use-the-stickers">Use the stickers</a> ·
+  <a href="#adding-stickers">Adding stickers</a> ·
+  <a href="#run-the-gallery-locally">Run locally</a> ·
+  <a href="#project-structure">Structure</a>
+</p>
+
+## Preview
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="Images/frieren.png" alt="Frieren" height="180"></td>
+    <td width="33%" align="center"><img src="Images/Kitagawa%20San.png" alt="Kitagawa San" height="180"></td>
+    <td width="33%" align="center"><img src="Images/2B.png" alt="2B" height="180"></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img src="Images/Alya.png" alt="Alya" height="180"></td>
+    <td width="33%" align="center"><img src="Images/Batman.png" alt="Batman" height="180"></td>
+    <td width="33%" align="center"><img src="Images/Emilia.png" alt="Emilia" height="180"></td>
+  </tr>
+</table>
+
+<p align="center">
+  <b><a href="https://mohit-bhole.github.io/fastfetch-stickers/">Browse the full collection in the gallery →</a></b>
+</p>
 
 ## Features
-- **Material 3 UI** with light/dark mode and 5 dynamic color themes
-- **Instant search, sort & favorites** + Compact / Comfortable / Large grid density
-- **Lightbox preview** with Checkerboard, Dark, Light, and **Fastfetch Terminal Mockup** backgrounds
-- **Fastfetch config snippet** generator & one-click copy
-- **Single & batch ZIP download** (zero-dependency client-side ZIP)
-- **Add Sticker** directly to `Images/` via GitHub Sync (using a fine-grained PAT with `Contents: Read and write`), or preview locally
 
-## How `Images/` Sync Works
-- [stickers.json](stickers.json) lists all stickers in `Images/` and is automatically updated by [.github/workflows/update-manifest.yml](.github/workflows/update-manifest.yml) whenever `Images/` changes on `main`.
-- You can also regenerate it locally anytime:
-  ```bash
-  python3 scripts/generate_manifest.py
-  ```
+- **Material 3 Design System**: Dark/light mode and 5 dynamic color seed themes (Violet, Blue, Teal, Rose, Amber)
+- **Live Search, Sort & Filters**: Search by filename, filter by Favorites or Active sticker, and sort by name or file size
+- **Adjustable Grid Density**: Switch between Compact, Comfortable, and Large card layouts
+- **Lightbox Preview & Terminal Mockup**: Inspect stickers over Checkerboard, Dark, Light, or a **Fastfetch Terminal Mockup** background with pixel dimensions and keyboard navigation (`←` `→` `Esc`)
+- **Fastfetch Config Generator**: Copy a ready-to-paste `~/.config/fastfetch/config.jsonc` logo block for any sticker in one click
+- **Single & Batch ZIP Downloads**: Download individual PNGs, copy images directly to your clipboard, or multi-select stickers to download as a `.zip` bundle
+- **Collaborator Upload (`Images/`)**: Repository collaborators can connect a GitHub Personal Access Token in **GitHub Sync** to upload or delete stickers directly in `Images/` from the browser
 
-## Hosting on GitHub Pages
-1. Open **Settings → Pages** in `VedantBakre/FastFetch`.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**, branch **`main`**, folder **`/ (root)`**.
-3. Save—GitHub Pages will serve `index.html` and `Images/`.
+## Use the stickers
+
+The `Images/` directory holds all original PNG stickers (51 stickers, including `active.png` symlinked to the active sticker). Clone the repository and point Fastfetch to `Images/`:
+
+```sh
+git clone https://github.com/Mohit-Bhole/fastfetch-stickers.git ~/.config/fastfetch/stickers
+```
+
+Then reference any sticker in `~/.config/fastfetch/config.jsonc`:
+
+```jsonc
+{
+  "logo": {
+    "type": "kitty-direct",
+    "source": "~/.config/fastfetch/stickers/Images/Kitagawa San.png",
+    "width": 28,
+    "height": 14
+  }
+}
+```
+
+Or use the `active.png` symlink and switch it anytime:
+
+```sh
+ln -sf "frieren.png" ~/.config/fastfetch/stickers/Images/active.png
+```
+
+## Adding stickers
+
+> [!IMPORTANT]
+> **Collaborator access is required** to add or remove stickers in `Images/`.
+
+### Option 1: Directly from the Web Gallery (Collaborators)
+1. Click **GitHub Sync** in the top bar.
+2. Enter a fine-grained GitHub Personal Access Token with **Contents: Read and write** permission for `Mohit-Bhole/fastfetch-stickers` (stored only in your browser's `localStorage`).
+3. Click the **Add Sticker** button, drop your image(s), optionally resize/convert to PNG (`max 1024px`), and upload directly to `Images/`.
+
+### Option 2: Via Git (Collaborators)
+1. Place your image in `Images/` (PNG, WebP, JPG, GIF, or SVG).
+2. Commit and push to `main`.
+
+A GitHub Actions workflow (`.github/workflows/update-manifest.yml`) automatically runs `scripts/generate_manifest.py` to rebuild `stickers.json` whenever `Images/` changes on `main`.
+
+## Run the gallery locally
+
+No build step or Node.js dependencies required—just serve the root directory with any static HTTP server:
+
+```sh
+git clone https://github.com/Mohit-Bhole/fastfetch-stickers.git
+cd fastfetch-stickers
+python3 -m http.server 8080
+```
+
+Then open `http://localhost:8080` in your browser. If you added files to `Images/` locally, regenerate the manifest with:
+
+```sh
+python3 scripts/generate_manifest.py
+```
+
+## Project structure
+
+```text
+fastfetch-stickers/
+├── .github/workflows/
+│   └── update-manifest.yml   auto-regenerates stickers.json on push
+├── scripts/
+│   └── generate_manifest.py  scans Images/ and builds stickers.json
+├── Images/                   sticker PNGs + active.png symlink
+├── index.html                Material 3 gallery markup & dialogs
+├── styles.css                Material 3 tokens, themes & responsive grid
+├── app.js                    gallery logic, ZIP builder & GitHub API sync
+├── stickers.json             generated sticker manifest
+└── README.md
+```
+
+## Tech stack
+
+| Technology | Purpose |
+| --- | --- |
+| HTML5 / CSS3 | Material 3 tonal surfaces, dynamic color seeds & responsive grid |
+| Vanilla JavaScript | Search, filters, lightbox, client-side ZIP builder & GitHub REST API sync |
+| Python 3 | Manifest generator (`scripts/generate_manifest.py`) |
+| GitHub Actions | Automated `stickers.json` updates on `Images/` changes |
+| GitHub Pages | Static hosting |
+
+## License and credits
+
+All stickers in `Images/` are collected from various artists and sources for personal terminal customization. All artwork remains the property of its respective creators, and this repository does not claim ownership of any image. If you are a rights holder and want an image credited or removed, please [open an issue](https://github.com/Mohit-Bhole/fastfetch-stickers/issues).
