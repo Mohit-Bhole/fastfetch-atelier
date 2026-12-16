@@ -78,7 +78,7 @@
 
 ## Use the stickers
 
-The `images/` directory holds all 53 original PNG stickers. Clone the repository and point Fastfetch to `images/`:
+The `images/` directory holds all 95 original PNG stickers (named `001.png`–`999.png`). Clone the repository and point Fastfetch to `images/`:
 
 ```sh
 git clone https://github.com/Mohit-Bhole/fastfetch-stickers.git ~/.config/fastfetch/stickers
@@ -152,9 +152,11 @@ fastfetch-stickers/
 | HTML5 / CSS3 | Material 3 tonal surfaces, dynamic color seeds & responsive grid |
 | Vanilla JavaScript | Search, filters, lightbox, client-side ZIP builder & GitHub REST API sync |
 | Python 3 | Manifest generator (`scripts/generate_manifest.py`) |
-| GitHub Actions | Automated `stickers.json` updates on `Images/` changes |
+| GitHub Actions | Automated `stickers.json` updates on `images/` changes |
 | GitHub Pages | Static hosting |
 
 ## License and credits
 
-All stickers in `Images/` are collected from various artists and sources for personal terminal customization. All artwork remains the property of its respective creators, and this repository does not claim ownership of any image. If you are a rights holder and want an image credited or removed, please [open an issue](https://github.com/Mohit-Bhole/fastfetch-stickers/issues).
+A large portion of the stickers in `images/` was sourced from [Maheswara660/fastfetch](https://github.com/Maheswara660/fastfetch/tree/main/images).
+
+All stickers in `images/` are collected from various artists and sources for personal terminal customization. All artwork remains the property of its respective creators, and this repository does not claim ownership of any image. If you are a rights holder and want an image credited or removed, please [open an issue](https://github.com/Mohit-Bhole/fastfetch-stickers/issues).
