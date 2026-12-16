@@ -1,7 +1,7 @@
 {
   "directory": "Images",
   "active": null,
-  "count": 54,
+  "count": 53,
   "stickers": [
     {
       "name": "001.png",
@@ -55,12 +55,6 @@
       "name": "022.png",
       "path": "Images/022.png",
       "size": 827346,
-      "active": false
-    },
-    {
-      "name": "025.png",
-      "path": "Images/025.png",
-      "size": 501810,
       "active": false
     },
     {
