@@ -22,6 +22,7 @@
 
 ## Preview
 
+<div align="center">
 <table>
   <tr>
     <td width="25%" align="center"><img src="Images/001.png" alt="001" height="150"></td>
@@ -48,6 +49,7 @@
     <td width="25%" align="center"><img src="Images/031.png" alt="031" height="150"></td>
   </tr>
 </table>
+</div>
 
 <p align="center">
   <b><a href="https://mohit-bhole.github.io/fastfetch-stickers/">Browse the full collection in the gallery →</a></b>
