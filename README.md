@@ -76,26 +76,49 @@
 - **Single & Batch ZIP Downloads**: Download individual PNGs, copy images directly to your clipboard, or multi-select stickers to download as a `.zip` bundle
 - **Collaborator Upload (`images/`)**: Repository collaborators can connect a GitHub Personal Access Token in **GitHub Sync** to upload or delete stickers directly in `images/` from the browser
 
-## Use the stickers
+## Use the stickers & Fastfetch config
 
-The `images/` directory holds all 95 original PNG stickers (named `001.png`–`999.png`). Clone the repository and point Fastfetch to `images/`:
+This repository includes the full Fastfetch configuration (`config.jsonc`, `startup.jsonc`), the sticker-cycling launcher (`launch.sh`), and all 95 PNG stickers in `images/` (named `001.png`–`999.png`).
+
+### Prerequisites
+- [`fastfetch`](https://github.com/fastfetch-cli/fastfetch) installed (`sudo pacman -S fastfetch` on Arch)
+- A **Nerd Font** (for the OS, kernel, WM, shell, and hardware icons)
+- A terminal supporting the **Kitty graphics protocol** (such as **Kitty**, **Ghostty**, or **WezTerm**)
+
+### Quick setup (recommended)
+Back up any existing Fastfetch config, then clone this repository directly into `~/.config/fastfetch`:
 
 ```sh
-git clone https://github.com/Mohit-Bhole/fastfetch-stickers.git ~/.config/fastfetch/stickers
+mv ~/.config/fastfetch ~/.config/fastfetch.bak 2>/dev/null || true
+git clone https://github.com/Mohit-Bhole/fastfetch-stickers.git ~/.config/fastfetch
+chmod +x ~/.config/fastfetch/launch.sh
 ```
 
-Then reference any sticker in `~/.config/fastfetch/config.jsonc`:
-
-```jsonc
-{
-  "logo": {
-    "type": "kitty-direct",
-    "source": "~/.config/fastfetch/stickers/images/001.png",
-    "width": 28,
-    "height": 14
+### Running Fastfetch
+- **Rotating sticker mode (`launch.sh`)**: Cycles through every image in `~/.config/fastfetch/images/` in alphabetical order, persists the current index in `~/.local/state/fastfetch/image_index`, and renders using `startup.jsonc`:
+  ```sh
+  ~/.config/fastfetch/launch.sh
+  ```
+- **Auto-run on shell startup**: Add this to your `~/.zshrc` or `~/.bashrc`:
+  ```sh
+  ~/.config/fastfetch/launch.sh
+  ```
+  Or create a convenient alias:
+  ```sh
+  alias ff="$HOME/.config/fastfetch/launch.sh"
+  ```
+- **Static single-sticker mode (`config.jsonc`)**: To pin a single sticker in `~/.config/fastfetch/config.jsonc`:
+  ```jsonc
+  {
+    "logo": {
+      "type": "kitty",
+      "source": "~/.config/fastfetch/images/001.png",
+      "width": 32,
+      "height": 17,
+      "preserveAspectRatio": true
+    }
   }
-}
-```
+  ```
 
 ## Adding stickers
 
@@ -138,6 +161,9 @@ fastfetch-stickers/
 ├── scripts/
 │   └── generate_manifest.py  scans images/ and builds stickers.json
 ├── images/                   sticker PNGs
+├── config.jsonc              default Fastfetch config
+├── startup.jsonc             startup config used by launch.sh
+├── launch.sh                 cycles through images/ on each run
 ├── index.html                Material 3 gallery markup & dialogs
 ├── styles.css                Material 3 tokens, themes & responsive grid
 ├── app.js                    gallery logic, ZIP builder & GitHub API sync
