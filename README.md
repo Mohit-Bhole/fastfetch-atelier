@@ -24,14 +24,28 @@
 
 <table>
   <tr>
-    <td width="33%" align="center"><img src="Images/frieren.png" alt="Frieren" height="180"></td>
-    <td width="33%" align="center"><img src="Images/Kitagawa%20San.png" alt="Kitagawa San" height="180"></td>
-    <td width="33%" align="center"><img src="Images/2B.png" alt="2B" height="180"></td>
+    <td width="25%" align="center"><img src="Images/001.png" alt="001" height="150"></td>
+    <td width="25%" align="center"><img src="Images/002.png" alt="002" height="150"></td>
+    <td width="25%" align="center"><img src="Images/009.png" alt="009" height="150"></td>
+    <td width="25%" align="center"><img src="Images/012.png" alt="012" height="150"></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><img src="Images/Alya.png" alt="Alya" height="180"></td>
-    <td width="33%" align="center"><img src="Images/Batman.png" alt="Batman" height="180"></td>
-    <td width="33%" align="center"><img src="Images/Emilia.png" alt="Emilia" height="180"></td>
+    <td width="25%" align="center"><img src="Images/014.png" alt="014" height="150"></td>
+    <td width="25%" align="center"><img src="Images/015.png" alt="015" height="150"></td>
+    <td width="25%" align="center"><img src="Images/016.png" alt="016" height="150"></td>
+    <td width="25%" align="center"><img src="Images/020.png" alt="020" height="150"></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center"><img src="Images/022.png" alt="022" height="150"></td>
+    <td width="25%" align="center"><img src="Images/025.png" alt="025" height="150"></td>
+    <td width="25%" align="center"><img src="Images/026.png" alt="026" height="150"></td>
+    <td width="25%" align="center"><img src="Images/027.png" alt="027" height="150"></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center"><img src="Images/028.png" alt="028" height="150"></td>
+    <td width="25%" align="center"><img src="Images/029.png" alt="029" height="150"></td>
+    <td width="25%" align="center"><img src="Images/030.png" alt="030" height="150"></td>
+    <td width="25%" align="center"><img src="Images/031.png" alt="031" height="150"></td>
   </tr>
 </table>
 
@@ -51,7 +65,7 @@
 
 ## Use the stickers
 
-The `Images/` directory holds all original PNG stickers (51 stickers, including `active.png` symlinked to the active sticker). Clone the repository and point Fastfetch to `Images/`:
+The `Images/` directory holds all 54 original PNG stickers. Clone the repository and point Fastfetch to `Images/`:
 
 ```sh
 git clone https://github.com/Mohit-Bhole/fastfetch-stickers.git ~/.config/fastfetch/stickers
@@ -63,17 +77,11 @@ Then reference any sticker in `~/.config/fastfetch/config.jsonc`:
 {
   "logo": {
     "type": "kitty-direct",
-    "source": "~/.config/fastfetch/stickers/Images/Kitagawa San.png",
+    "source": "~/.config/fastfetch/stickers/Images/001.png",
     "width": 28,
     "height": 14
   }
 }
-```
-
-Or use the `active.png` symlink and switch it anytime:
-
-```sh
-ln -sf "frieren.png" ~/.config/fastfetch/stickers/Images/active.png
 ```
 
 ## Adding stickers
