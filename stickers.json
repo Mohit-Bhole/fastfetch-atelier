@@ -1,323 +1,325 @@
 {
-  "directory": "Images",
+  "repo": "Mohit-Bhole/fastfetch-stickers",
+  "branch": "main",
+  "directory": "images",
   "active": null,
   "count": 53,
   "stickers": [
     {
       "name": "001.png",
-      "path": "Images/001.png",
+      "path": "images/001.png",
       "size": 1690834,
       "active": false
     },
     {
       "name": "002.png",
-      "path": "Images/002.png",
+      "path": "images/002.png",
       "size": 1316077,
       "active": false
     },
     {
       "name": "009.png",
-      "path": "Images/009.png",
+      "path": "images/009.png",
       "size": 1205989,
       "active": false
     },
     {
       "name": "012.png",
-      "path": "Images/012.png",
+      "path": "images/012.png",
       "size": 1286135,
       "active": false
     },
     {
       "name": "014.png",
-      "path": "Images/014.png",
+      "path": "images/014.png",
       "size": 1603051,
       "active": false
     },
     {
       "name": "015.png",
-      "path": "Images/015.png",
+      "path": "images/015.png",
       "size": 81939,
       "active": false
     },
     {
       "name": "016.png",
-      "path": "Images/016.png",
+      "path": "images/016.png",
       "size": 316898,
       "active": false
     },
     {
       "name": "020.png",
-      "path": "Images/020.png",
+      "path": "images/020.png",
       "size": 3999718,
       "active": false
     },
     {
       "name": "022.png",
-      "path": "Images/022.png",
+      "path": "images/022.png",
       "size": 827346,
       "active": false
     },
     {
       "name": "026.png",
-      "path": "Images/026.png",
+      "path": "images/026.png",
       "size": 1615778,
       "active": false
     },
     {
       "name": "027.png",
-      "path": "Images/027.png",
+      "path": "images/027.png",
       "size": 572962,
       "active": false
     },
     {
       "name": "028.png",
-      "path": "Images/028.png",
+      "path": "images/028.png",
       "size": 7609381,
       "active": false
     },
     {
       "name": "029.png",
-      "path": "Images/029.png",
+      "path": "images/029.png",
       "size": 941926,
       "active": false
     },
     {
       "name": "030.png",
-      "path": "Images/030.png",
+      "path": "images/030.png",
       "size": 866153,
       "active": false
     },
     {
       "name": "031.png",
-      "path": "Images/031.png",
+      "path": "images/031.png",
       "size": 801164,
       "active": false
     },
     {
       "name": "032.png",
-      "path": "Images/032.png",
+      "path": "images/032.png",
       "size": 2223222,
       "active": false
     },
     {
       "name": "033.png",
-      "path": "Images/033.png",
+      "path": "images/033.png",
       "size": 9714632,
       "active": false
     },
     {
       "name": "034.png",
-      "path": "Images/034.png",
+      "path": "images/034.png",
       "size": 595025,
       "active": false
     },
     {
       "name": "036.png",
-      "path": "Images/036.png",
+      "path": "images/036.png",
       "size": 457906,
       "active": false
     },
     {
       "name": "037.png",
-      "path": "Images/037.png",
+      "path": "images/037.png",
       "size": 1083172,
       "active": false
     },
     {
       "name": "038.png",
-      "path": "Images/038.png",
+      "path": "images/038.png",
       "size": 853040,
       "active": false
     },
     {
       "name": "039.png",
-      "path": "Images/039.png",
+      "path": "images/039.png",
       "size": 1619427,
       "active": false
     },
     {
       "name": "040.png",
-      "path": "Images/040.png",
+      "path": "images/040.png",
       "size": 797214,
       "active": false
     },
     {
       "name": "041.png",
-      "path": "Images/041.png",
+      "path": "images/041.png",
       "size": 606640,
       "active": false
     },
     {
       "name": "043.png",
-      "path": "Images/043.png",
+      "path": "images/043.png",
       "size": 1290109,
       "active": false
     },
     {
       "name": "044.png",
-      "path": "Images/044.png",
+      "path": "images/044.png",
       "size": 1264035,
       "active": false
     },
     {
       "name": "049.png",
-      "path": "Images/049.png",
+      "path": "images/049.png",
       "size": 1712437,
       "active": false
     },
     {
       "name": "050.png",
-      "path": "Images/050.png",
+      "path": "images/050.png",
       "size": 123382,
       "active": false
     },
     {
       "name": "051.png",
-      "path": "Images/051.png",
+      "path": "images/051.png",
       "size": 222432,
       "active": false
     },
     {
       "name": "058.png",
-      "path": "Images/058.png",
+      "path": "images/058.png",
       "size": 129867,
       "active": false
     },
     {
       "name": "059.png",
-      "path": "Images/059.png",
+      "path": "images/059.png",
       "size": 340976,
       "active": false
     },
     {
       "name": "061.png",
-      "path": "Images/061.png",
+      "path": "images/061.png",
       "size": 191685,
       "active": false
     },
     {
       "name": "071.png",
-      "path": "Images/071.png",
+      "path": "images/071.png",
       "size": 295441,
       "active": false
     },
     {
       "name": "077.png",
-      "path": "Images/077.png",
+      "path": "images/077.png",
       "size": 1304557,
       "active": false
     },
     {
       "name": "082.png",
-      "path": "Images/082.png",
+      "path": "images/082.png",
       "size": 179547,
       "active": false
     },
     {
       "name": "093.png",
-      "path": "Images/093.png",
+      "path": "images/093.png",
       "size": 451762,
       "active": false
     },
     {
       "name": "101.png",
-      "path": "Images/101.png",
+      "path": "images/101.png",
       "size": 315354,
       "active": false
     },
     {
       "name": "105.png",
-      "path": "Images/105.png",
+      "path": "images/105.png",
       "size": 625044,
       "active": false
     },
     {
       "name": "108.png",
-      "path": "Images/108.png",
+      "path": "images/108.png",
       "size": 1822279,
       "active": false
     },
     {
       "name": "109.png",
-      "path": "Images/109.png",
+      "path": "images/109.png",
       "size": 1145324,
       "active": false
     },
     {
       "name": "112.png",
-      "path": "Images/112.png",
+      "path": "images/112.png",
       "size": 583842,
       "active": false
     },
     {
       "name": "116.png",
-      "path": "Images/116.png",
+      "path": "images/116.png",
       "size": 125917,
       "active": false
     },
     {
       "name": "120.png",
-      "path": "Images/120.png",
+      "path": "images/120.png",
       "size": 232757,
       "active": false
     },
     {
       "name": "135.png",
-      "path": "Images/135.png",
+      "path": "images/135.png",
       "size": 1896262,
       "active": false
     },
     {
       "name": "140.png",
-      "path": "Images/140.png",
+      "path": "images/140.png",
       "size": 775999,
       "active": false
     },
     {
       "name": "150.png",
-      "path": "Images/150.png",
+      "path": "images/150.png",
       "size": 173813,
       "active": false
     },
     {
       "name": "155.png",
-      "path": "Images/155.png",
+      "path": "images/155.png",
       "size": 1530211,
       "active": false
     },
     {
       "name": "156.png",
-      "path": "Images/156.png",
+      "path": "images/156.png",
       "size": 444402,
       "active": false
     },
     {
       "name": "192.png",
-      "path": "Images/192.png",
+      "path": "images/192.png",
       "size": 1024567,
       "active": false
     },
     {
       "name": "198.png",
-      "path": "Images/198.png",
+      "path": "images/198.png",
       "size": 147328,
       "active": false
     },
     {
       "name": "205.png",
-      "path": "Images/205.png",
+      "path": "images/205.png",
       "size": 518800,
       "active": false
     },
     {
       "name": "206.png",
-      "path": "Images/206.png",
+      "path": "images/206.png",
       "size": 476449,
       "active": false
     },
     {
       "name": "210.png",
-      "path": "Images/210.png",
+      "path": "images/210.png",
       "size": 366062,
       "active": false
     }

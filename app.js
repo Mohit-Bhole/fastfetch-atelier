@@ -11,9 +11,17 @@
     DENSITY: "ff_density",
   };
 
-  const DEFAULT_REPO = "Mohit-Bhole/fastfetch-stickers";
-  const DEFAULT_BRANCH = "main";
   const ALLOWED_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
+
+  function detectRepoFromLocation() {
+    const { hostname, pathname } = window.location;
+    if (hostname.endsWith(".github.io")) {
+      const owner = hostname.replace(/\.github\.io$/, "");
+      const repoName = pathname.split("/").filter(Boolean)[0];
+      if (owner && repoName) return `${owner}/${repoName}`;
+    }
+    return "";
+  }
 
   const state = {
     stickers: [],
@@ -27,8 +35,9 @@
     density: localStorage.getItem(STORAGE.DENSITY) || "comfortable",
     previewIndex: -1,
     uploadQueue: [],
-    repo: localStorage.getItem(STORAGE.REPO) || DEFAULT_REPO,
-    branch: localStorage.getItem(STORAGE.BRANCH) || DEFAULT_BRANCH,
+    imagesDir: "images",
+    repo: localStorage.getItem(STORAGE.REPO) || detectRepoFromLocation(),
+    branch: localStorage.getItem(STORAGE.BRANCH) || "main",
     token: localStorage.getItem(STORAGE.TOKEN) || "",
   };
 
@@ -105,7 +114,7 @@
   }
 
   function encodeImagePath(name) {
-    return `Images/${encodeURIComponent(name)}`;
+    return `${state.imagesDir}/${encodeURIComponent(name)}`;
   }
 
   function applyTheme(theme, seed) {
@@ -133,21 +142,41 @@
   }
 
   function updateSyncUI() {
-    el.repoSubtitle.textContent = `${state.repo} · Images/`;
+    const repoLabel = state.repo || "Local repository";
+    el.repoSubtitle.textContent = `${repoLabel} · ${state.imagesDir}/`;
     el.syncBtnLabel.textContent = state.token ? "GitHub Connected" : "GitHub Sync";
+    $("addDialogTitle").textContent = `Add Sticker to ${state.imagesDir}/`;
+    $("uploadFilenameLabel").textContent = `Filename in ${state.imagesDir}/`;
     el.uploadModeText.innerHTML = state.token
-      ? `Connected to <strong>${state.repo}</strong> (${state.branch}). Collaborators with write access can commit directly to <code>Images/</code>.`
-      : `<strong>Collaborator access required:</strong> Connect a GitHub token with write access in <strong>GitHub Sync</strong> to upload directly to <code>Images/</code>, or add here for local session preview only.`;
+      ? `Connected to <strong>${state.repo}</strong> (${state.branch}). Collaborators with write access can commit directly to <code>${state.imagesDir}/</code>.`
+      : `<strong>Collaborator access required:</strong> Connect a GitHub token with write access in <strong>GitHub Sync</strong> to upload directly to <code>${state.imagesDir}/</code>, or add here for local session preview only.`;
+  }
+
+  async function fetchManifest() {
+    try {
+      const res = await fetch(`./stickers.json?t=${Date.now()}`);
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
   }
 
   async function loadStickers() {
     el.status.classList.add("hidden");
-    let loaded = [];
+    const manifest = await fetchManifest();
+    if (manifest) {
+      if (manifest.directory) state.imagesDir = manifest.directory;
+      if (!localStorage.getItem(STORAGE.REPO) && !state.repo && manifest.repo) state.repo = manifest.repo;
+      if (!localStorage.getItem(STORAGE.BRANCH) && manifest.branch) state.branch = manifest.branch;
+      updateSyncUI();
+    }
 
-    if (state.token) {
+    let loaded = [];
+    if (state.token && state.repo) {
       try {
         const res = await fetch(
-          `https://api.github.com/repos/${state.repo}/contents/Images?ref=${encodeURIComponent(state.branch)}`,
+          `https://api.github.com/repos/${state.repo}/contents/${encodeURIComponent(state.imagesDir)}?ref=${encodeURIComponent(state.branch)}`,
           {
             headers: {
               Authorization: `Bearer ${state.token}`,
@@ -157,12 +186,12 @@
         );
         if (!res.ok) throw new Error(`GitHub API ${res.status}`);
         const items = await res.json();
-        const activeName = await fetchActiveTargetFromManifest();
+        const activeName = manifest?.active || null;
         loaded = items
           .filter((item) => item.type === "file" && ALLOWED_EXT.test(item.name) && item.name !== "active.png")
           .map((item) => ({
             name: item.name,
-            path: `Images/${item.name}`,
+            path: `${state.imagesDir}/${item.name}`,
             url: item.download_url || encodeImagePath(item.name),
             size: item.size,
             sha: item.sha,
@@ -175,34 +204,20 @@
     }
 
     if (loaded.length === 0) {
-      try {
-        const res = await fetch(`./stickers.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const manifest = await res.json();
+      if (manifest) {
         loaded = (manifest.stickers || []).map((s) => ({
           ...s,
           url: encodeImagePath(s.name),
           source: "manifest",
         }));
-      } catch (err) {
-        el.status.textContent = `Could not load stickers.json (${err.message}). If opening via file://, run a local server (e.g. python3 -m http.server).`;
+      } else {
+        el.status.textContent = `Could not load stickers.json. If opening via file://, run a local server (e.g. python3 -m http.server).`;
         el.status.classList.remove("hidden");
       }
     }
 
     state.stickers = loaded;
     applyFilters();
-  }
-
-  async function fetchActiveTargetFromManifest() {
-    try {
-      const res = await fetch(`./stickers.json?t=${Date.now()}`);
-      if (!res.ok) return null;
-      const m = await res.json();
-      return m.active || null;
-    } catch {
-      return null;
-    }
   }
 
   function applyFilters() {
@@ -421,11 +436,11 @@
   async function deleteCurrentFromRepo() {
     const s = state.filtered[state.previewIndex];
     if (!s || !state.token || !s.sha) return;
-    if (!confirm(`Delete "${s.name}" from ${state.repo}/Images?`)) return;
+    if (!confirm(`Delete "${s.name}" from ${state.repo}/${state.imagesDir}?`)) return;
 
     try {
       const res = await fetch(
-        `https://api.github.com/repos/${state.repo}/contents/Images/${encodeURIComponent(s.name)}`,
+        `https://api.github.com/repos/${state.repo}/contents/${encodeURIComponent(state.imagesDir)}/${encodeURIComponent(s.name)}`,
         {
           method: "DELETE",
           headers: {
@@ -466,8 +481,8 @@
     el.submitAddBtn.disabled = false;
     el.submitAddLabel.textContent = state.token
       ? valid.length > 1
-        ? `Upload ${valid.length} to Images/`
-        : "Upload to Images/"
+        ? `Upload ${valid.length} to ${state.imagesDir}/`
+        : `Upload to ${state.imagesDir}/`
       : "Add to Preview";
   }
 
@@ -519,8 +534,8 @@
         const rawName = i === 0 ? el.uploadFilename.value.trim() || file.name : file.name;
         const prepared = await prepareFileBytes(file, rawName, convertPng);
 
-        if (state.token) {
-          const apiUrl = `https://api.github.com/repos/${state.repo}/contents/Images/${encodeURIComponent(prepared.name)}`;
+        if (state.token && state.repo) {
+          const apiUrl = `https://api.github.com/repos/${state.repo}/contents/${encodeURIComponent(state.imagesDir)}/${encodeURIComponent(prepared.name)}`;
           let existingSha;
           const check = await fetch(`${apiUrl}?ref=${encodeURIComponent(state.branch)}`, {
             headers: { Authorization: `Bearer ${state.token}` },
@@ -553,7 +568,7 @@
           const localUrl = URL.createObjectURL(blob);
           state.stickers.unshift({
             name: prepared.name,
-            path: `Images/${prepared.name}`,
+            path: `${state.imagesDir}/${prepared.name}`,
             url: localUrl,
             size: prepared.size,
             active: false,
@@ -566,7 +581,7 @@
       state.uploadQueue = [];
       el.uploadPreviewWrap.classList.add("hidden");
       if (state.token) {
-        toast("Uploaded to Images/ on GitHub!");
+        toast(`Uploaded to ${state.imagesDir}/ on GitHub!`);
         await loadStickers();
       } else {
         toast("Added to local session preview");
@@ -794,8 +809,8 @@
     });
     $("closeSyncBtn").addEventListener("click", () => el.syncDialog.close());
     $("saveSyncBtn").addEventListener("click", async () => {
-      state.repo = el.repoInput.value.trim() || DEFAULT_REPO;
-      state.branch = el.branchInput.value.trim() || DEFAULT_BRANCH;
+      state.repo = el.repoInput.value.trim() || detectRepoFromLocation() || state.repo;
+      state.branch = el.branchInput.value.trim() || state.branch || "main";
       state.token = el.tokenInput.value.trim();
       localStorage.setItem(STORAGE.REPO, state.repo);
       localStorage.setItem(STORAGE.BRANCH, state.branch);

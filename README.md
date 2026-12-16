@@ -25,11 +25,11 @@
 <div align="center">
 <table>
   <tr>
-    <td width="20%" align="center"><img src="Images/001.png" alt="001" height="130"></td>
-    <td width="20%" align="center"><img src="Images/002.png" alt="002" height="130"></td>
-    <td width="20%" align="center"><img src="Images/009.png" alt="009" height="130"></td>
-    <td width="20%" align="center"><img src="Images/012.png" alt="012" height="130"></td>
-    <td width="20%" align="center"><img src="Images/014.png" alt="014" height="130"></td>
+    <td width="20%" align="center"><img src="images/001.png" alt="001" height="130"></td>
+    <td width="20%" align="center"><img src="images/002.png" alt="002" height="130"></td>
+    <td width="20%" align="center"><img src="images/009.png" alt="009" height="130"></td>
+    <td width="20%" align="center"><img src="images/012.png" alt="012" height="130"></td>
+    <td width="20%" align="center"><img src="images/014.png" alt="014" height="130"></td>
   </tr>
   <tr>
     <td width="20%" align="center"><img src="Images/015.png" alt="015" height="130"></td>
@@ -39,25 +39,25 @@
     <td width="20%" align="center"><img src="Images/Marin.png" alt="025" height="130"></td>
   </tr>
   <tr>
-    <td width="20%" align="center"><img src="Images/026.png" alt="026" height="130"></td>
-    <td width="20%" align="center"><img src="Images/027.png" alt="027" height="130"></td>
-    <td width="20%" align="center"><img src="Images/028.png" alt="028" height="130"></td>
-    <td width="20%" align="center"><img src="Images/029.png" alt="029" height="130"></td>
-    <td width="20%" align="center"><img src="Images/030.png" alt="030" height="130"></td>
+    <td width="20%" align="center"><img src="images/027.png" alt="027" height="130"></td>
+    <td width="20%" align="center"><img src="images/028.png" alt="028" height="130"></td>
+    <td width="20%" align="center"><img src="images/029.png" alt="029" height="130"></td>
+    <td width="20%" align="center"><img src="images/030.png" alt="030" height="130"></td>
+    <td width="20%" align="center"><img src="images/031.png" alt="031" height="130"></td>
   </tr>
   <tr>
-    <td width="20%" align="center"><img src="Images/031.png" alt="031" height="130"></td>
-    <td width="20%" align="center"><img src="Images/032.png" alt="032" height="130"></td>
-    <td width="20%" align="center"><img src="Images/033.png" alt="033" height="130"></td>
-    <td width="20%" align="center"><img src="Images/034.png" alt="034" height="130"></td>
-    <td width="20%" align="center"><img src="Images/036.png" alt="036" height="130"></td>
+    <td width="20%" align="center"><img src="images/032.png" alt="032" height="130"></td>
+    <td width="20%" align="center"><img src="images/033.png" alt="033" height="130"></td>
+    <td width="20%" align="center"><img src="images/034.png" alt="034" height="130"></td>
+    <td width="20%" align="center"><img src="images/036.png" alt="036" height="130"></td>
+    <td width="20%" align="center"><img src="images/037.png" alt="037" height="130"></td>
   </tr>
   <tr>
-    <td width="20%" align="center"><img src="Images/037.png" alt="037" height="130"></td>
-    <td width="20%" align="center"><img src="Images/038.png" alt="038" height="130"></td>
-    <td width="20%" align="center"><img src="Images/039.png" alt="039" height="130"></td>
-    <td width="20%" align="center"><img src="Images/040.png" alt="040" height="130"></td>
-    <td width="20%" align="center"><img src="Images/041.png" alt="041" height="130"></td>
+    <td width="20%" align="center"><img src="images/038.png" alt="038" height="130"></td>
+    <td width="20%" align="center"><img src="images/039.png" alt="039" height="130"></td>
+    <td width="20%" align="center"><img src="images/040.png" alt="040" height="130"></td>
+    <td width="20%" align="center"><img src="images/041.png" alt="041" height="130"></td>
+    <td width="20%" align="center"><img src="images/043.png" alt="043" height="130"></td>
   </tr>
 </table>
 </div>
@@ -74,11 +74,11 @@
 - **Lightbox Preview & Terminal Mockup**: Inspect stickers over Checkerboard, Dark, Light, or a **Fastfetch Terminal Mockup** background with pixel dimensions and keyboard navigation (`←` `→` `Esc`)
 - **Fastfetch Config Generator**: Copy a ready-to-paste `~/.config/fastfetch/config.jsonc` logo block for any sticker in one click
 - **Single & Batch ZIP Downloads**: Download individual PNGs, copy images directly to your clipboard, or multi-select stickers to download as a `.zip` bundle
-- **Collaborator Upload (`Images/`)**: Repository collaborators can connect a GitHub Personal Access Token in **GitHub Sync** to upload or delete stickers directly in `Images/` from the browser
+- **Collaborator Upload (`images/`)**: Repository collaborators can connect a GitHub Personal Access Token in **GitHub Sync** to upload or delete stickers directly in `images/` from the browser
 
 ## Use the stickers
 
-The `Images/` directory holds all 54 original PNG stickers. Clone the repository and point Fastfetch to `Images/`:
+The `images/` directory holds all 53 original PNG stickers. Clone the repository and point Fastfetch to `images/`:
 
 ```sh
 git clone https://github.com/Mohit-Bhole/fastfetch-stickers.git ~/.config/fastfetch/stickers
@@ -90,7 +90,7 @@ Then reference any sticker in `~/.config/fastfetch/config.jsonc`:
 {
   "logo": {
     "type": "kitty-direct",
-    "source": "~/.config/fastfetch/stickers/Images/001.png",
+    "source": "~/.config/fastfetch/stickers/images/001.png",
     "width": 28,
     "height": 14
   }
@@ -100,18 +100,18 @@ Then reference any sticker in `~/.config/fastfetch/config.jsonc`:
 ## Adding stickers
 
 > [!IMPORTANT]
-> **Collaborator access is required** to add or remove stickers in `Images/`.
+> **Collaborator access is required** to add or remove stickers in `images/`.
 
 ### Option 1: Directly from the Web Gallery (Collaborators)
 1. Click **GitHub Sync** in the top bar.
 2. Enter a fine-grained GitHub Personal Access Token with **Contents: Read and write** permission for `Mohit-Bhole/fastfetch-stickers` (stored only in your browser's `localStorage`).
-3. Click the **Add Sticker** button, drop your image(s), optionally resize/convert to PNG (`max 1024px`), and upload directly to `Images/`.
+3. Click the **Add Sticker** button, drop your image(s), optionally resize/convert to PNG (`max 1024px`), and upload directly to `images/`.
 
 ### Option 2: Via Git (Collaborators)
-1. Place your image in `Images/` (PNG, WebP, JPG, GIF, or SVG).
+1. Place your image in `images/` (PNG, WebP, JPG, GIF, or SVG).
 2. Commit and push to `main`.
 
-A GitHub Actions workflow (`.github/workflows/update-manifest.yml`) automatically runs `scripts/generate_manifest.py` to rebuild `stickers.json` whenever `Images/` changes on `main`.
+A GitHub Actions workflow (`.github/workflows/update-manifest.yml`) automatically runs `scripts/generate_manifest.py --update-readme` to rebuild `stickers.json` and sync the 5×5 preview table whenever `images/` changes on `main`.
 
 ## Run the gallery locally
 
@@ -123,10 +123,10 @@ cd fastfetch-stickers
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080` in your browser. If you added files to `Images/` locally, regenerate the manifest with:
+Then open `http://localhost:8080` in your browser. If you added files to `images/` locally, regenerate the manifest with:
 
 ```sh
-python3 scripts/generate_manifest.py
+python3 scripts/generate_manifest.py --update-readme
 ```
 
 ## Project structure
@@ -134,10 +134,10 @@ python3 scripts/generate_manifest.py
 ```text
 fastfetch-stickers/
 ├── .github/workflows/
-│   └── update-manifest.yml   auto-regenerates stickers.json on push
+│   └── update-manifest.yml   auto-regenerates stickers.json & README preview
 ├── scripts/
-│   └── generate_manifest.py  scans Images/ and builds stickers.json
-├── Images/                   sticker PNGs + active.png symlink
+│   └── generate_manifest.py  scans images/ and builds stickers.json
+├── images/                   sticker PNGs
 ├── index.html                Material 3 gallery markup & dialogs
 ├── styles.css                Material 3 tokens, themes & responsive grid
 ├── app.js                    gallery logic, ZIP builder & GitHub API sync

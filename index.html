@@ -20,7 +20,7 @@
         </div>
         <div class="brand-text">
           <h1>FastFetch Stickers</h1>
-          <span class="subtitle" id="repoSubtitle">Mohit-Bhole/fastfetch-stickers · Images/</span>
+          <span class="subtitle" id="repoSubtitle">Loading repository...</span>
         </div>
       </div>
 
@@ -228,7 +228,7 @@
   <!-- Add Sticker Modal -->
   <dialog id="addDialog" class="m3-dialog small-dialog">
     <div class="dialog-header">
-      <h2>Add Sticker to Images/</h2>
+      <h2 id="addDialogTitle">Add Sticker</h2>
       <button id="closeAddBtn" class="icon-btn" aria-label="Close">
         <span class="material-symbols-rounded">close</span>
       </button>
@@ -247,7 +247,7 @@
           <img id="uploadThumb" src="" alt="Preview" />
           <div class="upload-fields">
             <label class="m3-field">
-              <span>Filename in Images/</span>
+              <span id="uploadFilenameLabel">Filename</span>
               <input id="uploadFilename" type="text" placeholder="my-sticker.png" />
             </label>
             <label class="m3-checkbox">
@@ -285,17 +285,17 @@
 
     <div class="dialog-body">
       <p class="muted-note">
-        GitHub Pages is static, so uploading directly to <code>Images/</code> or fetching uncommitted files live requires a GitHub Personal Access Token (stored only in your browser's <code>localStorage</code>).
+        GitHub Pages is static, so uploading directly to the sticker directory or fetching uncommitted files live requires a GitHub Personal Access Token (stored only in your browser's <code>localStorage</code>).
       </p>
 
       <label class="m3-field">
         <span>Repository (owner/repo)</span>
-        <input id="repoInput" type="text" value="Mohit-Bhole/fastfetch-stickers" />
+        <input id="repoInput" type="text" placeholder="owner/repo" />
       </label>
 
       <label class="m3-field">
         <span>Branch</span>
-        <input id="branchInput" type="text" value="main" />
+        <input id="branchInput" type="text" placeholder="main" />
       </label>
 
       <label class="m3-field">
@@ -305,7 +305,7 @@
 
       <div class="info-callout">
         <span class="material-symbols-rounded">key</span>
-        <div><strong>Collaborator access required:</strong> Only repository collaborators with write permission can upload or delete stickers in <code>Images/</code>. Create a fine-grained PAT with <strong>Contents: Read and write</strong> access to <code>Mohit-Bhole/fastfetch-stickers</code>.</div>
+        <div><strong>Collaborator access required:</strong> Only repository collaborators with write permission can upload or delete stickers. Create a fine-grained PAT with <strong>Contents: Read and write</strong> access to this repository.</div>
       </div>
     </div>
 
