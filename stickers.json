@@ -1,0 +1,313 @@
+{
+  "directory": "Images",
+  "active": "Kitagawa San.png",
+  "count": 51,
+  "stickers": [
+    {
+      "name": "2B.png",
+      "path": "Images/2B.png",
+      "size": 198276,
+      "active": false
+    },
+    {
+      "name": "A2.png",
+      "path": "Images/A2.png",
+      "size": 166144,
+      "active": false
+    },
+    {
+      "name": "akane.png",
+      "path": "Images/akane.png",
+      "size": 274430,
+      "active": false
+    },
+    {
+      "name": "Alya 2.png",
+      "path": "Images/Alya 2.png",
+      "size": 396584,
+      "active": false
+    },
+    {
+      "name": "Alya.png",
+      "path": "Images/Alya.png",
+      "size": 257558,
+      "active": false
+    },
+    {
+      "name": "Batman.png",
+      "path": "Images/Batman.png",
+      "size": 836025,
+      "active": false
+    },
+    {
+      "name": "Emilia.png",
+      "path": "Images/Emilia.png",
+      "size": 817703,
+      "active": false
+    },
+    {
+      "name": "eto.png",
+      "path": "Images/eto.png",
+      "size": 1167884,
+      "active": false
+    },
+    {
+      "name": "Firefly (1).png",
+      "path": "Images/Firefly (1).png",
+      "size": 630511,
+      "active": false
+    },
+    {
+      "name": "Firefly (2).png",
+      "path": "Images/Firefly (2).png",
+      "size": 544894,
+      "active": false
+    },
+    {
+      "name": "Firefly (3).png",
+      "path": "Images/Firefly (3).png",
+      "size": 504597,
+      "active": false
+    },
+    {
+      "name": "frieren.png",
+      "path": "Images/frieren.png",
+      "size": 330774,
+      "active": false
+    },
+    {
+      "name": "Futaba.png",
+      "path": "Images/Futaba.png",
+      "size": 269317,
+      "active": false
+    },
+    {
+      "name": "hina.png",
+      "path": "Images/hina.png",
+      "size": 280846,
+      "active": false
+    },
+    {
+      "name": "ichika.png",
+      "path": "Images/ichika.png",
+      "size": 228069,
+      "active": false
+    },
+    {
+      "name": "kaguya.png",
+      "path": "Images/kaguya.png",
+      "size": 160772,
+      "active": false
+    },
+    {
+      "name": "Kitagawa San.png",
+      "path": "Images/Kitagawa San.png",
+      "size": 165306,
+      "active": true
+    },
+    {
+      "name": "kitagawa.png",
+      "path": "Images/kitagawa.png",
+      "size": 214249,
+      "active": false
+    },
+    {
+      "name": "kitagawa2.png",
+      "path": "Images/kitagawa2.png",
+      "size": 248554,
+      "active": false
+    },
+    {
+      "name": "komi.png",
+      "path": "Images/komi.png",
+      "size": 228147,
+      "active": false
+    },
+    {
+      "name": "Lucy 2.png",
+      "path": "Images/Lucy 2.png",
+      "size": 473868,
+      "active": false
+    },
+    {
+      "name": "Lucy 3.png",
+      "path": "Images/Lucy 3.png",
+      "size": 791317,
+      "active": false
+    },
+    {
+      "name": "Lucy.png",
+      "path": "Images/Lucy.png",
+      "size": 4028619,
+      "active": false
+    },
+    {
+      "name": "Mai 2.png",
+      "path": "Images/Mai 2.png",
+      "size": 3259359,
+      "active": false
+    },
+    {
+      "name": "Mai 3.png",
+      "path": "Images/Mai 3.png",
+      "size": 460004,
+      "active": false
+    },
+    {
+      "name": "Mai.png",
+      "path": "Images/Mai.png",
+      "size": 3406242,
+      "active": false
+    },
+    {
+      "name": "mai.png",
+      "path": "Images/mai.png",
+      "size": 221104,
+      "active": false
+    },
+    {
+      "name": "Makima 2.png",
+      "path": "Images/Makima 2.png",
+      "size": 291623,
+      "active": false
+    },
+    {
+      "name": "Makima 3.png",
+      "path": "Images/Makima 3.png",
+      "size": 955040,
+      "active": false
+    },
+    {
+      "name": "Makima 4.png",
+      "path": "Images/Makima 4.png",
+      "size": 1080484,
+      "active": false
+    },
+    {
+      "name": "Makima.png",
+      "path": "Images/Makima.png",
+      "size": 1834150,
+      "active": false
+    },
+    {
+      "name": "MaoMao 2.png",
+      "path": "Images/MaoMao 2.png",
+      "size": 328666,
+      "active": false
+    },
+    {
+      "name": "maomao.png",
+      "path": "Images/maomao.png",
+      "size": 268431,
+      "active": false
+    },
+    {
+      "name": "MaoMao.png",
+      "path": "Images/MaoMao.png",
+      "size": 625083,
+      "active": false
+    },
+    {
+      "name": "Marin 2.png",
+      "path": "Images/Marin 2.png",
+      "size": 1536534,
+      "active": false
+    },
+    {
+      "name": "Marin.png",
+      "path": "Images/Marin.png",
+      "size": 1636769,
+      "active": false
+    },
+    {
+      "name": "rei.png",
+      "path": "Images/rei.png",
+      "size": 301420,
+      "active": false
+    },
+    {
+      "name": "Reze 1.png",
+      "path": "Images/Reze 1.png",
+      "size": 1085980,
+      "active": false
+    },
+    {
+      "name": "Reze 2.png",
+      "path": "Images/Reze 2.png",
+      "size": 3110872,
+      "active": false
+    },
+    {
+      "name": "Reze 3.png",
+      "path": "Images/Reze 3.png",
+      "size": 490711,
+      "active": false
+    },
+    {
+      "name": "Reze.png",
+      "path": "Images/Reze.png",
+      "size": 994025,
+      "active": false
+    },
+    {
+      "name": "reze.png",
+      "path": "Images/reze.png",
+      "size": 223408,
+      "active": false
+    },
+    {
+      "name": "robin.png",
+      "path": "Images/robin.png",
+      "size": 257555,
+      "active": false
+    },
+    {
+      "name": "Samurai.png",
+      "path": "Images/Samurai.png",
+      "size": 961172,
+      "active": false
+    },
+    {
+      "name": "Shinobu 2.png",
+      "path": "Images/Shinobu 2.png",
+      "size": 1308719,
+      "active": false
+    },
+    {
+      "name": "Shinobu 3.png",
+      "path": "Images/Shinobu 3.png",
+      "size": 1441320,
+      "active": false
+    },
+    {
+      "name": "Shinobu.png",
+      "path": "Images/Shinobu.png",
+      "size": 4576073,
+      "active": false
+    },
+    {
+      "name": "shizuku.png",
+      "path": "Images/shizuku.png",
+      "size": 221546,
+      "active": false
+    },
+    {
+      "name": "tsukasa.png",
+      "path": "Images/tsukasa.png",
+      "size": 273727,
+      "active": false
+    },
+    {
+      "name": "yoruichi.png",
+      "path": "Images/yoruichi.png",
+      "size": 180711,
+      "active": false
+    },
+    {
+      "name": "Zero Two.png",
+      "path": "Images/Zero Two.png",
+      "size": 566256,
+      "active": false
+    }
+  ]
+}

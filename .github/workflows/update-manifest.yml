@@ -1,0 +1,40 @@
+name: Update Stickers Manifest
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Images/**"
+      - "scripts/generate_manifest.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate stickers.json
+        run: python3 scripts/generate_manifest.py
+
+      - name: Commit updated manifest
+        run: |
+          if git diff --quiet stickers.json; then
+            echo "No changes to stickers.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stickers.json
+          git commit -m "chore: update stickers.json manifest [skip ci]"
+          git push
