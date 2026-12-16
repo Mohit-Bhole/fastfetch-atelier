@@ -36,7 +36,7 @@
     <td width="20%" align="center"><img src="Images/016.png" alt="016" height="130"></td>
     <td width="20%" align="center"><img src="Images/020.png" alt="020" height="130"></td>
     <td width="20%" align="center"><img src="Images/022.png" alt="022" height="130"></td>
-    <td width="20%" align="center"><img src="Images/025.png" alt="025" height="130"></td>
+    <td width="20%" align="center"><img src="Images/Marin.png" alt="025" height="130"></td>
   </tr>
   <tr>
     <td width="20%" align="center"><img src="Images/026.png" alt="026" height="130"></td>
