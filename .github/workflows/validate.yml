@@ -1,0 +1,71 @@
+name: Validate Configs, Launcher & Manifests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate-repo:
+    name: Manifests, Website & Security
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Run full repository validation
+        run: bash scripts/test_configs.sh
+
+  distro-matrix:
+    name: Distro Compatibility (${{ matrix.distro }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - distro: ubuntu-24.04
+            image: ubuntu:24.04
+            install: apt-get update && apt-get install -y --no-install-recommends bash coreutils findutils ca-certificates curl
+            install_ff: |
+              curl -fsSL "https://github.com/fastfetch-cli/fastfetch/releases/download/2.73.1/fastfetch-linux-amd64.deb" -o /tmp/ff.deb
+              apt-get install -y --no-install-recommends /tmp/ff.deb && rm -f /tmp/ff.deb
+          - distro: debian-12
+            image: debian:bookworm
+            install: apt-get update && apt-get install -y --no-install-recommends bash coreutils findutils ca-certificates curl
+            install_ff: |
+              curl -fsSL "https://github.com/fastfetch-cli/fastfetch/releases/download/2.73.1/fastfetch-linux-amd64.deb" -o /tmp/ff.deb
+              apt-get install -y --no-install-recommends /tmp/ff.deb && rm -f /tmp/ff.deb
+          - distro: fedora-41
+            image: fedora:41
+            install: dnf install -y bash coreutils findutils fastfetch
+            install_ff: "true"
+    container:
+      image: ${{ matrix.image }}
+    steps:
+      - name: Checkout (sparse, excluding ~970 MiB images/)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            launch.sh
+            config.jsonc
+            startup.jsonc
+            configs
+            configs.json
+            stickers.json
+            ascii.json
+            assets/ascii
+            scripts
+          sparse-checkout-cone-mode: false
+      - name: Install minimal runtime dependencies
+        run: ${{ matrix.install }}
+      - name: Install pinned FastFetch where needed
+        run: ${{ matrix.install_ff }}
+      - name: Run portable launcher & config suite (no Python required)
+        run: bash scripts/test_launcher.sh

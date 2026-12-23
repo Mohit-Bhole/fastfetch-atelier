@@ -8,2491 +8,4151 @@
     {
       "name": "001.png",
       "path": "images/001.png",
+      "thumbnail": "assets/thumbnails/stickers/001.webp",
       "size": 1690834,
+      "width": 1000,
+      "height": 1389,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "002.png",
       "path": "images/002.png",
+      "thumbnail": "assets/thumbnails/stickers/002.webp",
       "size": 1316077,
+      "width": 1084,
+      "height": 1299,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "009.png",
       "path": "images/009.png",
+      "thumbnail": "assets/thumbnails/stickers/009.webp",
       "size": 1205989,
+      "width": 1000,
+      "height": 2016,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "012.png",
       "path": "images/012.png",
+      "thumbnail": "assets/thumbnails/stickers/012.webp",
       "size": 1286135,
+      "width": 1000,
+      "height": 1240,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "014.png",
       "path": "images/014.png",
+      "thumbnail": "assets/thumbnails/stickers/014.webp",
       "size": 1603051,
+      "width": 1000,
+      "height": 1313,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "015.png",
       "path": "images/015.png",
+      "thumbnail": "assets/thumbnails/stickers/015.webp",
       "size": 81939,
+      "width": 693,
+      "height": 693,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "016.png",
       "path": "images/016.png",
+      "thumbnail": "assets/thumbnails/stickers/016.webp",
       "size": 316898,
+      "width": 500,
+      "height": 715,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "020.png",
       "path": "images/020.png",
+      "thumbnail": "assets/thumbnails/stickers/020.webp",
       "size": 3999718,
+      "width": 3000,
+      "height": 3000,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "022.png",
       "path": "images/022.png",
+      "thumbnail": "assets/thumbnails/stickers/022.webp",
       "size": 827346,
+      "width": 969,
+      "height": 1569,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "026.png",
       "path": "images/026.png",
+      "thumbnail": "assets/thumbnails/stickers/026.webp",
       "size": 1615778,
+      "width": 1590,
+      "height": 1841,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "027.png",
       "path": "images/027.png",
+      "thumbnail": "assets/thumbnails/stickers/027.webp",
       "size": 572962,
+      "width": 600,
+      "height": 700,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "028.png",
       "path": "images/028.png",
+      "thumbnail": "assets/thumbnails/stickers/028.webp",
       "size": 7609381,
+      "width": 2871,
+      "height": 3840,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "029.png",
       "path": "images/029.png",
+      "thumbnail": "assets/thumbnails/stickers/029.webp",
       "size": 941926,
+      "width": 1036,
+      "height": 1250,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "030.png",
       "path": "images/030.png",
+      "thumbnail": "assets/thumbnails/stickers/030.webp",
       "size": 866153,
+      "width": 1131,
+      "height": 1600,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "031.png",
       "path": "images/031.png",
+      "thumbnail": "assets/thumbnails/stickers/031.webp",
       "size": 801164,
+      "width": 900,
+      "height": 858,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "032.png",
       "path": "images/032.png",
+      "thumbnail": "assets/thumbnails/stickers/032.webp",
       "size": 2223222,
+      "width": 1086,
+      "height": 1531,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "033.png",
       "path": "images/033.png",
+      "thumbnail": "assets/thumbnails/stickers/033.webp",
       "size": 9714632,
+      "width": 2263,
+      "height": 3297,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "034.png",
       "path": "images/034.png",
+      "thumbnail": "assets/thumbnails/stickers/034.webp",
       "size": 595025,
+      "width": 638,
+      "height": 933,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "036.png",
       "path": "images/036.png",
+      "thumbnail": "assets/thumbnails/stickers/036.webp",
       "size": 457906,
+      "width": 1000,
+      "height": 1000,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "037.png",
       "path": "images/037.png",
+      "thumbnail": "assets/thumbnails/stickers/037.webp",
       "size": 1083172,
+      "width": 1000,
+      "height": 972,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "038.png",
       "path": "images/038.png",
+      "thumbnail": "assets/thumbnails/stickers/038.webp",
       "size": 853040,
+      "width": 1000,
+      "height": 1187,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "039.png",
       "path": "images/039.png",
+      "thumbnail": "assets/thumbnails/stickers/039.webp",
       "size": 1619427,
+      "width": 1000,
+      "height": 1374,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "040.png",
       "path": "images/040.png",
+      "thumbnail": "assets/thumbnails/stickers/040.webp",
       "size": 797214,
+      "width": 1000,
+      "height": 1000,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "041.png",
       "path": "images/041.png",
+      "thumbnail": "assets/thumbnails/stickers/041.webp",
       "size": 606640,
+      "width": 1000,
+      "height": 708,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "043.png",
       "path": "images/043.png",
+      "thumbnail": "assets/thumbnails/stickers/043.webp",
       "size": 1290109,
+      "width": 1000,
+      "height": 1524,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "044.png",
       "path": "images/044.png",
+      "thumbnail": "assets/thumbnails/stickers/044.webp",
       "size": 1264035,
+      "width": 1000,
+      "height": 1064,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "049.png",
       "path": "images/049.png",
+      "thumbnail": "assets/thumbnails/stickers/049.webp",
       "size": 1712437,
+      "width": 1160,
+      "height": 1670,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "050.png",
       "path": "images/050.png",
+      "thumbnail": "assets/thumbnails/stickers/050.webp",
       "size": 123382,
+      "width": 474,
+      "height": 582,
+      "actualFormat": "WEBP",
       "active": false
     },
     {
       "name": "051.png",
       "path": "images/051.png",
+      "thumbnail": "assets/thumbnails/stickers/051.webp",
       "size": 222432,
+      "width": 420,
+      "height": 593,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "058.png",
       "path": "images/058.png",
+      "thumbnail": "assets/thumbnails/stickers/058.webp",
       "size": 129867,
+      "width": 218,
+      "height": 298,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "059.png",
       "path": "images/059.png",
+      "thumbnail": "assets/thumbnails/stickers/059.webp",
       "size": 340976,
+      "width": 520,
+      "height": 582,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "061.png",
       "path": "images/061.png",
+      "thumbnail": "assets/thumbnails/stickers/061.webp",
       "size": 191685,
+      "width": 786,
+      "height": 1014,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "071.png",
       "path": "images/071.png",
+      "thumbnail": "assets/thumbnails/stickers/071.webp",
       "size": 295441,
+      "width": 499,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "077.png",
       "path": "images/077.png",
+      "thumbnail": "assets/thumbnails/stickers/077.webp",
       "size": 1304557,
+      "width": 1000,
+      "height": 1000,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "082.png",
       "path": "images/082.png",
+      "thumbnail": "assets/thumbnails/stickers/082.webp",
       "size": 179547,
+      "width": 919,
+      "height": 1002,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "093.png",
       "path": "images/093.png",
+      "thumbnail": "assets/thumbnails/stickers/093.webp",
       "size": 451762,
+      "width": 1890,
+      "height": 1978,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "101.png",
       "path": "images/101.png",
+      "thumbnail": "assets/thumbnails/stickers/101.webp",
       "size": 315354,
+      "width": 834,
+      "height": 973,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "105.png",
       "path": "images/105.png",
+      "thumbnail": "assets/thumbnails/stickers/105.webp",
       "size": 625044,
+      "width": 855,
+      "height": 1000,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "108.png",
       "path": "images/108.png",
+      "thumbnail": "assets/thumbnails/stickers/108.webp",
       "size": 1822279,
+      "width": 2220,
+      "height": 2820,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "109.png",
       "path": "images/109.png",
+      "thumbnail": "assets/thumbnails/stickers/109.webp",
       "size": 1145324,
+      "width": 1132,
+      "height": 1600,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "112.png",
       "path": "images/112.png",
+      "thumbnail": "assets/thumbnails/stickers/112.webp",
       "size": 583842,
+      "width": 702,
+      "height": 737,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "116.png",
       "path": "images/116.png",
+      "thumbnail": "assets/thumbnails/stickers/116.webp",
       "size": 125917,
+      "width": 774,
+      "height": 1020,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "120.png",
       "path": "images/120.png",
+      "thumbnail": "assets/thumbnails/stickers/120.webp",
       "size": 232757,
+      "width": 771,
+      "height": 967,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "135.png",
       "path": "images/135.png",
+      "thumbnail": "assets/thumbnails/stickers/135.webp",
       "size": 1896262,
+      "width": 2526,
+      "height": 4096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "140.png",
       "path": "images/140.png",
+      "thumbnail": "assets/thumbnails/stickers/140.webp",
       "size": 775999,
+      "width": 1000,
+      "height": 880,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "150.png",
       "path": "images/150.png",
+      "thumbnail": "assets/thumbnails/stickers/150.webp",
       "size": 173813,
+      "width": 900,
+      "height": 1350,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "155.png",
       "path": "images/155.png",
+      "thumbnail": "assets/thumbnails/stickers/155.webp",
       "size": 1530211,
+      "width": 1000,
+      "height": 1333,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "156.png",
       "path": "images/156.png",
+      "thumbnail": "assets/thumbnails/stickers/156.webp",
       "size": 444402,
+      "width": 1000,
+      "height": 1000,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "192.png",
       "path": "images/192.png",
+      "thumbnail": "assets/thumbnails/stickers/192.webp",
       "size": 1024567,
+      "width": 1000,
+      "height": 1397,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "198.png",
       "path": "images/198.png",
+      "thumbnail": "assets/thumbnails/stickers/198.webp",
       "size": 147328,
+      "width": 700,
+      "height": 991,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "205.png",
       "path": "images/205.png",
+      "thumbnail": "assets/thumbnails/stickers/205.webp",
       "size": 518800,
+      "width": 900,
+      "height": 1273,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "206.png",
       "path": "images/206.png",
+      "thumbnail": "assets/thumbnails/stickers/206.webp",
       "size": 476449,
+      "width": 654,
+      "height": 910,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "210.png",
       "path": "images/210.png",
+      "thumbnail": "assets/thumbnails/stickers/210.webp",
       "size": 366062,
+      "width": 729,
+      "height": 1096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "211.png",
       "path": "images/211.png",
+      "thumbnail": "assets/thumbnails/stickers/211.webp",
       "size": 274430,
+      "width": 500,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "212.png",
       "path": "images/212.png",
+      "thumbnail": "assets/thumbnails/stickers/212.webp",
       "size": 396584,
+      "width": 617,
+      "height": 882,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "213.png",
       "path": "images/213.png",
+      "thumbnail": "assets/thumbnails/stickers/213.webp",
       "size": 257558,
+      "width": 431,
+      "height": 791,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "214.png",
       "path": "images/214.png",
+      "thumbnail": "assets/thumbnails/stickers/214.webp",
       "size": 817703,
+      "width": 720,
+      "height": 1057,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "215.png",
       "path": "images/215.png",
+      "thumbnail": "assets/thumbnails/stickers/215.webp",
       "size": 1167884,
+      "width": 736,
+      "height": 1176,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "216.png",
       "path": "images/216.png",
+      "thumbnail": "assets/thumbnails/stickers/216.webp",
       "size": 330774,
+      "width": 495,
+      "height": 504,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "217.png",
       "path": "images/217.png",
+      "thumbnail": "assets/thumbnails/stickers/217.webp",
       "size": 269317,
+      "width": 500,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "218.png",
       "path": "images/218.png",
+      "thumbnail": "assets/thumbnails/stickers/218.webp",
       "size": 280846,
+      "width": 500,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "219.png",
       "path": "images/219.png",
+      "thumbnail": "assets/thumbnails/stickers/219.webp",
       "size": 228069,
+      "width": 500,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "220.png",
       "path": "images/220.png",
+      "thumbnail": "assets/thumbnails/stickers/220.webp",
       "size": 160772,
+      "width": 290,
+      "height": 416,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "221.png",
       "path": "images/221.png",
+      "thumbnail": "assets/thumbnails/stickers/221.webp",
       "size": 214249,
+      "width": 500,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "222.png",
       "path": "images/222.png",
+      "thumbnail": "assets/thumbnails/stickers/222.webp",
       "size": 248554,
+      "width": 500,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "223.png",
       "path": "images/223.png",
+      "thumbnail": "assets/thumbnails/stickers/223.webp",
       "size": 228147,
+      "width": 500,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "224.png",
       "path": "images/224.png",
+      "thumbnail": "assets/thumbnails/stickers/224.webp",
       "size": 473868,
+      "width": 736,
+      "height": 1042,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "225.png",
       "path": "images/225.png",
+      "thumbnail": "assets/thumbnails/stickers/225.webp",
       "size": 791317,
+      "width": 735,
+      "height": 949,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "226.png",
       "path": "images/226.png",
+      "thumbnail": "assets/thumbnails/stickers/226.webp",
       "size": 4028619,
+      "width": 2259,
+      "height": 2565,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "227.png",
       "path": "images/227.png",
+      "thumbnail": "assets/thumbnails/stickers/227.webp",
       "size": 3259359,
+      "width": 2982,
+      "height": 4263,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "228.png",
       "path": "images/228.png",
+      "thumbnail": "assets/thumbnails/stickers/228.webp",
       "size": 460004,
+      "width": 736,
+      "height": 815,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "229.png",
       "path": "images/229.png",
+      "thumbnail": "assets/thumbnails/stickers/229.webp",
       "size": 3406242,
+      "width": 3133,
+      "height": 4090,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "230.png",
       "path": "images/230.png",
+      "thumbnail": "assets/thumbnails/stickers/230.webp",
       "size": 221104,
+      "width": 500,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "231.png",
       "path": "images/231.png",
+      "thumbnail": "assets/thumbnails/stickers/231.webp",
       "size": 955040,
+      "width": 736,
+      "height": 1226,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "232.png",
       "path": "images/232.png",
+      "thumbnail": "assets/thumbnails/stickers/232.webp",
       "size": 1080484,
+      "width": 736,
+      "height": 1226,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "233.png",
       "path": "images/233.png",
+      "thumbnail": "assets/thumbnails/stickers/233.webp",
       "size": 1834150,
+      "width": 869,
+      "height": 1257,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "234.png",
       "path": "images/234.png",
+      "thumbnail": "assets/thumbnails/stickers/234.webp",
       "size": 328666,
+      "width": 400,
+      "height": 596,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "235.png",
       "path": "images/235.png",
+      "thumbnail": "assets/thumbnails/stickers/235.webp",
       "size": 268431,
+      "width": 498,
+      "height": 501,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "236.png",
       "path": "images/236.png",
+      "thumbnail": "assets/thumbnails/stickers/236.webp",
       "size": 625083,
+      "width": 736,
+      "height": 900,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "237.png",
       "path": "images/237.png",
+      "thumbnail": "assets/thumbnails/stickers/237.webp",
       "size": 1536534,
+      "width": 1301,
+      "height": 1886,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "238.png",
       "path": "images/238.png",
+      "thumbnail": "assets/thumbnails/stickers/238.webp",
       "size": 1636769,
+      "width": 1538,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "239.png",
       "path": "images/239.png",
+      "thumbnail": "assets/thumbnails/stickers/239.webp",
       "size": 301420,
+      "width": 500,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "240.png",
       "path": "images/240.png",
+      "thumbnail": "assets/thumbnails/stickers/240.webp",
       "size": 1085980,
+      "width": 736,
+      "height": 1226,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "241.png",
       "path": "images/241.png",
+      "thumbnail": "assets/thumbnails/stickers/241.webp",
       "size": 3110872,
+      "width": 2400,
+      "height": 3032,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "242.png",
       "path": "images/242.png",
+      "thumbnail": "assets/thumbnails/stickers/242.webp",
       "size": 490711,
+      "width": 736,
+      "height": 1104,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "243.png",
       "path": "images/243.png",
+      "thumbnail": "assets/thumbnails/stickers/243.webp",
       "size": 994025,
+      "width": 678,
+      "height": 1200,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "244.png",
       "path": "images/244.png",
+      "thumbnail": "assets/thumbnails/stickers/244.webp",
       "size": 223408,
+      "width": 500,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "245.png",
       "path": "images/245.png",
+      "thumbnail": "assets/thumbnails/stickers/245.webp",
       "size": 257555,
+      "width": 500,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "246.png",
       "path": "images/246.png",
+      "thumbnail": "assets/thumbnails/stickers/246.webp",
       "size": 1308719,
+      "width": 736,
+      "height": 1318,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "247.png",
       "path": "images/247.png",
+      "thumbnail": "assets/thumbnails/stickers/247.webp",
       "size": 1441320,
+      "width": 736,
+      "height": 1308,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "248.png",
       "path": "images/248.png",
+      "thumbnail": "assets/thumbnails/stickers/248.webp",
       "size": 4576073,
+      "width": 1792,
+      "height": 2400,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "249.png",
       "path": "images/249.png",
+      "thumbnail": "assets/thumbnails/stickers/249.webp",
       "size": 221546,
+      "width": 484,
+      "height": 516,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "250.png",
       "path": "images/250.png",
+      "thumbnail": "assets/thumbnails/stickers/250.webp",
       "size": 273727,
+      "width": 500,
+      "height": 500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "251.png",
       "path": "images/251.png",
+      "thumbnail": "assets/thumbnails/stickers/251.webp",
       "size": 180711,
+      "width": 500,
+      "height": 499,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "252.png",
       "path": "images/252.png",
+      "thumbnail": "assets/thumbnails/stickers/252.webp",
       "size": 566256,
+      "width": 686,
+      "height": 979,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "253.png",
       "path": "images/253.png",
+      "thumbnail": "assets/thumbnails/stickers/253.webp",
       "size": 1461137,
+      "width": 1191,
+      "height": 1684,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "254.png",
       "path": "images/254.png",
+      "thumbnail": "assets/thumbnails/stickers/254.webp",
       "size": 1947558,
+      "width": 1164,
+      "height": 1712,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "255.png",
       "path": "images/255.png",
+      "thumbnail": "assets/thumbnails/stickers/255.webp",
       "size": 3870060,
+      "width": 1717,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "256.png",
       "path": "images/256.png",
+      "thumbnail": "assets/thumbnails/stickers/256.webp",
       "size": 1852132,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "257.png",
       "path": "images/257.png",
+      "thumbnail": "assets/thumbnails/stickers/257.webp",
       "size": 2121540,
+      "width": 1254,
+      "height": 1771,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "258.png",
       "path": "images/258.png",
+      "thumbnail": "assets/thumbnails/stickers/258.webp",
       "size": 3316138,
+      "width": 1619,
+      "height": 2291,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "259.png",
       "path": "images/259.png",
+      "thumbnail": "assets/thumbnails/stickers/259.webp",
       "size": 1839724,
+      "width": 960,
+      "height": 1549,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "260.png",
       "path": "images/260.png",
+      "thumbnail": "assets/thumbnails/stickers/260.webp",
       "size": 1301639,
+      "width": 850,
+      "height": 1200,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "261.png",
       "path": "images/261.png",
+      "thumbnail": "assets/thumbnails/stickers/261.webp",
       "size": 2634273,
+      "width": 1306,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "262.png",
       "path": "images/262.png",
+      "thumbnail": "assets/thumbnails/stickers/262.webp",
       "size": 3859472,
+      "width": 1117,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "263.png",
       "path": "images/263.png",
+      "thumbnail": "assets/thumbnails/stickers/263.webp",
       "size": 2911097,
+      "width": 1225,
+      "height": 2293,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "264.png",
       "path": "images/264.png",
+      "thumbnail": "assets/thumbnails/stickers/264.webp",
       "size": 4853081,
+      "width": 1300,
+      "height": 2646,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "265.png",
       "path": "images/265.png",
+      "thumbnail": "assets/thumbnails/stickers/265.webp",
       "size": 2595380,
+      "width": 1366,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "266.png",
       "path": "images/266.png",
+      "thumbnail": "assets/thumbnails/stickers/266.webp",
       "size": 3226342,
+      "width": 2026,
+      "height": 2865,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "267.png",
       "path": "images/267.png",
+      "thumbnail": "assets/thumbnails/stickers/267.webp",
       "size": 4655372,
+      "width": 1324,
+      "height": 2020,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "268.png",
       "path": "images/268.png",
+      "thumbnail": "assets/thumbnails/stickers/268.webp",
       "size": 3663474,
+      "width": 2077,
+      "height": 3035,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "269.png",
       "path": "images/269.png",
+      "thumbnail": "assets/thumbnails/stickers/269.webp",
       "size": 2784729,
+      "width": 1620,
+      "height": 2291,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "270.png",
       "path": "images/270.png",
+      "thumbnail": "assets/thumbnails/stickers/270.webp",
       "size": 1821061,
+      "width": 1068,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "271.png",
       "path": "images/271.png",
+      "thumbnail": "assets/thumbnails/stickers/271.webp",
       "size": 3046637,
+      "width": 1736,
+      "height": 2456,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "272.png",
       "path": "images/272.png",
+      "thumbnail": "assets/thumbnails/stickers/272.webp",
       "size": 1531289,
+      "width": 1062,
+      "height": 1684,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "273.png",
       "path": "images/273.png",
+      "thumbnail": "assets/thumbnails/stickers/273.webp",
       "size": 1920301,
+      "width": 1478,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "274.png",
       "path": "images/274.png",
+      "thumbnail": "assets/thumbnails/stickers/274.webp",
       "size": 3551936,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "275.png",
       "path": "images/275.png",
+      "thumbnail": "assets/thumbnails/stickers/275.webp",
       "size": 2338350,
+      "width": 1229,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "276.png",
       "path": "images/276.png",
+      "thumbnail": "assets/thumbnails/stickers/276.webp",
       "size": 2616806,
+      "width": 1200,
+      "height": 1943,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "277.png",
       "path": "images/277.png",
+      "thumbnail": "assets/thumbnails/stickers/277.webp",
       "size": 5059273,
+      "width": 2225,
+      "height": 4096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "278.png",
       "path": "images/278.png",
+      "thumbnail": "assets/thumbnails/stickers/278.webp",
       "size": 2552180,
+      "width": 1120,
+      "height": 1583,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "279.png",
       "path": "images/279.png",
+      "thumbnail": "assets/thumbnails/stickers/279.webp",
       "size": 3992719,
+      "width": 1528,
+      "height": 2000,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "280.png",
       "path": "images/280.png",
+      "thumbnail": "assets/thumbnails/stickers/280.webp",
       "size": 1028792,
+      "width": 891,
+      "height": 1300,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "281.png",
       "path": "images/281.png",
+      "thumbnail": "assets/thumbnails/stickers/281.webp",
       "size": 2358220,
+      "width": 1312,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "282.png",
       "path": "images/282.png",
+      "thumbnail": "assets/thumbnails/stickers/282.webp",
       "size": 2185604,
+      "width": 1200,
+      "height": 2107,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "283.png",
       "path": "images/283.png",
+      "thumbnail": "assets/thumbnails/stickers/283.webp",
       "size": 2331981,
+      "width": 1504,
+      "height": 2124,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "284.png",
       "path": "images/284.png",
+      "thumbnail": "assets/thumbnails/stickers/284.webp",
       "size": 2698498,
+      "width": 1379,
+      "height": 2000,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "285.png",
       "path": "images/285.png",
+      "thumbnail": "assets/thumbnails/stickers/285.webp",
       "size": 2359559,
+      "width": 1423,
+      "height": 2225,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "286.png",
       "path": "images/286.png",
+      "thumbnail": "assets/thumbnails/stickers/286.webp",
       "size": 2873222,
+      "width": 1385,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "287.png",
       "path": "images/287.png",
+      "thumbnail": "assets/thumbnails/stickers/287.webp",
       "size": 3299006,
+      "width": 1200,
+      "height": 2160,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "288.png",
       "path": "images/288.png",
+      "thumbnail": "assets/thumbnails/stickers/288.webp",
       "size": 3572155,
+      "width": 1612,
+      "height": 2384,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "289.png",
       "path": "images/289.png",
+      "thumbnail": "assets/thumbnails/stickers/289.webp",
       "size": 4723301,
+      "width": 1804,
+      "height": 2961,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "290.png",
       "path": "images/290.png",
+      "thumbnail": "assets/thumbnails/stickers/290.webp",
       "size": 3132132,
+      "width": 1288,
+      "height": 1836,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "291.png",
       "path": "images/291.png",
+      "thumbnail": "assets/thumbnails/stickers/291.webp",
       "size": 1508356,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "292.png",
       "path": "images/292.png",
+      "thumbnail": "assets/thumbnails/stickers/292.webp",
       "size": 7313966,
+      "width": 2100,
+      "height": 2766,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "293.png",
       "path": "images/293.png",
+      "thumbnail": "assets/thumbnails/stickers/293.webp",
       "size": 2215896,
+      "width": 1600,
+      "height": 2000,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "294.png",
       "path": "images/294.png",
+      "thumbnail": "assets/thumbnails/stickers/294.webp",
       "size": 2954642,
+      "width": 1050,
+      "height": 1484,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "295.png",
       "path": "images/295.png",
+      "thumbnail": "assets/thumbnails/stickers/295.webp",
       "size": 5412716,
+      "width": 1956,
+      "height": 3030,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "296.png",
       "path": "images/296.png",
+      "thumbnail": "assets/thumbnails/stickers/296.webp",
       "size": 1542391,
+      "width": 1096,
+      "height": 1500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "297.png",
       "path": "images/297.png",
+      "thumbnail": "assets/thumbnails/stickers/297.webp",
       "size": 3667965,
+      "width": 1280,
+      "height": 2078,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "298.png",
       "path": "images/298.png",
+      "thumbnail": "assets/thumbnails/stickers/298.webp",
       "size": 1051661,
+      "width": 800,
+      "height": 1600,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "299.png",
       "path": "images/299.png",
+      "thumbnail": "assets/thumbnails/stickers/299.webp",
       "size": 2265032,
+      "width": 1306,
+      "height": 1960,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "300.png",
       "path": "images/300.png",
+      "thumbnail": "assets/thumbnails/stickers/300.webp",
       "size": 5513818,
+      "width": 2558,
+      "height": 3541,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "301.png",
       "path": "images/301.png",
+      "thumbnail": "assets/thumbnails/stickers/301.webp",
       "size": 3194479,
+      "width": 1620,
+      "height": 2291,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "302.png",
       "path": "images/302.png",
+      "thumbnail": "assets/thumbnails/stickers/302.webp",
       "size": 5734073,
+      "width": 2215,
+      "height": 4096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "303.png",
       "path": "images/303.png",
+      "thumbnail": "assets/thumbnails/stickers/303.webp",
       "size": 2092130,
+      "width": 1152,
+      "height": 1920,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "304.png",
       "path": "images/304.png",
+      "thumbnail": "assets/thumbnails/stickers/304.webp",
       "size": 4001010,
+      "width": 1792,
+      "height": 2688,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "305.png",
       "path": "images/305.png",
+      "thumbnail": "assets/thumbnails/stickers/305.webp",
       "size": 3100750,
+      "width": 1620,
+      "height": 2291,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "306.png",
       "path": "images/306.png",
+      "thumbnail": "assets/thumbnails/stickers/306.webp",
       "size": 1632112,
+      "width": 1013,
+      "height": 1433,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "307.png",
       "path": "images/307.png",
+      "thumbnail": "assets/thumbnails/stickers/307.webp",
       "size": 2241145,
+      "width": 1431,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "308.png",
       "path": "images/308.png",
+      "thumbnail": "assets/thumbnails/stickers/308.webp",
       "size": 2525140,
+      "width": 1519,
+      "height": 2025,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "309.png",
       "path": "images/309.png",
+      "thumbnail": "assets/thumbnails/stickers/309.webp",
       "size": 1735264,
+      "width": 1400,
+      "height": 1900,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "310.png",
       "path": "images/310.png",
+      "thumbnail": "assets/thumbnails/stickers/310.webp",
       "size": 1233468,
+      "width": 816,
+      "height": 1088,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "311.png",
       "path": "images/311.png",
+      "thumbnail": "assets/thumbnails/stickers/311.webp",
       "size": 2391486,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "312.png",
       "path": "images/312.png",
+      "thumbnail": "assets/thumbnails/stickers/312.webp",
       "size": 5315781,
+      "width": 2781,
+      "height": 4096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "313.png",
       "path": "images/313.png",
+      "thumbnail": "assets/thumbnails/stickers/313.webp",
       "size": 3196636,
+      "width": 1832,
+      "height": 2734,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "314.png",
       "path": "images/314.png",
+      "thumbnail": "assets/thumbnails/stickers/314.webp",
       "size": 1475143,
+      "width": 1272,
+      "height": 1800,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "315.png",
       "path": "images/315.png",
+      "thumbnail": "assets/thumbnails/stickers/315.webp",
       "size": 1039552,
+      "width": 837,
+      "height": 1200,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "316.png",
       "path": "images/316.png",
+      "thumbnail": "assets/thumbnails/stickers/316.webp",
       "size": 2833077,
+      "width": 1710,
+      "height": 4000,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "317.png",
       "path": "images/317.png",
+      "thumbnail": "assets/thumbnails/stickers/317.webp",
       "size": 1490015,
+      "width": 1000,
+      "height": 1468,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "318.png",
       "path": "images/318.png",
+      "thumbnail": "assets/thumbnails/stickers/318.webp",
       "size": 3720289,
+      "width": 1300,
+      "height": 1674,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "319.png",
       "path": "images/319.png",
+      "thumbnail": "assets/thumbnails/stickers/319.webp",
       "size": 2754332,
+      "width": 1520,
+      "height": 2560,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "320.png",
       "path": "images/320.png",
+      "thumbnail": "assets/thumbnails/stickers/320.webp",
       "size": 5110968,
+      "width": 2217,
+      "height": 4096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "321.png",
       "path": "images/321.png",
+      "thumbnail": "assets/thumbnails/stickers/321.webp",
       "size": 2909666,
+      "width": 2026,
+      "height": 2865,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "322.png",
       "path": "images/322.png",
+      "thumbnail": "assets/thumbnails/stickers/322.webp",
       "size": 2565037,
+      "width": 1365,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "323.png",
       "path": "images/323.png",
+      "thumbnail": "assets/thumbnails/stickers/323.webp",
       "size": 3530629,
+      "width": 1620,
+      "height": 2291,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "324.png",
       "path": "images/324.png",
+      "thumbnail": "assets/thumbnails/stickers/324.webp",
       "size": 2563687,
+      "width": 1244,
+      "height": 1866,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "325.png",
       "path": "images/325.png",
+      "thumbnail": "assets/thumbnails/stickers/325.webp",
       "size": 1653873,
+      "width": 1493,
+      "height": 2036,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "326.png",
       "path": "images/326.png",
+      "thumbnail": "assets/thumbnails/stickers/326.webp",
       "size": 2921797,
+      "width": 2006,
+      "height": 2833,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "327.png",
       "path": "images/327.png",
+      "thumbnail": "assets/thumbnails/stickers/327.webp",
       "size": 7061520,
+      "width": 2135,
+      "height": 4096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "328.png",
       "path": "images/328.png",
+      "thumbnail": "assets/thumbnails/stickers/328.webp",
       "size": 6837429,
+      "width": 1966,
+      "height": 3276,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "329.png",
       "path": "images/329.png",
+      "thumbnail": "assets/thumbnails/stickers/329.webp",
       "size": 3110780,
+      "width": 1536,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "330.png",
       "path": "images/330.png",
+      "thumbnail": "assets/thumbnails/stickers/330.webp",
       "size": 879024,
+      "width": 856,
+      "height": 1403,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "331.png",
       "path": "images/331.png",
+      "thumbnail": "assets/thumbnails/stickers/331.webp",
       "size": 1139008,
+      "width": 960,
+      "height": 1280,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "332.png",
       "path": "images/332.png",
+      "thumbnail": "assets/thumbnails/stickers/332.webp",
       "size": 2626252,
+      "width": 900,
+      "height": 2025,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "333.png",
       "path": "images/333.png",
+      "thumbnail": "assets/thumbnails/stickers/333.webp",
       "size": 1983355,
+      "width": 960,
+      "height": 1358,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "334.png",
       "path": "images/334.png",
+      "thumbnail": "assets/thumbnails/stickers/334.webp",
       "size": 2769704,
+      "width": 1536,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "335.png",
       "path": "images/335.png",
+      "thumbnail": "assets/thumbnails/stickers/335.webp",
       "size": 2337682,
+      "width": 1398,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "336.png",
       "path": "images/336.png",
+      "thumbnail": "assets/thumbnails/stickers/336.webp",
       "size": 899057,
+      "width": 880,
+      "height": 1245,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "337.png",
       "path": "images/337.png",
+      "thumbnail": "assets/thumbnails/stickers/337.webp",
       "size": 1090284,
+      "width": 1000,
+      "height": 1396,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "338.png",
       "path": "images/338.png",
+      "thumbnail": "assets/thumbnails/stickers/338.webp",
       "size": 3770371,
+      "width": 1413,
+      "height": 2550,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "339.png",
       "path": "images/339.png",
+      "thumbnail": "assets/thumbnails/stickers/339.webp",
       "size": 2882503,
+      "width": 1556,
+      "height": 2565,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "340.png",
       "path": "images/340.png",
+      "thumbnail": "assets/thumbnails/stickers/340.webp",
       "size": 950060,
+      "width": 960,
+      "height": 1280,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "341.png",
       "path": "images/341.png",
+      "thumbnail": "assets/thumbnails/stickers/341.webp",
       "size": 1871305,
+      "width": 960,
+      "height": 1357,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "342.png",
       "path": "images/342.png",
+      "thumbnail": "assets/thumbnails/stickers/342.webp",
       "size": 2412394,
+      "width": 1330,
+      "height": 2077,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "343.png",
       "path": "images/343.png",
+      "thumbnail": "assets/thumbnails/stickers/343.webp",
       "size": 3469702,
+      "width": 1448,
+      "height": 2046,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "344.png",
       "path": "images/344.png",
+      "thumbnail": "assets/thumbnails/stickers/344.webp",
       "size": 2530431,
+      "width": 1120,
+      "height": 2072,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "345.png",
       "path": "images/345.png",
+      "thumbnail": "assets/thumbnails/stickers/345.webp",
       "size": 3172820,
+      "width": 1320,
+      "height": 2197,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "346.png",
       "path": "images/346.png",
+      "thumbnail": "assets/thumbnails/stickers/346.webp",
       "size": 5339539,
+      "width": 1688,
+      "height": 2747,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "347.png",
       "path": "images/347.png",
+      "thumbnail": "assets/thumbnails/stickers/347.webp",
       "size": 2110661,
+      "width": 1300,
+      "height": 2000,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "348.png",
       "path": "images/348.png",
+      "thumbnail": "assets/thumbnails/stickers/348.webp",
       "size": 2743920,
+      "width": 1388,
+      "height": 1964,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "349.png",
       "path": "images/349.png",
+      "thumbnail": "assets/thumbnails/stickers/349.webp",
       "size": 4422420,
+      "width": 2293,
+      "height": 2738,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "350.png",
       "path": "images/350.png",
+      "thumbnail": "assets/thumbnails/stickers/350.webp",
       "size": 2920936,
+      "width": 1213,
+      "height": 2178,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "351.png",
       "path": "images/351.png",
+      "thumbnail": "assets/thumbnails/stickers/351.webp",
       "size": 1699504,
+      "width": 844,
+      "height": 1200,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "352.png",
       "path": "images/352.png",
+      "thumbnail": "assets/thumbnails/stickers/352.webp",
       "size": 5458019,
+      "width": 2894,
+      "height": 4093,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "353.png",
       "path": "images/353.png",
+      "thumbnail": "assets/thumbnails/stickers/353.webp",
       "size": 2876613,
+      "width": 1388,
+      "height": 1964,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "354.png",
       "path": "images/354.png",
+      "thumbnail": "assets/thumbnails/stickers/354.webp",
       "size": 1791684,
+      "width": 1008,
+      "height": 1600,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "355.png",
       "path": "images/355.png",
+      "thumbnail": "assets/thumbnails/stickers/355.webp",
       "size": 2717028,
+      "width": 1495,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "356.png",
       "path": "images/356.png",
+      "thumbnail": "assets/thumbnails/stickers/356.webp",
       "size": 2180623,
+      "width": 1302,
+      "height": 1842,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "357.png",
       "path": "images/357.png",
+      "thumbnail": "assets/thumbnails/stickers/357.webp",
       "size": 2636580,
+      "width": 1400,
+      "height": 2038,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "358.png",
       "path": "images/358.png",
+      "thumbnail": "assets/thumbnails/stickers/358.webp",
       "size": 1220509,
+      "width": 900,
+      "height": 1354,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "359.png",
       "path": "images/359.png",
+      "thumbnail": "assets/thumbnails/stickers/359.webp",
       "size": 1483538,
+      "width": 1158,
+      "height": 1637,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "360.png",
       "path": "images/360.png",
+      "thumbnail": "assets/thumbnails/stickers/360.webp",
       "size": 965581,
+      "width": 1192,
+      "height": 1800,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "361.png",
       "path": "images/361.png",
+      "thumbnail": "assets/thumbnails/stickers/361.webp",
       "size": 1002920,
+      "width": 658,
+      "height": 1024,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "362.png",
       "path": "images/362.png",
+      "thumbnail": "assets/thumbnails/stickers/362.webp",
       "size": 3766774,
+      "width": 1429,
+      "height": 2110,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "363.png",
       "path": "images/363.png",
+      "thumbnail": "assets/thumbnails/stickers/363.webp",
       "size": 2433868,
+      "width": 1200,
+      "height": 2058,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "364.png",
       "path": "images/364.png",
+      "thumbnail": "assets/thumbnails/stickers/364.webp",
       "size": 2067745,
+      "width": 1146,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "365.png",
       "path": "images/365.png",
+      "thumbnail": "assets/thumbnails/stickers/365.webp",
       "size": 1568302,
+      "width": 1000,
+      "height": 1412,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "366.png",
       "path": "images/366.png",
+      "thumbnail": "assets/thumbnails/stickers/366.webp",
       "size": 2397599,
+      "width": 1282,
+      "height": 2000,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "367.png",
       "path": "images/367.png",
+      "thumbnail": "assets/thumbnails/stickers/367.webp",
       "size": 1323138,
+      "width": 1480,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "368.png",
       "path": "images/368.png",
+      "thumbnail": "assets/thumbnails/stickers/368.webp",
       "size": 6842243,
+      "width": 2644,
+      "height": 4035,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "369.png",
       "path": "images/369.png",
+      "thumbnail": "assets/thumbnails/stickers/369.webp",
       "size": 3785513,
+      "width": 1138,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "370.png",
       "path": "images/370.png",
+      "thumbnail": "assets/thumbnails/stickers/370.webp",
       "size": 3541051,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "371.png",
       "path": "images/371.png",
+      "thumbnail": "assets/thumbnails/stickers/371.webp",
       "size": 3307701,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "372.png",
       "path": "images/372.png",
+      "thumbnail": "assets/thumbnails/stickers/372.webp",
       "size": 3081498,
+      "width": 1372,
+      "height": 2408,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "373.png",
       "path": "images/373.png",
+      "thumbnail": "assets/thumbnails/stickers/373.webp",
       "size": 2211509,
+      "width": 1442,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "374.png",
       "path": "images/374.png",
+      "thumbnail": "assets/thumbnails/stickers/374.webp",
       "size": 1346899,
+      "width": 900,
+      "height": 1600,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "375.png",
       "path": "images/375.png",
+      "thumbnail": "assets/thumbnails/stickers/375.webp",
       "size": 886236,
+      "width": 795,
+      "height": 1200,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "376.png",
       "path": "images/376.png",
+      "thumbnail": "assets/thumbnails/stickers/376.webp",
       "size": 4762870,
+      "width": 2228,
+      "height": 4096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "377.png",
       "path": "images/377.png",
+      "thumbnail": "assets/thumbnails/stickers/377.webp",
       "size": 5427427,
+      "width": 1522,
+      "height": 2656,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "378.png",
       "path": "images/378.png",
+      "thumbnail": "assets/thumbnails/stickers/378.webp",
       "size": 2109759,
+      "width": 1281,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "379.png",
       "path": "images/379.png",
+      "thumbnail": "assets/thumbnails/stickers/379.webp",
       "size": 2667796,
+      "width": 1450,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "380.png",
       "path": "images/380.png",
+      "thumbnail": "assets/thumbnails/stickers/380.webp",
       "size": 3187030,
+      "width": 1416,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "381.png",
       "path": "images/381.png",
+      "thumbnail": "assets/thumbnails/stickers/381.webp",
       "size": 2486837,
+      "width": 1215,
+      "height": 1871,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "382.png",
       "path": "images/382.png",
+      "thumbnail": "assets/thumbnails/stickers/382.webp",
       "size": 1938068,
+      "width": 1450,
+      "height": 2001,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "383.png",
       "path": "images/383.png",
+      "thumbnail": "assets/thumbnails/stickers/383.webp",
       "size": 1436970,
+      "width": 812,
+      "height": 1759,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "384.png",
       "path": "images/384.png",
+      "thumbnail": "assets/thumbnails/stickers/384.webp",
       "size": 2813663,
+      "width": 1056,
+      "height": 2202,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "385.png",
       "path": "images/385.png",
+      "thumbnail": "assets/thumbnails/stickers/385.webp",
       "size": 3022206,
+      "width": 1288,
+      "height": 1909,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "386.png",
       "path": "images/386.png",
+      "thumbnail": "assets/thumbnails/stickers/386.webp",
       "size": 4564168,
+      "width": 2120,
+      "height": 3097,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "387.png",
       "path": "images/387.png",
+      "thumbnail": "assets/thumbnails/stickers/387.webp",
       "size": 1497651,
+      "width": 1000,
+      "height": 1450,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "388.png",
       "path": "images/388.png",
+      "thumbnail": "assets/thumbnails/stickers/388.webp",
       "size": 2619399,
+      "width": 1141,
+      "height": 1654,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "389.png",
       "path": "images/389.png",
+      "thumbnail": "assets/thumbnails/stickers/389.webp",
       "size": 3869464,
+      "width": 1684,
+      "height": 2424,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "390.png",
       "path": "images/390.png",
+      "thumbnail": "assets/thumbnails/stickers/390.webp",
       "size": 2260735,
+      "width": 1342,
+      "height": 1958,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "391.png",
       "path": "images/391.png",
+      "thumbnail": "assets/thumbnails/stickers/391.webp",
       "size": 2196449,
+      "width": 999,
+      "height": 1702,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "392.png",
       "path": "images/392.png",
+      "thumbnail": "assets/thumbnails/stickers/392.webp",
       "size": 1508214,
+      "width": 1000,
+      "height": 1432,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "393.png",
       "path": "images/393.png",
+      "thumbnail": "assets/thumbnails/stickers/393.webp",
       "size": 2728772,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "394.png",
       "path": "images/394.png",
+      "thumbnail": "assets/thumbnails/stickers/394.webp",
       "size": 2258629,
+      "width": 1992,
+      "height": 3171,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "395.png",
       "path": "images/395.png",
+      "thumbnail": "assets/thumbnails/stickers/395.webp",
       "size": 1199683,
+      "width": 1000,
+      "height": 1478,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "396.png",
       "path": "images/396.png",
+      "thumbnail": "assets/thumbnails/stickers/396.webp",
       "size": 2232005,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "397.png",
       "path": "images/397.png",
+      "thumbnail": "assets/thumbnails/stickers/397.webp",
       "size": 1616415,
+      "width": 950,
+      "height": 1343,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "398.png",
       "path": "images/398.png",
+      "thumbnail": "assets/thumbnails/stickers/398.webp",
       "size": 1860180,
+      "width": 1059,
+      "height": 1550,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "399.png",
       "path": "images/399.png",
+      "thumbnail": "assets/thumbnails/stickers/399.webp",
       "size": 2715137,
+      "width": 1284,
+      "height": 1800,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "400.png",
       "path": "images/400.png",
+      "thumbnail": "assets/thumbnails/stickers/400.webp",
       "size": 3116349,
+      "width": 1771,
+      "height": 3097,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "401.png",
       "path": "images/401.png",
+      "thumbnail": "assets/thumbnails/stickers/401.webp",
       "size": 3379007,
+      "width": 1807,
+      "height": 3277,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "402.png",
       "path": "images/402.png",
+      "thumbnail": "assets/thumbnails/stickers/402.webp",
       "size": 2673917,
+      "width": 1400,
+      "height": 2085,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "403.png",
       "path": "images/403.png",
+      "thumbnail": "assets/thumbnails/stickers/403.webp",
       "size": 2506371,
+      "width": 1108,
+      "height": 1568,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "404.png",
       "path": "images/404.png",
+      "thumbnail": "assets/thumbnails/stickers/404.webp",
       "size": 3308096,
+      "width": 1640,
+      "height": 2360,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "405.png",
       "path": "images/405.png",
+      "thumbnail": "assets/thumbnails/stickers/405.webp",
       "size": 2601397,
+      "width": 1367,
+      "height": 1960,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "406.png",
       "path": "images/406.png",
+      "thumbnail": "assets/thumbnails/stickers/406.webp",
       "size": 2549352,
+      "width": 1200,
+      "height": 2526,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "407.png",
       "path": "images/407.png",
+      "thumbnail": "assets/thumbnails/stickers/407.webp",
       "size": 952875,
+      "width": 850,
+      "height": 1200,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "408.png",
       "path": "images/408.png",
+      "thumbnail": "assets/thumbnails/stickers/408.webp",
       "size": 2706013,
+      "width": 1138,
+      "height": 2457,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "409.png",
       "path": "images/409.png",
+      "thumbnail": "assets/thumbnails/stickers/409.webp",
       "size": 2087159,
+      "width": 1152,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "410.png",
       "path": "images/410.png",
+      "thumbnail": "assets/thumbnails/stickers/410.webp",
       "size": 4932003,
+      "width": 1822,
+      "height": 3027,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "411.png",
       "path": "images/411.png",
+      "thumbnail": "assets/thumbnails/stickers/411.webp",
       "size": 3117802,
+      "width": 1736,
+      "height": 2455,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "412.png",
       "path": "images/412.png",
+      "thumbnail": "assets/thumbnails/stickers/412.webp",
       "size": 3204406,
+      "width": 1389,
+      "height": 1964,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "413.png",
       "path": "images/413.png",
+      "thumbnail": "assets/thumbnails/stickers/413.webp",
       "size": 2662404,
+      "width": 1629,
+      "height": 2240,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "414.png",
       "path": "images/414.png",
+      "thumbnail": "assets/thumbnails/stickers/414.webp",
       "size": 2714402,
+      "width": 1347,
+      "height": 1939,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "415.png",
       "path": "images/415.png",
+      "thumbnail": "assets/thumbnails/stickers/415.webp",
       "size": 2778126,
+      "width": 1396,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "416.png",
       "path": "images/416.png",
+      "thumbnail": "assets/thumbnails/stickers/416.webp",
       "size": 1325234,
+      "width": 1131,
+      "height": 1600,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "417.png",
       "path": "images/417.png",
+      "thumbnail": "assets/thumbnails/stickers/417.webp",
       "size": 2570194,
+      "width": 1568,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "418.png",
       "path": "images/418.png",
+      "thumbnail": "assets/thumbnails/stickers/418.webp",
       "size": 1439816,
+      "width": 1200,
+      "height": 1600,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "419.png",
       "path": "images/419.png",
+      "thumbnail": "assets/thumbnails/stickers/419.webp",
       "size": 3199287,
+      "width": 2261,
+      "height": 4144,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "420.png",
       "path": "images/420.png",
+      "thumbnail": "assets/thumbnails/stickers/420.webp",
       "size": 3088189,
+      "width": 1412,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "421.png",
       "path": "images/421.png",
+      "thumbnail": "assets/thumbnails/stickers/421.webp",
       "size": 1962166,
+      "width": 1331,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "422.png",
       "path": "images/422.png",
+      "thumbnail": "assets/thumbnails/stickers/422.webp",
       "size": 3021951,
+      "width": 1188,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "423.png",
       "path": "images/423.png",
+      "thumbnail": "assets/thumbnails/stickers/423.webp",
       "size": 3480643,
+      "width": 1481,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "424.png",
       "path": "images/424.png",
+      "thumbnail": "assets/thumbnails/stickers/424.webp",
       "size": 1476262,
+      "width": 922,
+      "height": 1600,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "425.png",
       "path": "images/425.png",
+      "thumbnail": "assets/thumbnails/stickers/425.webp",
       "size": 8360871,
+      "width": 2315,
+      "height": 3274,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "426.png",
       "path": "images/426.png",
+      "thumbnail": "assets/thumbnails/stickers/426.webp",
       "size": 5478826,
+      "width": 2561,
+      "height": 4093,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "427.png",
       "path": "images/427.png",
+      "thumbnail": "assets/thumbnails/stickers/427.webp",
       "size": 2004087,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "428.png",
       "path": "images/428.png",
+      "thumbnail": "assets/thumbnails/stickers/428.webp",
       "size": 4279945,
+      "width": 2605,
+      "height": 4096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "429.png",
       "path": "images/429.png",
+      "thumbnail": "assets/thumbnails/stickers/429.webp",
       "size": 4855268,
+      "width": 2733,
+      "height": 4096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "430.png",
       "path": "images/430.png",
+      "thumbnail": "assets/thumbnails/stickers/430.webp",
       "size": 3395008,
+      "width": 1200,
+      "height": 1827,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "431.png",
       "path": "images/431.png",
+      "thumbnail": "assets/thumbnails/stickers/431.webp",
       "size": 3186461,
+      "width": 1450,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "432.png",
       "path": "images/432.png",
+      "thumbnail": "assets/thumbnails/stickers/432.webp",
       "size": 1971199,
+      "width": 1037,
+      "height": 1600,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "433.png",
       "path": "images/433.png",
+      "thumbnail": "assets/thumbnails/stickers/433.webp",
       "size": 2053606,
+      "width": 1446,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "434.png",
       "path": "images/434.png",
+      "thumbnail": "assets/thumbnails/stickers/434.webp",
       "size": 6678888,
+      "width": 3047,
+      "height": 4096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "435.png",
       "path": "images/435.png",
+      "thumbnail": "assets/thumbnails/stickers/435.webp",
       "size": 3916391,
+      "width": 2238,
+      "height": 4093,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "436.png",
       "path": "images/436.png",
+      "thumbnail": "assets/thumbnails/stickers/436.webp",
       "size": 3014161,
+      "width": 1701,
+      "height": 2870,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "437.png",
       "path": "images/437.png",
+      "thumbnail": "assets/thumbnails/stickers/437.webp",
       "size": 3861599,
+      "width": 1812,
+      "height": 2295,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "438.png",
       "path": "images/438.png",
+      "thumbnail": "assets/thumbnails/stickers/438.webp",
       "size": 5271759,
+      "width": 1962,
+      "height": 2867,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "439.png",
       "path": "images/439.png",
+      "thumbnail": "assets/thumbnails/stickers/439.webp",
       "size": 1315640,
+      "width": 864,
+      "height": 1536,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "440.png",
       "path": "images/440.png",
+      "thumbnail": "assets/thumbnails/stickers/440.webp",
       "size": 2714381,
+      "width": 1351,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "441.png",
       "path": "images/441.png",
+      "thumbnail": "assets/thumbnails/stickers/441.webp",
       "size": 805081,
+      "width": 723,
+      "height": 1023,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "442.png",
       "path": "images/442.png",
+      "thumbnail": "assets/thumbnails/stickers/442.webp",
       "size": 4239871,
+      "width": 2315,
+      "height": 3274,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "443.png",
       "path": "images/443.png",
+      "thumbnail": "assets/thumbnails/stickers/443.webp",
       "size": 5842930,
+      "width": 1676,
+      "height": 2844,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "444.png",
       "path": "images/444.png",
+      "thumbnail": "assets/thumbnails/stickers/444.webp",
       "size": 7284056,
+      "width": 2912,
+      "height": 5290,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "445.png",
       "path": "images/445.png",
+      "thumbnail": "assets/thumbnails/stickers/445.webp",
       "size": 3954345,
+      "width": 1325,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "446.png",
       "path": "images/446.png",
+      "thumbnail": "assets/thumbnails/stickers/446.webp",
       "size": 2089789,
+      "width": 1282,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "447.png",
       "path": "images/447.png",
+      "thumbnail": "assets/thumbnails/stickers/447.webp",
       "size": 3119034,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "448.png",
       "path": "images/448.png",
+      "thumbnail": "assets/thumbnails/stickers/448.webp",
       "size": 1620594,
+      "width": 1200,
+      "height": 1818,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "449.png",
       "path": "images/449.png",
+      "thumbnail": "assets/thumbnails/stickers/449.webp",
       "size": 2085955,
+      "width": 1536,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "450.png",
       "path": "images/450.png",
+      "thumbnail": "assets/thumbnails/stickers/450.webp",
       "size": 2736094,
+      "width": 1389,
+      "height": 1964,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "451.png",
       "path": "images/451.png",
+      "thumbnail": "assets/thumbnails/stickers/451.webp",
       "size": 3618035,
+      "width": 1500,
+      "height": 2011,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "452.png",
       "path": "images/452.png",
+      "thumbnail": "assets/thumbnails/stickers/452.webp",
       "size": 1610396,
+      "width": 943,
+      "height": 1638,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "453.png",
       "path": "images/453.png",
+      "thumbnail": "assets/thumbnails/stickers/453.webp",
       "size": 1114833,
+      "width": 968,
+      "height": 1368,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "454.png",
       "path": "images/454.png",
+      "thumbnail": "assets/thumbnails/stickers/454.webp",
       "size": 2160413,
+      "width": 1002,
+      "height": 1416,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "455.png",
       "path": "images/455.png",
+      "thumbnail": "assets/thumbnails/stickers/455.webp",
       "size": 1069181,
+      "width": 830,
+      "height": 1210,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "456.png",
       "path": "images/456.png",
+      "thumbnail": "assets/thumbnails/stickers/456.webp",
       "size": 4259532,
+      "width": 1719,
+      "height": 2293,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "457.png",
       "path": "images/457.png",
+      "thumbnail": "assets/thumbnails/stickers/457.webp",
       "size": 1678983,
+      "width": 962,
+      "height": 1360,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "458.png",
       "path": "images/458.png",
+      "thumbnail": "assets/thumbnails/stickers/458.webp",
       "size": 1328708,
+      "width": 891,
+      "height": 1278,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "459.png",
       "path": "images/459.png",
+      "thumbnail": "assets/thumbnails/stickers/459.webp",
       "size": 2568751,
+      "width": 1200,
+      "height": 1768,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "460.png",
       "path": "images/460.png",
+      "thumbnail": "assets/thumbnails/stickers/460.webp",
       "size": 1114219,
+      "width": 1000,
+      "height": 1539,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "461.png",
       "path": "images/461.png",
+      "thumbnail": "assets/thumbnails/stickers/461.webp",
       "size": 2161984,
+      "width": 1726,
+      "height": 2268,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "462.png",
       "path": "images/462.png",
+      "thumbnail": "assets/thumbnails/stickers/462.webp",
       "size": 2706042,
+      "width": 1536,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "463.png",
       "path": "images/463.png",
+      "thumbnail": "assets/thumbnails/stickers/463.webp",
       "size": 1344617,
+      "width": 1073,
+      "height": 1794,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "464.png",
       "path": "images/464.png",
+      "thumbnail": "assets/thumbnails/stickers/464.webp",
       "size": 5319137,
+      "width": 2431,
+      "height": 3167,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "465.png",
       "path": "images/465.png",
+      "thumbnail": "assets/thumbnails/stickers/465.webp",
       "size": 2209322,
+      "width": 1146,
+      "height": 1472,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "466.png",
       "path": "images/466.png",
+      "thumbnail": "assets/thumbnails/stickers/466.webp",
       "size": 2316802,
+      "width": 1797,
+      "height": 4096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "467.png",
       "path": "images/467.png",
+      "thumbnail": "assets/thumbnails/stickers/467.webp",
       "size": 7374042,
+      "width": 2000,
+      "height": 3496,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "468.png",
       "path": "images/468.png",
+      "thumbnail": "assets/thumbnails/stickers/468.webp",
       "size": 1826385,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "469.png",
       "path": "images/469.png",
+      "thumbnail": "assets/thumbnails/stickers/469.webp",
       "size": 3099519,
+      "width": 2604,
+      "height": 3414,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "470.png",
       "path": "images/470.png",
+      "thumbnail": "assets/thumbnails/stickers/470.webp",
       "size": 4450517,
+      "width": 2400,
+      "height": 4800,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "471.png",
       "path": "images/471.png",
+      "thumbnail": "assets/thumbnails/stickers/471.webp",
       "size": 2989082,
+      "width": 1521,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "472.png",
       "path": "images/472.png",
+      "thumbnail": "assets/thumbnails/stickers/472.webp",
       "size": 2242886,
+      "width": 1382,
+      "height": 1843,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "473.png",
       "path": "images/473.png",
+      "thumbnail": "assets/thumbnails/stickers/473.webp",
       "size": 2901797,
+      "width": 1200,
+      "height": 1738,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "474.png",
       "path": "images/474.png",
+      "thumbnail": "assets/thumbnails/stickers/474.webp",
       "size": 2454488,
+      "width": 1308,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "475.png",
       "path": "images/475.png",
+      "thumbnail": "assets/thumbnails/stickers/475.webp",
       "size": 1796081,
+      "width": 1177,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "476.png",
       "path": "images/476.png",
+      "thumbnail": "assets/thumbnails/stickers/476.webp",
       "size": 2410141,
+      "width": 1131,
+      "height": 1600,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "477.png",
       "path": "images/477.png",
+      "thumbnail": "assets/thumbnails/stickers/477.webp",
       "size": 2883478,
+      "width": 1552,
+      "height": 2800,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "478.png",
       "path": "images/478.png",
+      "thumbnail": "assets/thumbnails/stickers/478.webp",
       "size": 2477999,
+      "width": 1451,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "479.png",
       "path": "images/479.png",
+      "thumbnail": "assets/thumbnails/stickers/479.webp",
       "size": 1121143,
+      "width": 1117,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "480.png",
       "path": "images/480.png",
+      "thumbnail": "assets/thumbnails/stickers/480.webp",
       "size": 3150547,
+      "width": 1516,
+      "height": 2116,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "481.png",
       "path": "images/481.png",
+      "thumbnail": "assets/thumbnails/stickers/481.webp",
       "size": 2986737,
+      "width": 1000,
+      "height": 1778,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "482.png",
       "path": "images/482.png",
+      "thumbnail": "assets/thumbnails/stickers/482.webp",
       "size": 3864135,
+      "width": 1363,
+      "height": 1962,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "483.png",
       "path": "images/483.png",
+      "thumbnail": "assets/thumbnails/stickers/483.webp",
       "size": 805246,
+      "width": 800,
+      "height": 977,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "484.png",
       "path": "images/484.png",
+      "thumbnail": "assets/thumbnails/stickers/484.webp",
       "size": 7416546,
+      "width": 2006,
+      "height": 2832,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "485.png",
       "path": "images/485.png",
+      "thumbnail": "assets/thumbnails/stickers/485.webp",
       "size": 1239411,
+      "width": 848,
+      "height": 1199,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "486.png",
       "path": "images/486.png",
+      "thumbnail": "assets/thumbnails/stickers/486.webp",
       "size": 2694884,
+      "width": 1673,
+      "height": 2865,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "487.png",
       "path": "images/487.png",
+      "thumbnail": "assets/thumbnails/stickers/487.webp",
       "size": 2717386,
+      "width": 1350,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "488.png",
       "path": "images/488.png",
+      "thumbnail": "assets/thumbnails/stickers/488.webp",
       "size": 3076719,
+      "width": 1442,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "489.png",
       "path": "images/489.png",
+      "thumbnail": "assets/thumbnails/stickers/489.webp",
       "size": 2881955,
+      "width": 1552,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "490.png",
       "path": "images/490.png",
+      "thumbnail": "assets/thumbnails/stickers/490.webp",
       "size": 1366741,
+      "width": 1406,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "491.png",
       "path": "images/491.png",
+      "thumbnail": "assets/thumbnails/stickers/491.webp",
       "size": 3004857,
+      "width": 1529,
+      "height": 2400,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "492.png",
       "path": "images/492.png",
+      "thumbnail": "assets/thumbnails/stickers/492.webp",
       "size": 1260715,
+      "width": 975,
+      "height": 1240,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "493.png",
       "path": "images/493.png",
+      "thumbnail": "assets/thumbnails/stickers/493.webp",
       "size": 2110695,
+      "width": 980,
+      "height": 1400,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "494.png",
       "path": "images/494.png",
+      "thumbnail": "assets/thumbnails/stickers/494.webp",
       "size": 1746708,
+      "width": 1228,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "495.png",
       "path": "images/495.png",
+      "thumbnail": "assets/thumbnails/stickers/495.webp",
       "size": 2546537,
+      "width": 1600,
+      "height": 1969,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "496.png",
       "path": "images/496.png",
+      "thumbnail": "assets/thumbnails/stickers/496.webp",
       "size": 3731024,
+      "width": 1209,
+      "height": 2150,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "497.png",
       "path": "images/497.png",
+      "thumbnail": "assets/thumbnails/stickers/497.webp",
       "size": 2499994,
+      "width": 1125,
+      "height": 1638,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "498.png",
       "path": "images/498.png",
+      "thumbnail": "assets/thumbnails/stickers/498.webp",
       "size": 2600937,
+      "width": 1334,
+      "height": 1960,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "499.png",
       "path": "images/499.png",
+      "thumbnail": "assets/thumbnails/stickers/499.webp",
       "size": 1376545,
+      "width": 952,
+      "height": 1347,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "500.png",
       "path": "images/500.png",
+      "thumbnail": "assets/thumbnails/stickers/500.webp",
       "size": 6819047,
+      "width": 2769,
+      "height": 4338,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "501.png",
       "path": "images/501.png",
+      "thumbnail": "assets/thumbnails/stickers/501.webp",
       "size": 2819609,
+      "width": 1388,
+      "height": 2291,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "502.png",
       "path": "images/502.png",
+      "thumbnail": "assets/thumbnails/stickers/502.webp",
       "size": 1257877,
+      "width": 996,
+      "height": 1638,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "503.png",
       "path": "images/503.png",
+      "thumbnail": "assets/thumbnails/stickers/503.webp",
       "size": 3483607,
+      "width": 1200,
+      "height": 1833,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "504.png",
       "path": "images/504.png",
+      "thumbnail": "assets/thumbnails/stickers/504.webp",
       "size": 7158556,
+      "width": 1790,
+      "height": 2867,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "505.png",
       "path": "images/505.png",
+      "thumbnail": "assets/thumbnails/stickers/505.webp",
       "size": 2240794,
+      "width": 1297,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "506.png",
       "path": "images/506.png",
+      "thumbnail": "assets/thumbnails/stickers/506.webp",
       "size": 4094024,
+      "width": 1466,
+      "height": 2500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "507.png",
       "path": "images/507.png",
+      "thumbnail": "assets/thumbnails/stickers/507.webp",
       "size": 809126,
+      "width": 567,
+      "height": 1200,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "508.png",
       "path": "images/508.png",
+      "thumbnail": "assets/thumbnails/stickers/508.webp",
       "size": 2355447,
+      "width": 1398,
+      "height": 1800,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "509.png",
       "path": "images/509.png",
+      "thumbnail": "assets/thumbnails/stickers/509.webp",
       "size": 1969411,
+      "width": 1096,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "510.png",
       "path": "images/510.png",
+      "thumbnail": "assets/thumbnails/stickers/510.webp",
       "size": 3335703,
+      "width": 1536,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "511.png",
       "path": "images/511.png",
+      "thumbnail": "assets/thumbnails/stickers/511.webp",
       "size": 3274445,
+      "width": 1838,
+      "height": 2745,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "512.png",
       "path": "images/512.png",
+      "thumbnail": "assets/thumbnails/stickers/512.webp",
       "size": 2142936,
+      "width": 1273,
+      "height": 2300,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "513.png",
       "path": "images/513.png",
+      "thumbnail": "assets/thumbnails/stickers/513.webp",
       "size": 1426488,
+      "width": 965,
+      "height": 1711,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "514.png",
       "path": "images/514.png",
+      "thumbnail": "assets/thumbnails/stickers/514.webp",
       "size": 1352189,
+      "width": 1166,
+      "height": 1699,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "515.png",
       "path": "images/515.png",
+      "thumbnail": "assets/thumbnails/stickers/515.webp",
       "size": 5149749,
+      "width": 1470,
+      "height": 2573,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "516.png",
       "path": "images/516.png",
+      "thumbnail": "assets/thumbnails/stickers/516.webp",
       "size": 2034190,
+      "width": 1224,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "517.png",
       "path": "images/517.png",
+      "thumbnail": "assets/thumbnails/stickers/517.webp",
       "size": 1378680,
+      "width": 955,
+      "height": 1399,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "518.png",
       "path": "images/518.png",
+      "thumbnail": "assets/thumbnails/stickers/518.webp",
       "size": 2486093,
+      "width": 1413,
+      "height": 1997,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "519.png",
       "path": "images/519.png",
+      "thumbnail": "assets/thumbnails/stickers/519.webp",
       "size": 3663912,
+      "width": 1351,
+      "height": 2660,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "520.png",
       "path": "images/520.png",
+      "thumbnail": "assets/thumbnails/stickers/520.webp",
       "size": 2360837,
+      "width": 1288,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "521.png",
       "path": "images/521.png",
+      "thumbnail": "assets/thumbnails/stickers/521.webp",
       "size": 3071658,
+      "width": 1600,
+      "height": 2400,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "522.png",
       "path": "images/522.png",
+      "thumbnail": "assets/thumbnails/stickers/522.webp",
       "size": 1973367,
+      "width": 884,
+      "height": 1500,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "523.png",
       "path": "images/523.png",
+      "thumbnail": "assets/thumbnails/stickers/523.webp",
       "size": 626666,
+      "width": 796,
+      "height": 1200,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "524.png",
       "path": "images/524.png",
+      "thumbnail": "assets/thumbnails/stickers/524.webp",
       "size": 934169,
+      "width": 1197,
+      "height": 2098,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "525.png",
       "path": "images/525.png",
+      "thumbnail": "assets/thumbnails/stickers/525.webp",
       "size": 3666183,
+      "width": 1631,
+      "height": 1960,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "526.png",
       "path": "images/526.png",
+      "thumbnail": "assets/thumbnails/stickers/526.webp",
       "size": 4818250,
+      "width": 1792,
+      "height": 2867,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "527.png",
       "path": "images/527.png",
+      "thumbnail": "assets/thumbnails/stickers/527.webp",
       "size": 1894424,
+      "width": 1371,
+      "height": 1871,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "528.png",
       "path": "images/528.png",
+      "thumbnail": "assets/thumbnails/stickers/528.webp",
       "size": 2450088,
+      "width": 1500,
+      "height": 2382,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "529.png",
       "path": "images/529.png",
+      "thumbnail": "assets/thumbnails/stickers/529.webp",
       "size": 3869918,
+      "width": 1185,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "530.png",
       "path": "images/530.png",
+      "thumbnail": "assets/thumbnails/stickers/530.webp",
       "size": 2671376,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "531.png",
       "path": "images/531.png",
+      "thumbnail": "assets/thumbnails/stickers/531.webp",
       "size": 5832990,
+      "width": 2600,
+      "height": 3541,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "532.png",
       "path": "images/532.png",
+      "thumbnail": "assets/thumbnails/stickers/532.webp",
       "size": 2022311,
+      "width": 1447,
+      "height": 2047,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "533.png",
       "path": "images/533.png",
+      "thumbnail": "assets/thumbnails/stickers/533.webp",
       "size": 4920186,
+      "width": 2389,
+      "height": 4096,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "534.png",
       "path": "images/534.png",
+      "thumbnail": "assets/thumbnails/stickers/534.webp",
       "size": 2290735,
+      "width": 1114,
+      "height": 1960,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "535.png",
       "path": "images/535.png",
+      "thumbnail": "assets/thumbnails/stickers/535.webp",
       "size": 4664021,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "536.png",
       "path": "images/536.png",
+      "thumbnail": "assets/thumbnails/stickers/536.webp",
       "size": 3706014,
+      "width": 1700,
+      "height": 2818,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "537.png",
       "path": "images/537.png",
+      "thumbnail": "assets/thumbnails/stickers/537.webp",
       "size": 3534860,
+      "width": 1429,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "538.png",
       "path": "images/538.png",
+      "thumbnail": "assets/thumbnails/stickers/538.webp",
       "size": 3857677,
+      "width": 2039,
+      "height": 2894,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "539.png",
       "path": "images/539.png",
+      "thumbnail": "assets/thumbnails/stickers/539.webp",
       "size": 2017666,
+      "width": 1480,
+      "height": 2093,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "540.png",
       "path": "images/540.png",
+      "thumbnail": "assets/thumbnails/stickers/540.webp",
       "size": 1377694,
+      "width": 1190,
+      "height": 1584,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "541.png",
       "path": "images/541.png",
+      "thumbnail": "assets/thumbnails/stickers/541.webp",
       "size": 5683403,
+      "width": 2324,
+      "height": 3287,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "542.png",
       "path": "images/542.png",
+      "thumbnail": "assets/thumbnails/stickers/542.webp",
       "size": 3245799,
+      "width": 2315,
+      "height": 3274,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "543.png",
       "path": "images/543.png",
+      "thumbnail": "assets/thumbnails/stickers/543.webp",
       "size": 935985,
+      "width": 631,
+      "height": 1199,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "544.png",
       "path": "images/544.png",
+      "thumbnail": "assets/thumbnails/stickers/544.webp",
       "size": 1977288,
+      "width": 960,
+      "height": 1776,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "545.png",
       "path": "images/545.png",
+      "thumbnail": "assets/thumbnails/stickers/545.webp",
       "size": 4797348,
+      "width": 2490,
+      "height": 3675,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "546.png",
       "path": "images/546.png",
+      "thumbnail": "assets/thumbnails/stickers/546.webp",
       "size": 1521959,
+      "width": 1008,
+      "height": 1793,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "547.png",
       "path": "images/547.png",
+      "thumbnail": "assets/thumbnails/stickers/547.webp",
       "size": 2695267,
+      "width": 1194,
+      "height": 2007,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "548.png",
       "path": "images/548.png",
+      "thumbnail": "assets/thumbnails/stickers/548.webp",
       "size": 1186666,
+      "width": 866,
+      "height": 1344,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "549.png",
       "path": "images/549.png",
+      "thumbnail": "assets/thumbnails/stickers/549.webp",
       "size": 3116086,
+      "width": 1458,
+      "height": 2252,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "550.png",
       "path": "images/550.png",
+      "thumbnail": "assets/thumbnails/stickers/550.webp",
       "size": 3371652,
+      "width": 1755,
+      "height": 2478,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "551.png",
       "path": "images/551.png",
+      "thumbnail": "assets/thumbnails/stickers/551.webp",
       "size": 2105821,
+      "width": 1138,
+      "height": 1638,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "552.png",
       "path": "images/552.png",
+      "thumbnail": "assets/thumbnails/stickers/552.webp",
       "size": 3298495,
+      "width": 1302,
+      "height": 1841,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "553.png",
       "path": "images/553.png",
+      "thumbnail": "assets/thumbnails/stickers/553.webp",
       "size": 3019001,
+      "width": 1499,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "554.png",
       "path": "images/554.png",
+      "thumbnail": "assets/thumbnails/stickers/554.webp",
       "size": 3832767,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "555.png",
       "path": "images/555.png",
+      "thumbnail": "assets/thumbnails/stickers/555.webp",
       "size": 4220674,
+      "width": 1607,
+      "height": 2730,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "556.png",
       "path": "images/556.png",
+      "thumbnail": "assets/thumbnails/stickers/556.webp",
       "size": 2164677,
+      "width": 1561,
+      "height": 2315,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "557.png",
       "path": "images/557.png",
+      "thumbnail": "assets/thumbnails/stickers/557.webp",
       "size": 2920282,
+      "width": 1262,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "558.png",
       "path": "images/558.png",
+      "thumbnail": "assets/thumbnails/stickers/558.webp",
       "size": 850899,
+      "width": 968,
+      "height": 1344,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "559.png",
       "path": "images/559.png",
+      "thumbnail": "assets/thumbnails/stickers/559.webp",
       "size": 5664529,
+      "width": 1587,
+      "height": 3276,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "560.png",
       "path": "images/560.png",
+      "thumbnail": "assets/thumbnails/stickers/560.webp",
       "size": 2170010,
+      "width": 1151,
+      "height": 1638,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "561.png",
       "path": "images/561.png",
+      "thumbnail": "assets/thumbnails/stickers/561.webp",
       "size": 1564948,
+      "width": 1447,
+      "height": 1816,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "562.png",
       "path": "images/562.png",
+      "thumbnail": "assets/thumbnails/stickers/562.webp",
       "size": 2608072,
+      "width": 1536,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "563.png",
       "path": "images/563.png",
+      "thumbnail": "assets/thumbnails/stickers/563.webp",
       "size": 2669986,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "564.png",
       "path": "images/564.png",
+      "thumbnail": "assets/thumbnails/stickers/564.webp",
       "size": 2738356,
+      "width": 1251,
+      "height": 1700,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "565.png",
       "path": "images/565.png",
+      "thumbnail": "assets/thumbnails/stickers/565.webp",
       "size": 1500187,
+      "width": 1092,
+      "height": 1638,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "566.png",
       "path": "images/566.png",
+      "thumbnail": "assets/thumbnails/stickers/566.webp",
       "size": 3487538,
+      "width": 1912,
+      "height": 2851,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "567.png",
       "path": "images/567.png",
+      "thumbnail": "assets/thumbnails/stickers/567.webp",
       "size": 3633742,
+      "width": 1457,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "568.png",
       "path": "images/568.png",
+      "thumbnail": "assets/thumbnails/stickers/568.webp",
       "size": 2315885,
+      "width": 1440,
+      "height": 1920,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "569.png",
       "path": "images/569.png",
+      "thumbnail": "assets/thumbnails/stickers/569.webp",
       "size": 1985641,
+      "width": 1448,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "570.png",
       "path": "images/570.png",
+      "thumbnail": "assets/thumbnails/stickers/570.webp",
       "size": 1973153,
+      "width": 1254,
+      "height": 1771,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "571.png",
       "path": "images/571.png",
+      "thumbnail": "assets/thumbnails/stickers/571.webp",
       "size": 6223666,
+      "width": 2026,
+      "height": 2865,
+      "actualFormat": "PNG",
       "active": false
     },
     {
       "name": "572.png",
       "path": "images/572.png",
+      "thumbnail": "assets/thumbnails/stickers/572.webp",
       "size": 3037409,
+      "width": 1399,
+      "height": 2048,
+      "actualFormat": "PNG",
       "active": false
     }
   ]

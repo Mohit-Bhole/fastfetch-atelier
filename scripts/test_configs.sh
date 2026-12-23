@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+cd "$ROOT"
+
+echo "==> 1. Shell syntax & optional ShellCheck"
+bash -n launch.sh scripts/test_launcher.sh scripts/test_configs.sh
+if command -v shellcheck >/dev/null 2>&1; then
+  shellcheck launch.sh scripts/test_launcher.sh scripts/test_configs.sh
+else
+  echo "  SKIP: shellcheck not installed"
+fi
+
+echo "==> 2. Manifest & JSONC validation"
+python3 -m py_compile scripts/generate_manifest.py
+python3 scripts/generate_manifest.py --check
+
+echo "==> 3. Portable launcher, state, Python-free & security suite"
+bash scripts/test_launcher.sh
+
+echo "==> 4. Frontend syntax & security regression tests"
+if command -v node >/dev/null 2>&1; then
+  node --check app.js
+  node - <<'JS'
+const fs = require("fs");
+const assert = require("assert");
+const src = fs.readFileSync("app.js", "utf8");
+assert(!src.includes("uploadModeText.innerHTML"), "Unsafe uploadModeText.innerHTML found");
+
+function makeNode(tag) {
+  return { tag, style: {}, textContent: "", children: [], appendChild(c) { this.children.push(c); return c; } };
+}
+const mockDoc = {
+  createElement: (tag) => makeNode(tag),
+  createDocumentFragment: () => makeNode("#frag"),
+  createTextNode: (text) => ({ tag: "#text", textContent: text }),
+};
+const start = src.indexOf("const FASTFETCH_PALETTE");
+const end = src.indexOf("function buildAsciiCategoryChips");
+const { renderArtworkToFragment } = new Function("document", src.slice(start, end) + "\nreturn { renderArtworkToFragment };")(mockDoc);
+
+const ansi = renderArtworkToFragment("\x1b[1;38;5;196mOK\x1b[2J\x1b[0m", { ansi: true });
+assert.strictEqual(ansi.children[0].textContent, "OK");
+assert.strictEqual(ansi.children[0].style.fontWeight, "700");
+
+const ph = renderArtworkToFragment("$HOME $1ok", { ansi: false });
+assert.strictEqual(ph.children[0].textContent, "$HOME ");
+assert.strictEqual(ph.children[1].textContent, "ok");
+console.log("  PASS: app.js ANSI, placeholder, and XSS checks");
+JS
+else
+  echo "  SKIP: node not installed"
+fi
+
+echo "All validation checks passed."

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FastFetch Stickers — Material 3 Gallery</title>
+  <title>FastFetch Atelier — Make your terminal yours.</title>
+  <meta name="description" content="A curated customization suite for FastFetch." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -19,7 +20,7 @@
           <span class="material-symbols-rounded">terminal</span>
         </div>
         <div class="brand-text">
-          <h1>FastFetch Stickers</h1>
+          <h1>FastFetch Atelier</h1>
           <span class="subtitle" id="repoSubtitle">Loading repository...</span>
         </div>
       </div>
@@ -54,8 +55,27 @@
   </header>
 
   <main class="container">
+    <!-- Section Tabs: Stickers | ASCII Art | Configs -->
+    <nav class="m3-tabs" role="tablist" aria-label="Gallery sections">
+      <button class="m3-tab active" data-tab="stickers" role="tab" aria-selected="true">
+        <span class="material-symbols-rounded">image</span>
+        <span>Stickers</span>
+        <span class="chip-count" id="tabCountStickers">0</span>
+      </button>
+      <button class="m3-tab" data-tab="ascii" role="tab" aria-selected="false">
+        <span class="material-symbols-rounded">code</span>
+        <span>ASCII Art</span>
+        <span class="chip-count" id="tabCountAscii">0</span>
+      </button>
+      <button class="m3-tab" data-tab="configs" role="tab" aria-selected="false">
+        <span class="material-symbols-rounded">tune</span>
+        <span>Configs (.jsonc)</span>
+        <span class="chip-count" id="tabCountConfigs">0</span>
+      </button>
+    </nav>
+
     <!-- Filter & Controls Bar -->
-    <section class="controls-bar" aria-label="Filters and view controls">
+    <section class="controls-bar" id="stickerControlsBar" aria-label="Filters and view controls">
       <div class="chip-group" role="tablist">
         <button class="m3-chip active" data-filter="all">
           <span class="material-symbols-rounded">grid_view</span>
@@ -118,11 +138,39 @@
       </div>
     </section>
 
+    <!-- ASCII Art Controls Bar -->
+    <section class="controls-bar hidden" id="asciiControlsBar" aria-label="ASCII filters and controls">
+      <div class="chip-group" id="asciiCategoryChips" role="tablist" aria-label="ASCII categories"></div>
+      <div class="view-controls">
+        <div class="segmented-btn" id="asciiFormatFilter" role="group" aria-label="Format filter">
+          <button class="seg-item active" data-format="all" title="All formats">All</button>
+          <button class="seg-item" data-format="plain" title="Plain text">Plain</button>
+          <button class="seg-item" data-format="ansi" title="ANSI colored">ANSI</button>
+        </div>
+        <label class="select-wrap">
+          <span class="material-symbols-rounded">sort</span>
+          <select id="asciiSortSelect" aria-label="Sort ASCII artwork">
+            <option value="name-asc">Name (A–Z)</option>
+            <option value="name-desc">Name (Z–A)</option>
+            <option value="width-desc">Width (Widest)</option>
+            <option value="height-desc">Height (Tallest)</option>
+            <option value="size-desc">Size (Largest)</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
     <!-- Status / Empty State -->
     <div id="statusBanner" class="status-banner hidden"></div>
 
     <!-- Sticker Grid -->
     <section id="stickerGrid" class="sticker-grid density-comfortable" aria-label="Sticker gallery"></section>
+
+    <!-- ASCII Art Grid -->
+    <section id="asciiGrid" class="ascii-grid hidden" aria-label="ASCII art gallery"></section>
+
+    <!-- Configs Grid -->
+    <section id="configsGrid" class="configs-grid hidden" aria-label="Fastfetch configs"></section>
 
     <div id="emptyState" class="empty-state hidden">
       <span class="material-symbols-rounded empty-icon">image_search</span>
@@ -137,6 +185,145 @@
     <span class="material-symbols-rounded">add_photo_alternate</span>
     <span>Add Sticker</span>
   </button>
+
+  <!-- Config Detail Modal -->
+  <dialog id="configDialog" class="m3-dialog preview-dialog">
+    <div class="dialog-header">
+      <div class="dialog-title-wrap">
+        <h2 id="configModalTitle">config.jsonc</h2>
+        <span id="configModalBadge" class="m3-badge">Preset</span>
+      </div>
+      <div class="dialog-header-actions">
+        <button id="configPrevBtn" class="icon-btn" title="Previous (Left Arrow)" aria-label="Previous config">
+          <span class="material-symbols-rounded">chevron_left</span>
+        </button>
+        <button id="configNextBtn" class="icon-btn" title="Next (Right Arrow)" aria-label="Next config">
+          <span class="material-symbols-rounded">chevron_right</span>
+        </button>
+        <button id="closeConfigBtn" class="icon-btn" title="Close (Esc)" aria-label="Close detail view">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="preview-body">
+      <div class="preview-stage-wrap">
+        <div id="configModalShotWrap" class="preview-stage bg-terminal config-shot-stage">
+          <img id="configModalShot" src="" alt="" />
+        </div>
+        <div class="meta-card">
+          <div class="meta-card-head">
+            <h3>JSONC Source</h3>
+            <button id="copyConfigModalSrcBtn" class="icon-btn small" title="Copy JSONC">
+              <span class="material-symbols-rounded">content_copy</span>
+            </button>
+          </div>
+          <pre id="configModalPre" class="code-snippet config-modal-pre"></pre>
+        </div>
+      </div>
+
+      <aside class="preview-sidebar">
+        <div class="meta-card">
+          <h3>Details</h3>
+          <dl class="meta-list">
+            <div><dt>Path</dt><dd id="cfgMetaPath">—</dd></div>
+            <div><dt>Modules</dt><dd id="cfgMetaModules">—</dd></div>
+            <div><dt>File Size</dt><dd id="cfgMetaSize">—</dd></div>
+          </dl>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-card-head">
+            <h3>Run Command</h3>
+            <button id="copyConfigCmdBtn" class="icon-btn small" title="Copy command">
+              <span class="material-symbols-rounded">content_copy</span>
+            </button>
+          </div>
+          <pre id="cfgRunCmd" class="code-snippet"></pre>
+        </div>
+
+        <div class="preview-actions">
+          <button id="configModalCopyBtn" class="btn filled full">
+            <span class="material-symbols-rounded">content_copy</span>
+            <span>Copy JSONC</span>
+          </button>
+          <button id="configModalDownloadBtn" class="btn tonal full">
+            <span class="material-symbols-rounded">download</span>
+            <span>Download Preset</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
+  <!-- ASCII Artwork Detail Modal -->
+  <dialog id="asciiDialog" class="m3-dialog preview-dialog">
+    <div class="dialog-header">
+      <div class="dialog-title-wrap">
+        <h2 id="asciiModalTitle">artwork.txt</h2>
+        <span id="asciiModalBadge" class="m3-badge hidden">ANSI</span>
+      </div>
+      <div class="dialog-header-actions">
+        <button id="asciiPrevBtn" class="icon-btn" title="Previous (Left Arrow)" aria-label="Previous artwork">
+          <span class="material-symbols-rounded">chevron_left</span>
+        </button>
+        <button id="asciiNextBtn" class="icon-btn" title="Next (Right Arrow)" aria-label="Next artwork">
+          <span class="material-symbols-rounded">chevron_right</span>
+        </button>
+        <button id="closeAsciiBtn" class="icon-btn" title="Close (Esc)" aria-label="Close detail view">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="preview-body">
+      <div class="preview-stage-wrap">
+        <div class="preview-stage bg-terminal ascii-detail-stage">
+          <pre id="asciiModalPre" class="ascii-detail-pre"></pre>
+        </div>
+      </div>
+
+      <aside class="preview-sidebar">
+        <div class="meta-card">
+          <h3>Artwork Details</h3>
+          <dl class="meta-list">
+            <div><dt>Category</dt><dd id="asciiMetaCat">—</dd></div>
+            <div><dt>Dimensions</dt><dd id="asciiMetaDims">—</dd></div>
+            <div><dt>Format</dt><dd id="asciiMetaFmt">—</dd></div>
+            <div><dt>Encoding</dt><dd id="asciiMetaEnc">—</dd></div>
+            <div><dt>Artist</dt><dd id="asciiMetaArtist">—</dd></div>
+            <div><dt>License</dt><dd id="asciiMetaLicense">—</dd></div>
+            <div><dt>Source</dt><dd id="asciiMetaSource">—</dd></div>
+          </dl>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-card-head">
+            <h3>Fastfetch Config</h3>
+            <button id="copyAsciiConfigBtn" class="icon-btn small" title="Copy config snippet">
+              <span class="material-symbols-rounded">content_copy</span>
+            </button>
+          </div>
+          <pre id="asciiConfigSnippet" class="code-snippet"></pre>
+        </div>
+
+        <div class="preview-actions">
+          <button id="asciiCopyRawBtn" class="btn filled full">
+            <span class="material-symbols-rounded">content_copy</span>
+            <span>Copy Artwork</span>
+          </button>
+          <button id="asciiDownloadBtn" class="btn tonal full">
+            <span class="material-symbols-rounded">download</span>
+            <span>Download File</span>
+          </button>
+          <a id="asciiLicenseLink" class="btn text full hidden" target="_blank" rel="noopener noreferrer">
+            <span class="material-symbols-rounded">gavel</span>
+            <span>View License Text</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </dialog>
 
   <!-- Preview Lightbox Modal -->
   <dialog id="previewDialog" class="m3-dialog preview-dialog">
@@ -252,7 +439,15 @@
             </label>
             <label class="m3-checkbox">
               <input id="convertPngCheck" type="checkbox" checked />
-              <span>Optimize / convert to PNG (max 1024px)</span>
+              <span>Optimize / compress PNG</span>
+            </label>
+            <label class="m3-field">
+              <span>Compression preset</span>
+              <select id="compressPresetSelect" class="m3-select-input">
+                <option value="balanced">Balanced (max 800px, ~70% smaller)</option>
+                <option value="compact">Compact (max 512px, smallest)</option>
+                <option value="hq">High Quality (max 1024px)</option>
+              </select>
             </label>
           </div>
         </div>

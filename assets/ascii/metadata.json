@@ -1,0 +1,773 @@
+{
+  "assets/ascii/abstract/chess.ansi": {
+    "artist": "NNB (NNBnh)",
+    "source": "https://github.com/NNBnh/ansi/blob/b463d67af74de1c6d595408f1fd04b206c7db036/chess.ansi",
+    "license": "GPL-3.0",
+    "licenseFile": "assets/ascii/licenses/GPL-3.0-NNBnh.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/abstract/roy-absa.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-ABSA.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/abstract/roy-accl.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-ACCL.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/abstract/roy-accn.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-ACCN.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/abstract/roy-afs.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-AFS.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/abstract/roy-aloh.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-ALOH.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/abstract/roy-ambl.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-AMBL.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/abstract/roy-ambn.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-AMBN.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/abstract/roy-amda.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-AMDA.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/abstract/roy-apoc.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-APOC.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/abstract/roy-bion.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-BION.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/animals/garuda_dragon.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/g/garuda_dragon.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/anime/berserkarch.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/b/berserkarch.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/anime/lainos.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/l/lainos.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/gaming/amogos.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/amogos.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/gaming/blackmesa.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/b/blackmesa.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/gaming/gamebtw.ansi": {
+    "artist": "NNB (NNBnh)",
+    "source": "https://github.com/NNBnh/ansi/blob/b463d67af74de1c6d595408f1fd04b206c7db036/gamebtw.ansi",
+    "license": "GPL-3.0",
+    "licenseFile": "assets/ascii/licenses/GPL-3.0-NNBnh.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/adelie.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/adelie.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/aeon.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/aeon.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/aeros.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/aeros.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/aerynos.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/aerynos.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/afterglow.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/afterglow.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/almalinux.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/almalinux.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/alpine.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/alpine.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/altlinux.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/altlinux.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/anarchy.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/anarchy.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/android.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/android.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/antergos.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/antergos.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/arch.txt": {
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8",
+    "license": "Starter asset",
+    "source": "Local repository starter collection"
+  },
+  "assets/ascii/logos/bedrock.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/b/bedrock.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/biglinux.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/b/biglinux.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/blackarch.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/b/blackarch.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/dahlia.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/d/dahlia.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/debian.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/d/debian.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/deepin.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/d/deepin.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/devuan.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/d/devuan.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/dietpi.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/d/dietpi.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/fedora.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/f/fedora.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/fedora_silverblue.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/f/fedora_silverblue.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/galliumos.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/g/galliumos.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/garuda.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/g/garuda.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/gentoo.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/g/gentoo.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/ghostbsd.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/g/ghostbsd.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/kaisen.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/k/kaisen.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/kali.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/k/kali.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/kaos.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/k/kaos.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/kdeneon.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/k/kdeneon.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/lfs.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/l/lfs.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/libreelec.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/l/libreelec.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/ubuntu.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/u/ubuntu.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/ubuntu_budgie.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/u/ubuntu_budgie.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/logos/ubuntu_mate.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/u/ubuntu_mate.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/minimal/alpine_small.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/alpine_small.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/minimal/amazon.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/amazon.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/minimal/android_small.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/android_small.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/minimal/arch-mini.txt": {
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8",
+    "license": "Starter asset",
+    "source": "Local repository starter collection"
+  },
+  "assets/ascii/minimal/bedrock_small.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/b/bedrock_small.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/minimal/cat.txt": {
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8",
+    "license": "Starter asset",
+    "source": "Local repository starter collection"
+  },
+  "assets/ascii/minimal/debian_small.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/d/debian_small.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/minimal/devuan_small.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/d/devuan_small.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/minimal/fastfetch.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/f/fastfetch.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/minimal/fedora_small.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/f/fedora_small.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/minimal/gentoo_small.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/g/gentoo_small.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/minimal/kali_small.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/k/kali_small.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/retro/aix.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/aix.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/retro/amiga.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/a/amiga.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/retro/bitrig.txt": {
+    "artist": "FastFetch Contributors",
+    "source": "https://github.com/fastfetch-cli/fastfetch/blob/82f05750afccddf6deb9ae2c1b184c67955491dc/src/logo/ascii/b/bitrig.txt",
+    "license": "MIT",
+    "licenseFile": "assets/ascii/licenses/MIT-fastfetch.txt",
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8"
+  },
+  "assets/ascii/retro/fastfetch.txt": {
+    "encoding": "utf-8",
+    "originalEncoding": "utf-8",
+    "license": "Starter asset",
+    "source": "Local repository starter collection"
+  },
+  "assets/ascii/retro/roy-amkd.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-AMKD.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-blhd.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-BLHD.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-ck.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-CK.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-cncd.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-CNCD.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-ctxd.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-CTXD.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-cyd1.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-CYD1.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-cyd2.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-CYD2.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-dodl.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-DODL.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-dtc4.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-DTC4.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-dtcd.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-DTCD.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-eod3.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-EOD3.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-eodd.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-EODD.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-epcd.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-EPCD.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-estd.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-ESTD.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-etd2.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-ETD2.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-hbdd.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-HBDD.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-imp2.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-IMP2.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-impd.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-IMPD.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-invi.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-INVI.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-kind.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-KIND.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-knd.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-KND.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-lld2.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-LLD2.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-lng2.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-LNG2.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-m8d.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-M8D.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  },
+  "assets/ascii/retro/roy-mtyd.txt": {
+    "artist": "Carsten Cumbrowski (Roy/SAC)",
+    "source": "https://www.roysac.com/images/galleries/ZIP/Roy_ASCII.ZIP",
+    "license": "FAL-1.3 (Roy/SAC 2006-07-06 PD + 2008-08-24 FAL 1.3 clarification)",
+    "encoding": "utf-8",
+    "originalEncoding": "cp437",
+    "originalPath": "assets/ascii-originals/roy/ROY-MTYD.ASC",
+    "licenseFile": "assets/ascii/licenses/FAL-1.3.txt"
+  }
+}

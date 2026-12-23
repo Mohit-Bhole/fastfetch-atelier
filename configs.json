@@ -1,0 +1,59 @@
+{
+  "count": 6,
+  "configs": [
+    {
+      "name": "config",
+      "displayName": "Default",
+      "filename": "config.jsonc",
+      "path": "config.jsonc",
+      "size": 1910,
+      "modules": 18,
+      "screenshot": "assets/screenshots/configs/config.png"
+    },
+    {
+      "name": "ascii",
+      "displayName": "ASCII",
+      "filename": "ascii.jsonc",
+      "path": "configs/ascii.jsonc",
+      "size": 1118,
+      "modules": 13,
+      "screenshot": "assets/screenshots/configs/ascii.png"
+    },
+    {
+      "name": "cyberpunk",
+      "displayName": "Cyberpunk",
+      "filename": "cyberpunk.jsonc",
+      "path": "configs/cyberpunk.jsonc",
+      "size": 1201,
+      "modules": 14,
+      "screenshot": "assets/screenshots/configs/cyberpunk.png"
+    },
+    {
+      "name": "detailed",
+      "displayName": "Detailed",
+      "filename": "detailed.jsonc",
+      "path": "configs/detailed.jsonc",
+      "size": 1695,
+      "modules": 23,
+      "screenshot": "assets/screenshots/configs/detailed.png"
+    },
+    {
+      "name": "minimal",
+      "displayName": "Minimal",
+      "filename": "minimal.jsonc",
+      "path": "configs/minimal.jsonc",
+      "size": 771,
+      "modules": 9,
+      "screenshot": "assets/screenshots/configs/minimal.png"
+    },
+    {
+      "name": "startup",
+      "displayName": "Startup",
+      "filename": "startup.jsonc",
+      "path": "startup.jsonc",
+      "size": 1801,
+      "modules": 17,
+      "screenshot": "assets/screenshots/configs/startup.png"
+    }
+  ]
+}
