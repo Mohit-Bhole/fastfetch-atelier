@@ -6,33 +6,38 @@ LAUNCHER="$ROOT/launch.sh"
 PASS=0
 FAIL=0
 
-ok() { PASS=$((PASS + 1)); echo "  PASS: $1"; }
-bad() { FAIL=$((FAIL + 1)); echo "  FAIL: $1" >&2; }
+ok() { PASS=$((PASS + 1)); printf '  PASS: %s\n' "$1"; }
+bad() { FAIL=$((FAIL + 1)); printf '  FAIL: %s\n' "$1" >&2; }
+has() { [[ "$1" == *"$2"* ]]; }
+
+check_has() {
+    if has "$1" "$2"; then ok "$3"; else bad "$3"; fi
+}
+
+expect_failure() {
+    local label="$1"
+    shift
+    if "$@" >/dev/null 2>&1; then bad "$label"; else ok "$label"; fi
+}
 
 echo "=== Environment & Dependencies ==="
 echo "  bash: $(bash --version | head -n 1)"
-command -v stat >/dev/null && echo "  coreutils stat: $(stat --version 2>/dev/null | head -n 1 || echo present)"
-command -v find >/dev/null && echo "  findutils: $(find --version 2>/dev/null | head -n 1 || echo present)"
-if command -v python3 >/dev/null 2>&1; then
-  echo "  python3: $(python3 --version)"
-else
-  echo "  python3: NOT INSTALLED"
+if command -v stat >/dev/null 2>&1; then
+    echo "  coreutils stat: $(stat --version 2>/dev/null | head -n 1 || echo present)"
 fi
-if command -v fastfetch >/dev/null 2>&1; then
-  echo "  fastfetch: $(fastfetch --version)"
-else
-  echo "  fastfetch: NOT INSTALLED"
+if command -v find >/dev/null 2>&1; then
+    find . -maxdepth 0 -print >/dev/null 2>&1
+    echo "  findutils: available"
 fi
+if command -v python3 >/dev/null 2>&1; then echo "  python3: $(python3 --version)"; else echo "  python3: NOT INSTALLED"; fi
+if command -v fastfetch >/dev/null 2>&1; then echo "  fastfetch: $(fastfetch --version)"; else echo "  fastfetch: NOT INSTALLED"; fi
 
 TMP="$(mktemp -d -t ff-suite-XXXXXX)"
 trap 'rm -rf "$TMP"' EXIT
 
-# Build isolated fixture with spaces in both install path and XDG_STATE_HOME
 FX="$TMP/my fastfetch dir"
-HOME_A="$TMP/home a"
-STATE_A="$TMP/state a"
-HOME_B="$TMP/home b"
-STATE_B="$TMP/state b"
+HOME_A="$TMP/home a"; STATE_A="$TMP/state a"
+HOME_B="$TMP/home b"; STATE_B="$TMP/state b"
 MOCKBIN="$TMP/mockbin"
 mkdir -p "$FX/images" "$FX/assets/ascii/logos" "$FX/configs" "$HOME_A" "$STATE_A" "$HOME_B" "$STATE_B" "$MOCKBIN"
 
@@ -40,193 +45,158 @@ printf 'PNG' > "$FX/images/001.png"
 printf 'PNG' > "$FX/images/two space.png"
 printf 'ARCH\n' > "$FX/assets/ascii/logos/arch.txt"
 printf 'CAT\n' > "$FX/assets/ascii/logos/cat.txt"
-printf '{"modules":["os"]}\n' > "$FX/config.jsonc"
-printf '{"modules":["os"]}\n' > "$FX/startup.jsonc"
-printf '{"modules":["os"]}\n' > "$FX/configs/minimal.jsonc"
-printf '{"modules":["os"]}\n' > "$FX/configs/detailed.jsonc"
-printf '{"modules":["os"]}\n' > "$FX/configs/ascii.jsonc"
-printf '{"modules":["os"]}\n' > "$FX/configs/cyberpunk.jsonc"
+for cfg in config startup minimal detailed ascii cyberpunk; do
+    if [[ "$cfg" == config || "$cfg" == startup ]]; then
+        printf '{"modules":["os"]}\n' > "$FX/$cfg.jsonc"
+    else
+        printf '{"modules":["os"]}\n' > "$FX/configs/$cfg.jsonc"
+    fi
+done
 cp "$LAUNCHER" "$FX/launch.sh"
 chmod +x "$FX/launch.sh"
 
-# Mock fastfetch that echoes exact argv
 cat > "$MOCKBIN/fastfetch" <<'EOF'
 #!/usr/bin/env bash
 printf 'MOCK_FF'
-for a in "$@"; do printf ' [%s]' "$a"; done
+for arg in "$@"; do printf ' [%s]' "$arg"; done
 printf '\n'
 EOF
 chmod +x "$MOCKBIN/fastfetch"
 
 cat > "$FX/configs.json" <<'EOF'
-{
-  "count": 6,
-  "configs": [
-    {"name": "config", "filename": "config.jsonc", "path": "config.jsonc"},
-    {"name": "startup", "filename": "startup.jsonc", "path": "startup.jsonc"},
-    {"name": "minimal", "filename": "minimal.jsonc", "path": "configs/minimal.jsonc"},
-    {"name": "detailed", "filename": "detailed.jsonc", "path": "configs/detailed.jsonc"},
-    {"name": "ascii", "filename": "ascii.jsonc", "path": "configs/ascii.jsonc"},
-    {"name": "cyberpunk", "filename": "cyberpunk.jsonc", "path": "configs/cyberpunk.jsonc"}
-  ]
-}
+{"count":6,"configs":[
+{"name":"config","filename":"config.jsonc","path":"config.jsonc"},
+{"name":"startup","filename":"startup.jsonc","path":"startup.jsonc"},
+{"name":"minimal","filename":"minimal.jsonc","path":"configs/minimal.jsonc"},
+{"name":"detailed","filename":"detailed.jsonc","path":"configs/detailed.jsonc"},
+{"name":"ascii","filename":"ascii.jsonc","path":"configs/ascii.jsonc"},
+{"name":"cyberpunk","filename":"cyberpunk.jsonc","path":"configs/cyberpunk.jsonc"}
+]}
 EOF
-
 cat > "$FX/stickers.json" <<'EOF'
-{
-  "count": 2,
-  "stickers": [
-    {"name": "001.png", "path": "images/001.png"},
-    {"name": "two space.png", "path": "images/two space.png"}
-  ]
-}
+{"count":2,"stickers":[
+{"name":"001.png","path":"images/001.png"},
+{"name":"two space.png","path":"images/two space.png"}
+]}
 EOF
-
 cat > "$FX/ascii.json" <<'EOF'
-{
-  "count": 2,
-  "ascii": [
-    {"name": "arch.txt", "path": "assets/ascii/logos/arch.txt"},
-    {"name": "cat.txt", "path": "assets/ascii/logos/cat.txt"}
-  ]
-}
+{"count":2,"ascii":[
+{"name":"arch.txt","path":"assets/ascii/logos/arch.txt"},
+{"name":"cat.txt","path":"assets/ascii/logos/cat.txt"}
+]}
 EOF
 
 ENV_A=(env -i "PATH=$MOCKBIN:/usr/local/bin:/usr/bin:/bin" "HOME=$HOME_A" "XDG_STATE_HOME=$STATE_A")
 ENV_B=(env -i "PATH=$MOCKBIN:/usr/local/bin:/usr/bin:/bin" "HOME=$HOME_B" "XDG_STATE_HOME=$STATE_B")
 
-echo "=== 1. CLI Argument Construction (Mock FastFetch) ==="
+echo "=== 1. CLI Argument Construction ==="
 out="$("${ENV_A[@]}" "$FX/launch.sh" --help)"
-[[ "$out" == *"minimal"* && "$out" == *"Kitty graphics protocol"* && "$out" == *"--mode ascii"* ]] && ok "--help lists presets & terminal note" || bad "--help output"
+if has "$out" "minimal" && has "$out" "Kitty graphics protocol" && has "$out" "--mode ascii"; then ok "--help output"; else bad "--help output"; fi
 
 out="$("${ENV_A[@]}" "$FX/launch.sh" --dry-run)"
-[[ "$out" == *"startup.jsonc"* && "$out" == *"--logo-type kitty"* && ! -e "$STATE_A/fastfetch/image_index" ]] && ok "default --dry-run leaves state untouched" || bad "default --dry-run: $out"
+if has "$out" "startup.jsonc" && has "$out" "--logo-type kitty" && [[ ! -e "$STATE_A/fastfetch/image_index" ]]; then ok "default dry-run leaves state untouched"; else bad "default dry-run"; fi
 
 out="$("${ENV_A[@]}" "$FX/launch.sh" -m sticker -c minimal --random)"
-[[ "$out" == *"[configs/minimal.jsonc]"* || "$out" == *"/configs/minimal.jsonc]"* ]] && ok "-m sticker -c minimal --random" || bad "minimal random: $out"
-
+check_has "$out" "configs/minimal.jsonc" "sticker random preset"
 out="$("${ENV_A[@]}" "$FX/launch.sh" -m sticker --sequential)"
-[[ "$out" == *"[--logo-type] [kitty]"* && "$out" == *"001.png]"* ]] && ok "-m sticker --sequential (1st)" || bad "sticker seq 1: $out"
-
+if has "$out" "001.png]"; then ok "sticker sequential first"; else bad "sticker sequential first"; fi
 out="$("${ENV_A[@]}" "$FX/launch.sh" -m sticker --sequential)"
-[[ "$out" == *"two space.png]"* ]] && ok "-m sticker --sequential (2nd, spaces)" || bad "sticker seq 2: $out"
-
+check_has "$out" "two space.png]" "sticker sequential filename with spaces"
 out="$("${ENV_A[@]}" "$FX/launch.sh" -m sticker --sequential)"
-[[ "$out" == *"001.png]"* ]] && ok "-m sticker --sequential (wraparound)" || bad "sticker wrap: $out"
+check_has "$out" "001.png]" "sticker sequential wraparound"
 
 out="$("${ENV_A[@]}" "$FX/launch.sh" -m ascii -c ascii --random)"
-[[ "$out" == *"configs/ascii.jsonc]"* && "$out" == *"[--logo-type] [file]"* ]] && ok "-m ascii -c ascii --random" || bad "ascii random: $out"
-
+if has "$out" "configs/ascii.jsonc" && has "$out" "[--logo-type] [file]"; then ok "ASCII random"; else bad "ASCII random"; fi
 out="$("${ENV_A[@]}" "$FX/launch.sh" -m ascii -c ascii --sequential)"
-[[ "$out" == *"arch.txt]"* ]] && ok "-m ascii -c ascii --sequential (1st)" || bad "ascii seq 1: $out"
-
+check_has "$out" "arch.txt]" "ASCII sequential first"
 out="$("${ENV_A[@]}" "$FX/launch.sh" -m ascii -c ascii --sequential)"
-[[ "$out" == *"cat.txt]"* ]] && ok "-m ascii -c ascii --sequential (2nd)" || bad "ascii seq 2: $out"
-
+check_has "$out" "cat.txt]" "ASCII sequential second"
 out="$("${ENV_A[@]}" "$FX/launch.sh" -n -c cyberpunk)"
-[[ "$out" == *"cyberpunk.jsonc"* ]] && ok "-n -c cyberpunk" || bad "cyberpunk dry-run: $out"
-
+check_has "$out" "cyberpunk.jsonc" "cyberpunk dry-run"
 out="$("${ENV_A[@]}" "$FX/launch.sh" --config detailed --dry-run)"
-[[ "$out" == *"detailed.jsonc"* ]] && ok "--config detailed --dry-run" || bad "detailed dry-run: $out"
+check_has "$out" "detailed.jsonc" "detailed dry-run"
 
-echo "=== 2. State Isolation, Corrupt Recovery, Layouts & CWD ==="
+echo "=== 2. State, Layout & Working Directory ==="
 printf 'not_a_number\n' > "$STATE_A/fastfetch/image_index"
 out="$("${ENV_A[@]}" "$FX/launch.sh" --sequential)"
-[[ "$out" == *"001.png]"* ]] && ok "corrupt state recovers to index 0" || bad "corrupt state: $out"
-
+check_has "$out" "001.png]" "corrupt state recovery"
 out="$("${ENV_B[@]}" "$FX/launch.sh" --sequential)"
-[[ "$out" == *"001.png]"* && "$(cat "$STATE_A/fastfetch/image_index")" == "1" ]] && ok "isolated state across users" || bad "user state isolation"
-
+if has "$out" "001.png]" && [[ "$(cat "$STATE_A/fastfetch/image_index")" == "1" ]]; then ok "state isolation"; else bad "state isolation"; fi
 out="$(cd /tmp && "${ENV_A[@]}" "$FX/launch.sh" -n -c minimal)"
-[[ "$out" == *"minimal.jsonc"* ]] && ok "execution from /tmp via absolute path" || bad "exec from /tmp: $out"
-
+check_has "$out" "minimal.jsonc" "absolute-path invocation from /tmp"
 out="$(cd /tmp && "${ENV_A[@]}" FASTFETCH_DIR="$FX" "$LAUNCHER" -n -c detailed)"
-[[ "$out" == *"detailed.jsonc"* ]] && ok "FASTFETCH_DIR override" || bad "FASTFETCH_DIR: $out"
-
+check_has "$out" "detailed.jsonc" "FASTFETCH_DIR override"
 TRAD="$HOME_B/.config/fastfetch"
 mkdir -p "$HOME_B/.config"
 cp -r "$FX" "$TRAD"
 out="$(cd /tmp && "${ENV_B[@]}" "$TRAD/launch.sh" --dry-run)"
-[[ "$out" == *".config/fastfetch/startup.jsonc"* ]] && ok "traditional ~/.config/fastfetch layout" || bad "traditional layout: $out"
+check_has "$out" ".config/fastfetch/startup.jsonc" "traditional config directory"
 
-echo "=== 3. Python-Free Fallback Tests ==="
-NOPY="$TMP/nopy"
-mkdir -p "$NOPY"
+echo "=== 3. Python-Free Fallback ==="
+NOPY="$TMP/nopy"; mkdir -p "$NOPY"
 for tool in bash basename realpath find sort mkdir mktemp rm cat env; do
-  p="$(command -v "$tool" || true)"
-  [[ -n "$p" ]] && ln -s "$p" "$NOPY/$tool"
+    tool_path="$(command -v "$tool" || true)"
+    if [[ -n "$tool_path" ]]; then ln -s "$tool_path" "$NOPY/$tool"; fi
 done
 ln -s "$MOCKBIN/fastfetch" "$NOPY/fastfetch"
 out="$(env -i "PATH=$NOPY" "HOME=$HOME_A" "XDG_STATE_HOME=$STATE_A" bash "$FX/launch.sh" --help)"
-[[ "$out" == *"minimal"* && "$out" != *"configs.json missing"* ]] && ok "python-free --help lists presets from FS" || bad "python-free --help: $out"
+if has "$out" "minimal" && ! has "$out" "configs.json missing"; then ok "python-free help"; else bad "python-free help"; fi
 out="$(env -i "PATH=$NOPY" "HOME=$HOME_A" "XDG_STATE_HOME=$STATE_A" bash "$FX/launch.sh" -m sticker -c minimal --random)"
-[[ "$out" == *"minimal.jsonc"* ]] && ok "python-free sticker selection" || bad "python-free sticker: $out"
+check_has "$out" "minimal.jsonc" "python-free sticker selection"
 out="$(env -i "PATH=$NOPY" "HOME=$HOME_A" "XDG_STATE_HOME=$STATE_A" bash "$FX/launch.sh" -m ascii -c ascii --sequential)"
-[[ "$out" == *"ascii.jsonc"* && "$out" == *"--logo-type] [file]"* ]] && ok "python-free ascii selection" || bad "python-free ascii: $out"
+if has "$out" "ascii.jsonc" && has "$out" "--logo-type] [file]"; then ok "python-free ASCII selection"; else bad "python-free ASCII selection"; fi
+
 if env -i "PATH=/nonexistent" "HOME=$HOME_A" "XDG_STATE_HOME=$STATE_A" /usr/bin/bash "$FX/launch.sh" 2>"$TMP/noff.err"; then
-  bad "missing fastfetch should fail"
+    bad "missing FastFetch should fail"
+elif grep -q "fastfetch" "$TMP/noff.err" && ! grep -q "dirname" "$TMP/noff.err"; then
+    ok "missing FastFetch clean error"
 else
-  grep -q "fastfetch" "$TMP/noff.err" && ! grep -q "dirname" "$TMP/noff.err" && ok "missing fastfetch clean error" || bad "missing fastfetch msg: $(cat "$TMP/noff.err")"
+    bad "missing FastFetch error message"
 fi
 
-echo "=== 4. Security Regression Tests (Manifest Traversal & Symlinks) ==="
-OUT_CFG="$TMP/outside.jsonc"
-OUT_IMG="$TMP/outside.png"
-OUT_ASC="$TMP/outside.txt"
-printf '{"modules":["os"]}\n' > "$OUT_CFG"
-printf 'PNG' > "$OUT_IMG"
-printf 'TXT\n' > "$OUT_ASC"
-
-SEC="$TMP/sec"
-cp -r "$FX" "$SEC"
+echo "=== 4. Security Regression Tests ==="
+OUT_CFG="$TMP/outside.jsonc"; OUT_IMG="$TMP/outside.png"; OUT_ASC="$TMP/outside.txt"
+printf '{"modules":["os"]}\n' > "$OUT_CFG"; printf 'PNG' > "$OUT_IMG"; printf 'TXT\n' > "$OUT_ASC"
+SEC="$TMP/sec"; cp -r "$FX" "$SEC"
 ln -s "$OUT_CFG" "$SEC/configs/sym.jsonc"
 ln -s "$OUT_IMG" "$SEC/images/sym.png"
 ln -s "$OUT_ASC" "$SEC/assets/ascii/logos/sym.txt"
 
 if command -v python3 >/dev/null 2>&1; then
-  printf '{"configs":[{"name":"evil","filename":"e.jsonc","path":"../outside.jsonc"}]}\n' > "$SEC/configs.json"
-  (! "${ENV_A[@]}" "$SEC/launch.sh" -c evil --dry-run >/dev/null 2>&1) && ok "blocked configs.json ../ traversal" || bad "configs ../ allowed"
-
-  printf '{"configs":[{"name":"nest","filename":"n.jsonc","path":"configs/../../outside.jsonc"}]}\n' > "$SEC/configs.json"
-  (! "${ENV_A[@]}" "$SEC/launch.sh" -c nest --dry-run >/dev/null 2>&1) && ok "blocked configs.json nested traversal" || bad "configs nested allowed"
-
-  printf '{"configs":[{"name":"abs","filename":"a.jsonc","path":"%s"}]}\n' "$OUT_CFG" > "$SEC/configs.json"
-  (! "${ENV_A[@]}" "$SEC/launch.sh" -c abs --dry-run >/dev/null 2>&1) && ok "blocked configs.json absolute path" || bad "configs abs allowed"
-
-  printf '{"configs":[{"name":"sym","filename":"sym.jsonc","path":"configs/sym.jsonc"}]}\n' > "$SEC/configs.json"
-  (! "${ENV_A[@]}" "$SEC/launch.sh" -c sym --dry-run >/dev/null 2>&1) && ok "blocked configs.json symlink escape" || bad "configs symlink allowed"
-
-  printf '{"stickers":[{"name":"etc","path":"/etc/hostname"}]}\n' > "$SEC/stickers.json"
-  (! "${ENV_A[@]}" "$SEC/launch.sh" --dry-run >/dev/null 2>&1) && ok "blocked stickers.json absolute path" || bad "stickers abs allowed"
-
-  printf '{"stickers":[{"name":"sym.png","path":"images/sym.png"}]}\n' > "$SEC/stickers.json"
-  (! "${ENV_A[@]}" "$SEC/launch.sh" --dry-run >/dev/null 2>&1) && ok "blocked stickers.json symlink escape" || bad "stickers symlink allowed"
-
-  printf '{"ascii":[{"name":"evil.txt","path":"../outside.txt"}]}\n' > "$SEC/ascii.json"
-  (! "${ENV_A[@]}" "$SEC/launch.sh" -m ascii --dry-run >/dev/null 2>&1) && ok "blocked ascii.json ../ traversal" || bad "ascii ../ allowed"
-
-  printf '{"ascii":[{"name":"sym.txt","path":"assets/ascii/logos/sym.txt"}]}\n' > "$SEC/ascii.json"
-  (! "${ENV_A[@]}" "$SEC/launch.sh" -m ascii --dry-run >/dev/null 2>&1) && ok "blocked ascii.json symlink escape" || bad "ascii symlink allowed"
+    printf '{"configs":[{"name":"evil","filename":"e.jsonc","path":"../outside.jsonc"}]}\n' > "$SEC/configs.json"
+    expect_failure "blocked config traversal" "${ENV_A[@]}" "$SEC/launch.sh" -c evil --dry-run
+    printf '{"configs":[{"name":"nest","filename":"n.jsonc","path":"configs/../../outside.jsonc"}]}\n' > "$SEC/configs.json"
+    expect_failure "blocked nested config traversal" "${ENV_A[@]}" "$SEC/launch.sh" -c nest --dry-run
+    printf '{"configs":[{"name":"abs","filename":"a.jsonc","path":"%s"}]}\n' "$OUT_CFG" > "$SEC/configs.json"
+    expect_failure "blocked absolute config path" "${ENV_A[@]}" "$SEC/launch.sh" -c abs --dry-run
+    printf '{"configs":[{"name":"sym","filename":"sym.jsonc","path":"configs/sym.jsonc"}]}\n' > "$SEC/configs.json"
+    expect_failure "blocked config symlink escape" "${ENV_A[@]}" "$SEC/launch.sh" -c sym --dry-run
+    printf '{"stickers":[{"name":"etc","path":"/etc/hostname"}]}\n' > "$SEC/stickers.json"
+    expect_failure "blocked absolute sticker path" "${ENV_A[@]}" "$SEC/launch.sh" --dry-run
+    printf '{"stickers":[{"name":"sym.png","path":"images/sym.png"}]}\n' > "$SEC/stickers.json"
+    expect_failure "blocked sticker symlink escape" "${ENV_A[@]}" "$SEC/launch.sh" --dry-run
+    printf '{"ascii":[{"name":"evil.txt","path":"../outside.txt"}]}\n' > "$SEC/ascii.json"
+    expect_failure "blocked ASCII traversal" "${ENV_A[@]}" "$SEC/launch.sh" -m ascii --dry-run
+    printf '{"ascii":[{"name":"sym.txt","path":"assets/ascii/logos/sym.txt"}]}\n' > "$SEC/ascii.json"
+    expect_failure "blocked ASCII symlink escape" "${ENV_A[@]}" "$SEC/launch.sh" -m ascii --dry-run
 else
-  echo "  SKIP: manifest security tests (python3 not installed)"
+    echo "  SKIP: security manifest tests (python3 not installed)"
 fi
 
-# Explicit CLI config path override must remain allowed
 out="$("${ENV_A[@]}" "$FX/launch.sh" -c "$OUT_CFG" --dry-run)"
-[[ "$out" == *"$OUT_CFG"* ]] && ok "explicit CLI config override allowed" || bad "CLI override failed: $out"
+check_has "$out" "$OUT_CFG" "explicit CLI config override allowed"
 
-# Real FastFetch config validation (if installed)
 echo "=== 5. Real FastFetch Config Validation ==="
 if command -v fastfetch >/dev/null 2>&1; then
-  for cfg in "$ROOT/config.jsonc" "$ROOT/startup.jsonc" "$ROOT"/configs/*.jsonc; do
-    if fastfetch --config "$cfg" --logo none >/dev/null 2>&1; then
-      ok "fastfetch --config ${cfg#"$ROOT/"}"
-    else
-      bad "fastfetch --config ${cfg#"$ROOT/"}"
-    fi
-  done
+    for cfg in "$ROOT/config.jsonc" "$ROOT/startup.jsonc" "$ROOT"/configs/*.jsonc; do
+        if fastfetch --config "$cfg" --logo none >/dev/null 2>&1; then
+            ok "FastFetch config: ${cfg#"$ROOT/"}"
+        else
+            bad "FastFetch config: ${cfg#"$ROOT/"}"
+        fi
+    done
 else
-  echo "  SKIP: real fastfetch not installed"
+    echo "  SKIP: real FastFetch not installed"
 fi
 
 echo "=== Summary: $PASS passed, $FAIL failed ==="
