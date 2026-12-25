@@ -98,13 +98,14 @@ PY
 }
 
 echo "=== 1. Build Release Artifacts ==="
+EXPECTED_STICKERS="$(python3 -c 'import json, sys; print(len(json.load(open(sys.argv[1], encoding="utf-8"))["stickers"]))' "$REPO_ROOT/stickers.json")"
 RELEASE_DIR="$TMP/release/$TEST_VERSION"
 RUNTIME_DIR="$REPO_ROOT/dist/stickers-runtime-768"
 if [[ -f "$RUNTIME_DIR/stickers.json" && -d "$RUNTIME_DIR/images" ]]; then
   echo "  Using existing runtime stickers dir: $RUNTIME_DIR"
 else
   RUNTIME_DIR="$TMP/runtime-stickers-fixture"
-  echo "  dist/stickers-runtime-768 absent; generating 415 deterministic 1x1 PNG fixtures"
+  echo "  dist/stickers-runtime-768 absent; generating $EXPECTED_STICKERS deterministic 1x1 PNG fixtures"
   python3 - "$REPO_ROOT" "$RUNTIME_DIR" <<'PY'
 import json
 import pathlib
@@ -236,10 +237,10 @@ ALL_DIR="$TMP/install-all"
   --all-stickers >/dev/null
 
 installed_png_count="$(find "$ALL_DIR/images" -maxdepth 1 -type f -name '*.png' | wc -l)"
-if ((installed_png_count == 415)) && [[ -f "$ALL_DIR/stickers.json" ]]; then
-  ok "--all-stickers installed 415 PNGs and runtime stickers.json"
+if ((installed_png_count == EXPECTED_STICKERS)) && [[ -f "$ALL_DIR/stickers.json" ]]; then
+  ok "--all-stickers installed $EXPECTED_STICKERS PNGs and runtime stickers.json"
 else
-  bad "--all-stickers installed $installed_png_count PNGs (expected 415)"
+  bad "--all-stickers installed $installed_png_count PNGs (expected $EXPECTED_STICKERS)"
 fi
 
 echo "=== 4. Update with Locally Edited File & Unowned Files ==="
@@ -549,6 +550,50 @@ elif [[ -f "$S7_DIR/onlyonefield" ]] && grep -q "Malformed" "$TMP/s7.err"; then
   ok "malformed manifest line rejected and user file preserved"
 else
   bad "unexpected malformed manifest behavior: $(cat "$TMP/s7.err")"
+fi
+
+# Regression: build_release.sh derives sticker/ASCII counts from manifests (reduced fixture)
+RED_REPO="$TMP/reduced-repo"
+RED_RT="$TMP/reduced-rt"
+RED_OUT="$TMP/reduced-out"
+mkdir -p "$RED_REPO/scripts" "$RED_REPO/configs" "$RED_REPO/assets/ascii/logos" "$RED_REPO/assets/ascii/licenses" "$RED_RT/images"
+cp "$BUILDER" "$RED_REPO/scripts/build_release.sh"
+chmod +x "$RED_REPO/scripts/build_release.sh"
+cp "$REPO_ROOT/launch.sh" "$RED_REPO/launch.sh"
+cp "$REPO_ROOT/config.jsonc" "$REPO_ROOT/startup.jsonc" "$REPO_ROOT/configs.json" "$RED_REPO/"
+cp "$REPO_ROOT/configs/"*.jsonc "$RED_REPO/configs/"
+cp "$REPO_ROOT/assets/ascii/CREDITS.md" "$REPO_ROOT/assets/ascii/metadata.json" "$RED_REPO/assets/ascii/"
+cp "$REPO_ROOT/assets/ascii/licenses/"* "$RED_REPO/assets/ascii/licenses/"
+printf 'A\n' > "$RED_REPO/assets/ascii/logos/a.txt"
+printf 'B\n' > "$RED_REPO/assets/ascii/logos/b.txt"
+printf '{"count":2,"ascii":[{"name":"a.txt","path":"assets/ascii/logos/a.txt"},{"name":"b.txt","path":"assets/ascii/logos/b.txt"}]}\n' > "$RED_REPO/ascii.json"
+printf 'PNG1' > "$RED_RT/images/001.png"
+printf 'PNG2' > "$RED_RT/images/002.png"
+printf '{"directory":"images","maxDimension":768,"count":2,"stickers":[{"name":"001.png","path":"images/001.png"},{"name":"002.png","path":"images/002.png"}]}\n' > "$RED_RT/stickers.json"
+cp "$RED_RT/stickers.json" "$RED_REPO/stickers.json"
+
+if bash "$RED_REPO/scripts/build_release.sh" --version v0.0.1-red --out-dir "$RED_OUT" --runtime-stickers-dir "$RED_RT" >/dev/null 2>"$TMP/red.err"; then
+  ok "build_release.sh succeeds on reduced 2-sticker / 2-ASCII fixture"
+else
+  bad "build_release.sh failed on reduced fixture: $(cat "$TMP/red.err")"
+fi
+
+printf '{"count":0,"stickers":[]}\n' > "$RED_REPO/stickers.json"
+if bash "$RED_REPO/scripts/build_release.sh" --version v0.0.1-zero --out-dir "$TMP/zero-out" --runtime-stickers-dir "$RED_RT" >/dev/null 2>"$TMP/zero.err"; then
+  bad "build_release.sh should fail when manifest count is zero"
+elif grep -q "count must be > 0" "$TMP/zero.err"; then
+  ok "build_release.sh rejects zero manifest count"
+else
+  bad "build_release.sh zero count unexpected error: $(cat "$TMP/zero.err")"
+fi
+
+printf '{broken json\n' > "$RED_REPO/stickers.json"
+if bash "$RED_REPO/scripts/build_release.sh" --version v0.0.1-bad --out-dir "$TMP/badjson-out" --runtime-stickers-dir "$RED_RT" >/dev/null 2>"$TMP/badjson.err"; then
+  bad "build_release.sh should fail when manifest is unreadable"
+elif grep -q "Failed to read manifest" "$TMP/badjson.err"; then
+  ok "build_release.sh rejects unreadable manifest"
+else
+  bad "build_release.sh unreadable manifest unexpected error: $(cat "$TMP/badjson.err")"
 fi
 
 echo "=== Summary: $PASS passed, $FAIL failed ==="
