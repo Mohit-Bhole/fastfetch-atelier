@@ -52,6 +52,15 @@ assert.strictEqual(ansi.children[0].style.fontWeight, "700");
 const ph = renderArtworkToFragment("$HOME $1ok", { ansi: false });
 assert.strictEqual(ph.children[0].textContent, "$HOME ");
 assert.strictEqual(ph.children[1].textContent, "ok");
+
+// Regression 15: corrupted localStorage favorites must not throw at init
+const favHelperMatch = src.match(/function readFavorites\(\)[\s\S]*?\n  \}/);
+assert(favHelperMatch, "Missing safe readFavorites() helper in app.js");
+const readFavorites = new Function("localStorage", "STORAGE", favHelperMatch[0] + "\nreturn readFavorites;")(
+  { getItem: () => "{not-json" },
+  { FAVS: "ff_favorites" }
+);
+assert.deepStrictEqual(readFavorites(), []);
 console.log("  PASS: app.js ANSI, placeholder, and XSS checks");
 JS
 else

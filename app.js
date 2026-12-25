@@ -23,6 +23,15 @@
     return "";
   }
 
+  function readFavorites() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE.FAVS) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
   const state = {
     activeTab: "stickers",
     stickers: [],
@@ -38,7 +47,7 @@
     configCache: new Map(),
     configModalIndex: -1,
     filtered: [],
-    favorites: new Set(JSON.parse(localStorage.getItem(STORAGE.FAVS) || "[]")),
+    favorites: new Set(readFavorites()),
     selected: new Set(),
     selectMode: false,
     filter: "all",
