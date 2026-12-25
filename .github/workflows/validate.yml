@@ -37,12 +37,14 @@ jobs:
             install: apt-get update && apt-get install -y --no-install-recommends bash coreutils findutils ca-certificates curl
             install_ff: |
               curl -fsSL "https://github.com/fastfetch-cli/fastfetch/releases/download/2.73.1/fastfetch-linux-amd64.deb" -o /tmp/ff.deb
+              echo "2654351546c3a3ecb81f8ace541d797a35c88aa350b69649108d83ab07c2cc39  /tmp/ff.deb" | sha256sum -c -
               apt-get install -y --no-install-recommends /tmp/ff.deb && rm -f /tmp/ff.deb
           - distro: debian-12
             image: debian:bookworm
             install: apt-get update && apt-get install -y --no-install-recommends bash coreutils findutils ca-certificates curl
             install_ff: |
               curl -fsSL "https://github.com/fastfetch-cli/fastfetch/releases/download/2.73.1/fastfetch-linux-amd64.deb" -o /tmp/ff.deb
+              echo "2654351546c3a3ecb81f8ace541d797a35c88aa350b69649108d83ab07c2cc39  /tmp/ff.deb" | sha256sum -c -
               apt-get install -y --no-install-recommends /tmp/ff.deb && rm -f /tmp/ff.deb
           - distro: fedora-41
             image: fedora:41
