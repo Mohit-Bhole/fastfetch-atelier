@@ -170,13 +170,27 @@ def detect_repo_and_branch(root: Path) -> tuple[str, str]:
                 if m:
                     repo = m.group(1)
                     break
-        b_res = subprocess.run(
-            ["git", "-C", str(root), "rev-parse", "--abbrev-ref", "HEAD"],
-            capture_output=True,
-            text=True,
-        )
-        if b_res.returncode == 0 and b_res.stdout.strip():
-            branch = b_res.stdout.strip()
+        default_branch = ""
+        for remote in ("public", "origin"):
+            sym = subprocess.run(
+                ["git", "-C", str(root), "symbolic-ref", "--short", f"refs/remotes/{remote}/HEAD"],
+                capture_output=True,
+                text=True,
+            )
+            if sym.returncode == 0 and sym.stdout.strip():
+                ref = sym.stdout.strip()
+                default_branch = ref.split("/", 1)[1] if "/" in ref else ref
+                break
+        if default_branch:
+            branch = default_branch
+        else:
+            b_res = subprocess.run(
+                ["git", "-C", str(root), "rev-parse", "--abbrev-ref", "HEAD"],
+                capture_output=True,
+                text=True,
+            )
+            if b_res.returncode == 0 and b_res.stdout.strip():
+                branch = b_res.stdout.strip()
     except OSError:
         pass
     return repo, branch
