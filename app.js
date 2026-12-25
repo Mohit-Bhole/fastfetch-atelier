@@ -709,7 +709,7 @@
       {
         logo: {
           type: "file",
-          source: `~/.config/fastfetch/${item.path}`,
+          source: `~/.local/share/fastfetch-atelier/${item.path}`,
         },
       },
       null,
@@ -1147,8 +1147,8 @@
     el.configSnippet.textContent = JSON.stringify(
       {
         logo: {
-          type: "kitty-direct",
-          source: `~/.config/fastfetch/${s.path}`,
+          type: "kitty",
+          source: `~/.local/share/fastfetch-atelier/${s.path}`,
           width: 28,
           height: 14,
         },

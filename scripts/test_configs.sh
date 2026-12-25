@@ -61,6 +61,11 @@ const readFavorites = new Function("localStorage", "STORAGE", favHelperMatch[0] 
   { FAVS: "ff_favorites" }
 );
 assert.deepStrictEqual(readFavorites(), []);
+
+// Regression 16: generated snippets must match default install dir and kitty logo type
+assert(!src.includes("~/.config/fastfetch/"), "Snippet still hardcodes ~/.config/fastfetch/");
+assert(!src.includes('"kitty-direct"'), "Snippet still uses kitty-direct instead of kitty");
+assert(src.includes("~/.local/share/fastfetch-atelier/"), "Snippet missing default install dir");
 console.log("  PASS: app.js ANSI, placeholder, and XSS checks");
 JS
 else
