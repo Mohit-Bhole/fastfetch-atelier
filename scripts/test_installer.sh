@@ -83,8 +83,7 @@ PY
   local pid=$!
   printf -v "$pid_var" '%s' "$pid"
 
-  local i
-  for i in $(seq 1 50); do
+  for _ in $(seq 1 50); do
     if [[ -s "$port_file" ]]; then
       return 0
     fi
@@ -285,7 +284,7 @@ fi
 
 echo "=== 5. Checksum Mismatch (must fail) ==="
 BAD_RELEASE="$TMP/bad-release"
-cp -r "$RELEASE_DIR" "$BAD_RELEASE"
+cp -R "$RELEASE_DIR" "$BAD_RELEASE"
 # Corrupt core tarball and individual sticker 253 without updating SHA256SUMS.txt
 printf 'corrupt' >> "$BAD_RELEASE/fastfetch-atelier-core-${TEST_VERSION}.tar.gz"
 printf 'corrupt' >> "$BAD_RELEASE/sticker-253.png"
@@ -348,6 +347,87 @@ if [[ -f "$UNOWNED_ROOT" && "$(<"$UNOWNED_ROOT")" == "keep-root-file" \
   ok "--uninstall preserved unowned user files"
 else
   bad "--uninstall removed or damaged unowned user files"
+fi
+
+echo "=== 7. Regression Tests ==="
+SYM_INST="$TMP/sym-install"
+OUT_TARGET="$TMP/outside-target"
+mkdir -p "$OUT_TARGET"
+"${RUN_ENV[@]}" bash "$INSTALLER" \
+  --version "$TEST_VERSION" \
+  --base-url "$BASE_URL" \
+  --dir "$SYM_INST" \
+  --config minimal >/dev/null
+rm -rf "$SYM_INST/configs"
+ln -s "$OUT_TARGET" "$SYM_INST/configs"
+if "${RUN_ENV[@]}" bash "$INSTALLER" \
+  --version "$TEST_VERSION" \
+  --base-url "$BASE_URL" \
+  --dir "$SYM_INST" \
+  --config detailed \
+  >/dev/null 2>"$TMP/sym.err"; then
+  bad "symlinked subdirectory should have been rejected"
+else
+  if [[ ! -e "$OUT_TARGET/detailed.jsonc" ]] && grep -q "symlinked directory" "$TMP/sym.err"; then
+    ok "blocked symlinked subdirectory write outside --dir"
+  else
+    bad "unexpected symlinked subdirectory failure: $(cat "$TMP/sym.err")"
+  fi
+fi
+
+# Regression 2: missing realpath must abort --uninstall without deleting manifest
+NOREAL_BIN="$TMP/noreal-bin"
+mkdir -p "$NOREAL_BIN"
+for tool in bash tar gzip sha256sum awk grep mktemp find sort curl dirname basename mv rm install rmdir cut mkdir; do
+  tp="$(command -v "$tool" || true)"
+  if [[ -n "$tp" ]]; then ln -s "$tp" "$NOREAL_BIN/$tool"; fi
+done
+NOREAL_DIR="$TMP/noreal-uninstall"
+cp -R "$ALL_DIR" "$NOREAL_DIR"
+if env -i "PATH=$NOREAL_BIN" "HOME=$TEST_HOME" "XDG_CONFIG_HOME=$TEST_CONFIG" "XDG_STATE_HOME=$TEST_STATE" \
+  bash "$INSTALLER" --uninstall --dir "$NOREAL_DIR" \
+  >/dev/null 2>"$TMP/noreal-uninst.err"; then
+  bad "--uninstall without realpath should have failed"
+elif [[ -f "$NOREAL_DIR/.installed-manifest" && -f "$NOREAL_DIR/launch.sh" ]]; then
+  ok "--uninstall without realpath aborts and keeps manifest and files"
+else
+  bad "--uninstall without realpath damaged install (manifest/launch.sh missing)"
+fi
+
+# Regression 3: missing realpath must not bypass ~/.config/fastfetch guard, and subdirectories are blocked
+mkdir -p "$TEST_CONFIG/fastfetch"
+if env -i "PATH=$NOREAL_BIN" "HOME=$TEST_HOME" "XDG_CONFIG_HOME=$TEST_CONFIG" "XDG_STATE_HOME=$TEST_STATE" \
+  bash "$INSTALLER" --dry-run --dir "$TEST_CONFIG/fastfetch/" \
+  >/dev/null 2>"$TMP/noreal-guard.err"; then
+  bad "missing realpath should not bypass ~/.config/fastfetch guard"
+else
+  ok "missing realpath blocked before ~/.config/fastfetch guard"
+fi
+
+if "${RUN_ENV[@]}" bash "$INSTALLER" --dry-run --dir "$TEST_CONFIG/fastfetch/sub" \
+  >/dev/null 2>"$TMP/subdir-guard.err"; then
+  bad "subdirectory of ~/.config/fastfetch should be blocked"
+elif grep -q "Refusing to install" "$TMP/subdir-guard.err"; then
+  ok "blocked install into subdirectory of ~/.config/fastfetch"
+else
+  bad "unexpected ~/.config/fastfetch subdir error: $(cat "$TMP/subdir-guard.err")"
+fi
+
+# Regression 7: required tools (e.g. install, gzip) must be checked up front
+NOINST_BIN="$TMP/noinst-bin"
+mkdir -p "$NOINST_BIN"
+for tool in bash tar gzip sha256sum awk grep mktemp find sort curl dirname basename mv rm realpath rmdir cut mkdir; do
+  tp="$(command -v "$tool" || true)"
+  if [[ -n "$tp" ]]; then ln -s "$tp" "$NOINST_BIN/$tool"; fi
+done
+if env -i "PATH=$NOINST_BIN" "HOME=$TEST_HOME" "XDG_CONFIG_HOME=$TEST_CONFIG" "XDG_STATE_HOME=$TEST_STATE" \
+  bash "$INSTALLER" --version "$TEST_VERSION" --base-url "$BASE_URL" --dir "$TMP/noinst-dir" \
+  >/dev/null 2>"$TMP/noinst.err"; then
+  bad "missing install command should fail"
+elif grep -q "Required tool 'install' not found" "$TMP/noinst.err"; then
+  ok "missing install command rejected up front"
+else
+  bad "missing install command failed late: $(cat "$TMP/noinst.err")"
 fi
 
 echo "=== Summary: $PASS passed, $FAIL failed ==="

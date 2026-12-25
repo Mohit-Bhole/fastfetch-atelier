@@ -278,7 +278,7 @@ indiv_count="$(find "$OUT_DIR" -maxdepth 1 -type f -name 'sticker-*.png' | wc -l
 ((indiv_count == EXPECTED_STICKERS)) || { echo "Validation FAILED: expected $EXPECTED_STICKERS individual PNGs, got $indiv_count" >&2; exit 1; }
 
 # Compare SHA-256 of every archived PNG against individual sticker-<NNN>.png
-arch_hashes="$(cd -- "$VSTAGE/stickers/images" && LC_ALL=C sha256sum *.png | awk '{print $1 "  sticker-" $2}' | LC_ALL=C sort -k2)"
+arch_hashes="$(cd -- "$VSTAGE/stickers/images" && LC_ALL=C sha256sum -- *.png | awk '{print $1 "  sticker-" $2}' | LC_ALL=C sort -k2)"
 indiv_hashes="$(cd -- "$OUT_DIR" && LC_ALL=C sha256sum sticker-*.png | LC_ALL=C sort -k2)"
 if [[ "$arch_hashes" != "$indiv_hashes" ]]; then
   echo "Validation FAILED: individual sticker-*.png files differ from archive contents" >&2

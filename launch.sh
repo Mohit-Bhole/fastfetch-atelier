@@ -207,15 +207,15 @@ resolve_config() {
       return 0
     fi
     resolve_preset_by_name "$PRESET"
-  elif $MODE_EXPLICIT && [[ "$MODE" == "ascii" ]]; then
+    return 0
+  fi
+
+  local pref="" pref_rc=0
+  if $MODE_EXPLICIT && [[ "$MODE" == "ascii" ]]; then
     if [[ -f "$BASE_DIR/configs/ascii.jsonc" ]] && is_safe_subpath "$BASE_DIR/configs/ascii.jsonc" "$BASE_DIR"; then
       realpath -e -- "$BASE_DIR/configs/ascii.jsonc"
-    else
-      echo "Error: Default ASCII config '$BASE_DIR/configs/ascii.jsonc' not found" >&2
-      exit 1
+      return 0
     fi
-  else
-    local pref="" pref_rc=0
     pref="$(read_default_config_pref)" || pref_rc=$?
     if ((pref_rc == 0)) && [[ -n "$pref" ]]; then
       resolve_preset_by_name "$pref"
@@ -225,11 +225,29 @@ resolve_config() {
     fi
     if [[ -f "$BASE_DIR/startup.jsonc" ]] && is_safe_subpath "$BASE_DIR/startup.jsonc" "$BASE_DIR"; then
       realpath -e -- "$BASE_DIR/startup.jsonc"
-    else
-      echo "Error: Default startup config '$BASE_DIR/startup.jsonc' not found" >&2
-      exit 1
+      return 0
     fi
+    echo "Error: Default ASCII config '$BASE_DIR/configs/ascii.jsonc' not found" >&2
+    exit 1
   fi
+
+  pref="$(read_default_config_pref)" || pref_rc=$?
+  if ((pref_rc == 0)) && [[ -n "$pref" ]]; then
+    resolve_preset_by_name "$pref"
+    return 0
+  elif ((pref_rc == 2)); then
+    exit 1
+  fi
+  if [[ "$MODE" == "ascii" ]] && [[ -f "$BASE_DIR/configs/ascii.jsonc" ]] && is_safe_subpath "$BASE_DIR/configs/ascii.jsonc" "$BASE_DIR"; then
+    realpath -e -- "$BASE_DIR/configs/ascii.jsonc"
+    return 0
+  fi
+  if [[ -f "$BASE_DIR/startup.jsonc" ]] && is_safe_subpath "$BASE_DIR/startup.jsonc" "$BASE_DIR"; then
+    realpath -e -- "$BASE_DIR/startup.jsonc"
+    return 0
+  fi
+  echo "Error: Default startup config '$BASE_DIR/startup.jsonc' not found" >&2
+  exit 1
 }
 
 load_assets_from_manifest() {
@@ -289,28 +307,43 @@ read_manifest_assets() {
   rm -f "$tmp_list"
 }
 
-CONFIG="$(resolve_config)"
-assets=()
+load_mode_assets() {
+  local target_mode="$1"
+  assets=()
+  if [[ "$target_mode" == "ascii" ]]; then
+    ASSET_DIR="$ASCII_DIR"
+    STATE_FILE="$STATE_DIR/ascii_index"
+    if [[ -f "$BASE_DIR/ascii.json" ]] && command -v python3 >/dev/null 2>&1; then
+      read_manifest_assets "$BASE_DIR/ascii.json" "ascii" "$ASSET_DIR"
+    fi
+    if ((${#assets[@]} == 0)); then
+      mapfile -d '' assets < <(load_assets_from_fs "$ASSET_DIR" 2 ! -path "$ASSET_DIR/licenses/*" \( -iname '*.txt' -o -iname '*.ans' -o -iname '*.ansi' -o -iname '*.asc' \))
+    fi
+  else
+    ASSET_DIR="$IMG_DIR"
+    STATE_FILE="$STATE_DIR/image_index"
+    if [[ -f "$BASE_DIR/stickers.json" ]] && command -v python3 >/dev/null 2>&1; then
+      read_manifest_assets "$BASE_DIR/stickers.json" "stickers" "$ASSET_DIR"
+    fi
+    if ((${#assets[@]} == 0)); then
+      mapfile -d '' assets < <(load_assets_from_fs "$ASSET_DIR" 1 \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \))
+    fi
+  fi
+}
 
-if [[ "$MODE" == "ascii" ]]; then
-  ASSET_DIR="$ASCII_DIR"
-  STATE_FILE="$STATE_DIR/ascii_index"
-  if [[ -f "$BASE_DIR/ascii.json" ]] && command -v python3 >/dev/null 2>&1; then
-    read_manifest_assets "$BASE_DIR/ascii.json" "ascii" "$ASSET_DIR"
-  fi
-  if ((${#assets[@]} == 0)); then
-    mapfile -d '' assets < <(load_assets_from_fs "$ASSET_DIR" 2 \( -iname '*.txt' -o -iname '*.ans' -o -iname '*.ansi' -o -iname '*.asc' \))
-  fi
-else
-  ASSET_DIR="$IMG_DIR"
-  STATE_FILE="$STATE_DIR/image_index"
-  if [[ -f "$BASE_DIR/stickers.json" ]] && command -v python3 >/dev/null 2>&1; then
-    read_manifest_assets "$BASE_DIR/stickers.json" "stickers" "$ASSET_DIR"
-  fi
-  if ((${#assets[@]} == 0)); then
-    mapfile -d '' assets < <(load_assets_from_fs "$ASSET_DIR" 1 \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \))
+assets=()
+load_mode_assets "$MODE"
+if ((${#assets[@]} == 0)) && ! $MODE_EXPLICIT && [[ "$MODE" == "sticker" ]]; then
+  load_mode_assets "ascii"
+  if ((${#assets[@]} > 0)); then
+    MODE="ascii"
+  else
+    ASSET_DIR="$IMG_DIR"
+    STATE_FILE="$STATE_DIR/image_index"
   fi
 fi
+
+CONFIG="$(resolve_config)"
 
 if ((${#assets[@]} == 0)); then
   if ! $MODE_EXPLICIT; then

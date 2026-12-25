@@ -210,15 +210,14 @@ if [[ ! "$BASE_URL" =~ ^https?:// ]]; then
   exit 1
 fi
 
-# Never overwrite ~/.config/fastfetch
-if command -v realpath >/dev/null 2>&1; then
-  abs_install="$(realpath -m -- "$INSTALL_DIR")"
-  abs_user_ff="$(realpath -m -- "${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch")"
-else
-  abs_install="$INSTALL_DIR"
-  abs_user_ff="${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch"
+# Never overwrite ~/.config/fastfetch or any subdirectory inside it
+if ! command -v realpath >/dev/null 2>&1; then
+  echo "Error: Required tool 'realpath' not found (cannot safely verify install directory)." >&2
+  exit 1
 fi
-if [[ "$abs_install" == "$abs_user_ff" ]]; then
+abs_install="$(realpath -m -- "$INSTALL_DIR")"
+abs_user_ff="$(realpath -m -- "${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch")"
+if [[ "$abs_install" == "$abs_user_ff" || "$abs_install" == "$abs_user_ff"/* ]]; then
   echo "Error: Refusing to install into existing FastFetch config directory: $abs_user_ff" >&2
   echo "Choose a dedicated directory (default: \${XDG_DATA_HOME:-\$HOME/.local/share}/fastfetch-atelier)." >&2
   exit 1
@@ -226,7 +225,7 @@ fi
 INSTALL_DIR="$abs_install"
 
 # Check minimal required tools
-for tool in tar sha256sum awk grep mktemp find sort; do
+for tool in tar gzip sha256sum awk grep mktemp find sort install realpath mv rm rmdir mkdir dirname basename cut; do
   command -v "$tool" >/dev/null 2>&1 || {
     echo "Error: Required tool '$tool' not found" >&2
     exit 1
@@ -315,7 +314,6 @@ validate_archive_safe() {
 
 # Read existing manifest metadata (version, saved options, and tracked files)
 declare -A OLD_FILE_HASHES=()
-OLD_VERSION=""
 OLD_DEFAULT_PRESET=""
 OLD_CONFIGS_CSV=""
 OLD_STICKERS_CSV=""
@@ -326,11 +324,11 @@ OLD_ASCII_FILES_CSV=""
 load_installed_manifest() {
   local mf="$INSTALL_DIR/$MANIFEST_NAME"
   [[ -f "$mf" ]] || return 1
-  local line key val rest hash rel
+  local line rest hash rel
   while IFS= read -r line || [[ -n "$line" ]]; do
     line="${line%$'\r'}"
     case "$line" in
-      version=*) OLD_VERSION="${line#version=}" ;;
+      version=*) ;;
       default_preset=*) OLD_DEFAULT_PRESET="${line#default_preset=}" ;;
       configs=*) OLD_CONFIGS_CSV="${line#configs=}" ;;
       stickers=*) OLD_STICKERS_CSV="${line#stickers=}" ;;
@@ -356,6 +354,10 @@ load_installed_manifest() {
 
 # --- Uninstall mode ---
 if $DO_UNINSTALL; then
+  if ! command -v realpath >/dev/null 2>&1; then
+    echo "Error: Required tool 'realpath' not found (refusing to uninstall without path verification)." >&2
+    exit 1
+  fi
   if [[ ! -f "$INSTALL_DIR/$MANIFEST_NAME" ]]; then
     echo "Error: No $MANIFEST_NAME found in '$INSTALL_DIR'. Nothing removed." >&2
     if ! $DIR_EXPLICIT && [[ -f "$LEGACY_INSTALL_DIR/$MANIFEST_NAME" ]]; then
@@ -418,7 +420,7 @@ if $DO_UNINSTALL; then
   # Remove empty subdirectories deepest-first
   if ((${#dirs_to_try[@]} > 0)); then
     while IFS= read -r d; do
-      [[ -d "$d" ]] && rmdir -- "$d" 2>/dev/null || true
+      if [[ -d "$d" ]]; then rmdir -- "$d" 2>/dev/null || true; fi
     done < <(printf '%s\n' "${dirs_to_try[@]}" | awk '{ print length($0) " " $0 }' | LC_ALL=C sort -rn | cut -d' ' -f2- | awk '!seen[$0]++')
   fi
   # Remove install root only if completely empty
@@ -668,6 +670,40 @@ fi
 
 # --- Commit staged files into INSTALL_DIR ---
 mkdir -p -- "$INSTALL_DIR"
+real_install="$(cd -- "$INSTALL_DIR" && pwd -P)"
+
+# Pre-flight: reject any staged destination whose parent path traverses a symlink
+# or resolves outside real_install before modifying anything.
+ensure_dest_in_install_dir() {
+  local rel="$1" root="$2"
+  local cur="$root"
+  local IFS='/'
+  local -a parts=()
+  read -r -a parts <<< "$rel"
+  local i last_idx=$(( ${#parts[@]} - 1 )) part real_dest
+  for i in "${!parts[@]}"; do
+    part="${parts[$i]}"
+    [[ -n "$part" ]] || continue
+    cur="$cur/$part"
+    if ((i < last_idx)) && [[ -L "$cur" ]]; then
+      echo "Error: Refusing to write through symlinked directory: $rel" >&2
+      exit 1
+    fi
+  done
+  if command -v realpath >/dev/null 2>&1; then
+    real_dest="$(realpath -m -- "$root/$rel")"
+    if [[ "$real_dest" != "$root"/* ]]; then
+      echo "Error: Refusing to write outside install directory: $rel" >&2
+      exit 1
+    fi
+  fi
+}
+
+while IFS= read -r -d '' staged_file; do
+  rel="${staged_file#"$STAGE/out/"}"
+  ensure_dest_in_install_dir "$rel" "$real_install"
+done < <(find "$STAGE/out" -type f -print0 | LC_ALL=C sort -z)
+
 declare -A NEW_FILE_HASHES=()
 # Keep existing tracked hashes (for previously installed files not part of this run)
 if ((${#OLD_FILE_HASHES[@]} > 0)); then

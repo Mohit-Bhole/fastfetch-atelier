@@ -146,8 +146,15 @@ def detect_images_dir(root: Path, explicit: str | None) -> Path:
 def detect_repo_and_branch(root: Path) -> tuple[str, str]:
     env_repo = os.environ.get("GITHUB_REPOSITORY", "")
     env_branch = os.environ.get("GITHUB_REF_NAME", "")
+    env_base_ref = os.environ.get("GITHUB_BASE_REF", "")
     if env_repo:
-        return env_repo, env_branch or "main"
+        if env_base_ref:
+            branch = env_base_ref
+        elif env_branch and not env_branch.endswith("/merge"):
+            branch = env_branch
+        else:
+            branch = "main"
+        return env_repo, branch
 
     repo = ""
     branch = "main"
