@@ -202,6 +202,35 @@ else
     bad "ASCII FS scan picked license file: $out"
 fi
 
+# Regression: --mode ascii falls back to .default-config when configs/ascii.jsonc is absent
+ASC_MIN="$TMP/ascii-minimal"
+mkdir -p "$ASC_MIN/assets/ascii/logos" "$ASC_MIN/configs"
+printf 'ARCH LOGO\n' > "$ASC_MIN/assets/ascii/logos/arch.txt"
+printf '{"modules":["os"]}\n' > "$ASC_MIN/configs/minimal.jsonc"
+printf 'minimal\n' > "$ASC_MIN/.default-config"
+cp "$LAUNCHER" "$ASC_MIN/launch.sh"
+chmod +x "$ASC_MIN/launch.sh"
+if out="$(env -i "PATH=$MOCKBIN:/usr/local/bin:/usr/bin:/bin" "HOME=$HOME_A" "XDG_STATE_HOME=$STATE_LIC" "$ASC_MIN/launch.sh" --mode ascii --dry-run 2>&1)"; then
+    if has "$out" "configs/minimal.jsonc" && has "$out" "--logo-type file" && has "$out" "logos/arch.txt"; then
+        ok "--mode ascii falls back to .default-config without configs/ascii.jsonc"
+    else
+        bad "--mode ascii fallback output unexpected: $out"
+    fi
+else
+    bad "--mode ascii failed without configs/ascii.jsonc: $out"
+fi
+
+# Regression: default mode uses installed ASCII art when no stickers exist
+if out="$(env -i "PATH=$MOCKBIN:/usr/local/bin:/usr/bin:/bin" "HOME=$HOME_A" "XDG_STATE_HOME=$STATE_LIC" "$ASC_LIC/launch.sh" --dry-run 2>&1)"; then
+    if has "$out" "--logo-type file" && has "$out" "logos/arch.txt"; then
+        ok "default mode uses installed ASCII art when no stickers exist"
+    else
+        bad "default mode ignored installed ASCII art: $out"
+    fi
+else
+    bad "default mode failed with ASCII-only install: $out"
+fi
+
 echo "=== 5. Real FastFetch Config Validation ==="
 if command -v fastfetch >/dev/null 2>&1; then
     for cfg in "$ROOT/config.jsonc" "$ROOT/startup.jsonc" "$ROOT"/configs/*.jsonc; do
