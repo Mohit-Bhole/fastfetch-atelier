@@ -15,6 +15,11 @@ fi
 echo "==> 2. Manifest & JSONC validation"
 python3 -m py_compile scripts/generate_manifest.py
 python3 scripts/generate_manifest.py --check
+# Regression: pull_request sets GITHUB_REF_NAME=<pr>/merge
+GITHUB_REPOSITORY="Mohit-Bhole/fastfetch-atelier" GITHUB_BASE_REF="main" GITHUB_REF_NAME="42/merge" \
+  python3 scripts/generate_manifest.py --check
+GITHUB_REPOSITORY="Mohit-Bhole/fastfetch-atelier" GITHUB_REF_NAME="42/merge" \
+  python3 scripts/generate_manifest.py --check
 
 echo "==> 3. Portable launcher, state, Python-free & security suite"
 bash scripts/test_launcher.sh
