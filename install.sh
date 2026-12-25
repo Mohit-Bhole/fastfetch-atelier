@@ -257,7 +257,7 @@ file_sha256() {
 
 lookup_expected_sha() {
   local sums_file="$1" target_name="$2"
-  awk -v t="$target_name" '$2 == t { print $1; exit }' "$sums_file"
+  awk -v t="$target_name" '{ sub(/\r$/, ""); if ($2 == t) { print $1; exit } }' "$sums_file"
 }
 
 verify_sha256() {

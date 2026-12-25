@@ -478,5 +478,22 @@ else
   bad "--update --stickers dropped saved IDs: $saved_stks"
 fi
 
+# Regression 13: CRLF SHA256SUMS.txt must be accepted
+CRLF_RELEASE="$TMP/crlf-release"
+cp -R "$RELEASE_DIR" "$CRLF_RELEASE"
+awk '{ sub(/\r$/, ""); printf "%s\r\n", $0 }' "$RELEASE_DIR/SHA256SUMS.txt" > "$CRLF_RELEASE/SHA256SUMS.txt"
+CRLF_PORT_FILE="$TMP/crlf.port"
+CRLF_PID=""
+start_http_server "$CRLF_RELEASE" "$CRLF_PORT_FILE" CRLF_PID
+CRLF_URL="http://127.0.0.1:$(<"$CRLF_PORT_FILE")"
+if "${RUN_ENV[@]}" bash "$INSTALLER" --version "$TEST_VERSION" --base-url "$CRLF_URL" --dir "$TMP/crlf-install" --config minimal \
+  >/dev/null 2>"$TMP/crlf.err"; then
+  ok "CRLF SHA256SUMS.txt verified cleanly"
+else
+  bad "CRLF SHA256SUMS.txt rejected: $(cat "$TMP/crlf.err")"
+fi
+kill "$CRLF_PID" 2>/dev/null || true
+wait "$CRLF_PID" 2>/dev/null || true
+
 echo "=== Summary: $PASS passed, $FAIL failed ==="
 ((FAIL == 0))
