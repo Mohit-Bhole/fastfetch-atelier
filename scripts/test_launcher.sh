@@ -186,6 +186,22 @@ fi
 out="$("${ENV_A[@]}" "$FX/launch.sh" -c "$OUT_CFG" --dry-run)"
 check_has "$out" "$OUT_CFG" "explicit CLI config override allowed"
 
+# Regression: license texts in assets/ascii/licenses/ must never be picked as ASCII art
+ASC_LIC="$TMP/ascii-lic"
+STATE_LIC="$TMP/state-lic"
+mkdir -p "$ASC_LIC/assets/ascii/licenses" "$ASC_LIC/assets/ascii/logos" "$ASC_LIC/configs" "$STATE_LIC"
+printf 'LICENSE TEXT\n' > "$ASC_LIC/assets/ascii/licenses/FAL-1.3.txt"
+printf 'ARCH LOGO\n' > "$ASC_LIC/assets/ascii/logos/arch.txt"
+printf '{"modules":["os"]}\n' > "$ASC_LIC/configs/ascii.jsonc"
+cp "$LAUNCHER" "$ASC_LIC/launch.sh"
+chmod +x "$ASC_LIC/launch.sh"
+out="$(env -i "PATH=$MOCKBIN:/usr/local/bin:/usr/bin:/bin" "HOME=$HOME_A" "XDG_STATE_HOME=$STATE_LIC" "$ASC_LIC/launch.sh" -m ascii --sequential --dry-run)"
+if has "$out" "logos/arch.txt" && ! has "$out" "licenses/"; then
+    ok "ASCII FS scan skips assets/ascii/licenses/"
+else
+    bad "ASCII FS scan picked license file: $out"
+fi
+
 echo "=== 5. Real FastFetch Config Validation ==="
 if command -v fastfetch >/dev/null 2>&1; then
     for cfg in "$ROOT/config.jsonc" "$ROOT/startup.jsonc" "$ROOT"/configs/*.jsonc; do

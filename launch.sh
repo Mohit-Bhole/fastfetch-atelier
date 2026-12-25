@@ -299,7 +299,7 @@ if [[ "$MODE" == "ascii" ]]; then
     read_manifest_assets "$BASE_DIR/ascii.json" "ascii" "$ASSET_DIR"
   fi
   if ((${#assets[@]} == 0)); then
-    mapfile -d '' assets < <(load_assets_from_fs "$ASSET_DIR" 2 \( -iname '*.txt' -o -iname '*.ans' -o -iname '*.ansi' -o -iname '*.asc' \))
+    mapfile -d '' assets < <(load_assets_from_fs "$ASSET_DIR" 2 ! -path "$ASSET_DIR/licenses/*" \( -iname '*.txt' -o -iname '*.ans' -o -iname '*.ansi' -o -iname '*.asc' \))
   fi
 else
   ASSET_DIR="$IMG_DIR"
