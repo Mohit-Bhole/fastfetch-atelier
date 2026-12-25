@@ -356,6 +356,10 @@ load_installed_manifest() {
 
 # --- Uninstall mode ---
 if $DO_UNINSTALL; then
+  if ! command -v realpath >/dev/null 2>&1; then
+    echo "Error: Required tool 'realpath' not found (refusing to uninstall without path verification)." >&2
+    exit 1
+  fi
   if [[ ! -f "$INSTALL_DIR/$MANIFEST_NAME" ]]; then
     echo "Error: No $MANIFEST_NAME found in '$INSTALL_DIR'. Nothing removed." >&2
     if ! $DIR_EXPLICIT && [[ -f "$LEGACY_INSTALL_DIR/$MANIFEST_NAME" ]]; then

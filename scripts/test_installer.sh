@@ -376,5 +376,24 @@ else
   fi
 fi
 
+# Regression 2: missing realpath must abort --uninstall without deleting manifest
+NOREAL_BIN="$TMP/noreal-bin"
+mkdir -p "$NOREAL_BIN"
+for tool in bash tar gzip sha256sum awk grep mktemp find sort curl dirname basename mv rm install rmdir cut mkdir; do
+  tp="$(command -v "$tool" || true)"
+  if [[ -n "$tp" ]]; then ln -s "$tp" "$NOREAL_BIN/$tool"; fi
+done
+NOREAL_DIR="$TMP/noreal-uninstall"
+cp -R "$ALL_DIR" "$NOREAL_DIR"
+if env -i "PATH=$NOREAL_BIN" "HOME=$TEST_HOME" "XDG_CONFIG_HOME=$TEST_CONFIG" "XDG_STATE_HOME=$TEST_STATE" \
+  bash "$INSTALLER" --uninstall --dir "$NOREAL_DIR" \
+  >/dev/null 2>"$TMP/noreal-uninst.err"; then
+  bad "--uninstall without realpath should have failed"
+elif [[ -f "$NOREAL_DIR/.installed-manifest" && -f "$NOREAL_DIR/launch.sh" ]]; then
+  ok "--uninstall without realpath aborts and keeps manifest and files"
+else
+  bad "--uninstall without realpath damaged install (manifest/launch.sh missing)"
+fi
+
 echo "=== Summary: $PASS passed, $FAIL failed ==="
 ((FAIL == 0))
