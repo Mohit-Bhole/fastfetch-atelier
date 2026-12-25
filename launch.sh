@@ -404,9 +404,23 @@ fi
 
 selected="${assets[$index]}"
 
+is_kitty_graphics_term() {
+  [[ -n "${KITTY_WINDOW_ID:-}" || -n "${GHOSTTY_RESOURCES_DIR:-}" || -n "${WEZTERM_EXECUTABLE:-}" ]] && return 0
+  case "${TERM_PROGRAM:-}" in
+    kitty|ghostty|WezTerm|iTerm.app|konsole) return 0 ;;
+  esac
+  case "${TERM:-}" in
+    *kitty*|*ghostty*|wezterm*) return 0 ;;
+  esac
+  return 1
+}
+
 if [[ "$MODE" == "ascii" ]]; then
   cmd=(fastfetch --config "$CONFIG" --logo-type file --logo "$selected")
 else
+  if ! $DRY_RUN && ! is_kitty_graphics_term; then
+    echo "Note: Terminal '${TERM:-unknown}' may not support Kitty graphics; if no sticker appears, try: $(basename "$0") --mode ascii" >&2
+  fi
   cmd=(
     fastfetch
     --config "$CONFIG"
