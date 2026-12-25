@@ -314,7 +314,6 @@ validate_archive_safe() {
 
 # Read existing manifest metadata (version, saved options, and tracked files)
 declare -A OLD_FILE_HASHES=()
-OLD_VERSION=""
 OLD_DEFAULT_PRESET=""
 OLD_CONFIGS_CSV=""
 OLD_STICKERS_CSV=""
@@ -325,11 +324,11 @@ OLD_ASCII_FILES_CSV=""
 load_installed_manifest() {
   local mf="$INSTALL_DIR/$MANIFEST_NAME"
   [[ -f "$mf" ]] || return 1
-  local line key val rest hash rel
+  local line rest hash rel
   while IFS= read -r line || [[ -n "$line" ]]; do
     line="${line%$'\r'}"
     case "$line" in
-      version=*) OLD_VERSION="${line#version=}" ;;
+      version=*) ;;
       default_preset=*) OLD_DEFAULT_PRESET="${line#default_preset=}" ;;
       configs=*) OLD_CONFIGS_CSV="${line#configs=}" ;;
       stickers=*) OLD_STICKERS_CSV="${line#stickers=}" ;;

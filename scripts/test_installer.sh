@@ -83,8 +83,7 @@ PY
   local pid=$!
   printf -v "$pid_var" '%s' "$pid"
 
-  local i
-  for i in $(seq 1 50); do
+  for _ in $(seq 1 50); do
     if [[ -s "$port_file" ]]; then
       return 0
     fi
@@ -285,7 +284,7 @@ fi
 
 echo "=== 5. Checksum Mismatch (must fail) ==="
 BAD_RELEASE="$TMP/bad-release"
-cp -r "$RELEASE_DIR" "$BAD_RELEASE"
+cp -R "$RELEASE_DIR" "$BAD_RELEASE"
 # Corrupt core tarball and individual sticker 253 without updating SHA256SUMS.txt
 printf 'corrupt' >> "$BAD_RELEASE/fastfetch-atelier-core-${TEST_VERSION}.tar.gz"
 printf 'corrupt' >> "$BAD_RELEASE/sticker-253.png"

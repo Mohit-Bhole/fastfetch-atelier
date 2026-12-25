@@ -7,7 +7,7 @@ cd "$ROOT"
 echo "==> 1. Shell syntax & optional ShellCheck"
 bash -n install.sh launch.sh scripts/build_release.sh scripts/test_launcher.sh scripts/test_installer.sh scripts/test_configs.sh
 if command -v shellcheck >/dev/null 2>&1; then
-  shellcheck launch.sh scripts/test_launcher.sh scripts/test_configs.sh
+  shellcheck -x install.sh launch.sh scripts/build_release.sh scripts/test_launcher.sh scripts/test_installer.sh scripts/test_configs.sh
 else
   echo "  SKIP: shellcheck not installed"
 fi
