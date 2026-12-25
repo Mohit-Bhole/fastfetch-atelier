@@ -174,6 +174,14 @@ A curated 15-sticker sample from the 415-sticker collection, rendered using ligh
 
 > Sticker archives and individual `sticker-*.png` files are **not included** in `v1.0.0`. Running `install.sh --stickers` or `--all-stickers` against `v1.0.0` exits with a clear error before making changes.
 
+### Download & run `install.sh`
+
+```sh
+curl -fsSL "https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/v1.0.0/install.sh" -o install.sh
+chmod +x install.sh
+./install.sh --config ascii --ascii-category logos
+```
+
 ### Selective install examples
 
 ```sh
