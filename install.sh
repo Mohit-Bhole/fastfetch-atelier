@@ -396,6 +396,12 @@ if $DO_UNINSTALL; then
       skipped=$((skipped + 1))
       continue
     fi
+    if [[ -f "$target" && -n "${OLD_FILE_HASHES[$rel]+x}" ]]; then
+      cur_hash="$(file_sha256 "$target")"
+      if [[ "$cur_hash" != "${OLD_FILE_HASHES[$rel]}" ]]; then
+        echo "Warning: Removing locally modified file: $rel" >&2
+      fi
+    fi
     if $DRY_RUN; then
       echo "[dry-run] remove: $target"
     else

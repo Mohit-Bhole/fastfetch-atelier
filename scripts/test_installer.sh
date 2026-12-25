@@ -329,7 +329,14 @@ else
 fi
 
 echo "=== 6. Uninstall (unowned files survive) ==="
-"${RUN_ENV[@]}" bash "$INSTALLER" --uninstall --dir "$INSTALL_DIR" >/dev/null
+uninstall_err="$TMP/uninstall.err"
+"${RUN_ENV[@]}" bash "$INSTALLER" --uninstall --dir "$INSTALL_DIR" >/dev/null 2>"$uninstall_err"
+
+if grep -q "Warning: Removing locally modified file: configs/minimal.jsonc" "$uninstall_err"; then
+  ok "--uninstall warns when removing locally modified tracked file"
+else
+  bad "--uninstall silently removed locally modified file (stderr: $(cat "$uninstall_err"))"
+fi
 
 if [[ ! -e "$INSTALL_DIR/launch.sh" \
   && ! -e "$INSTALL_DIR/.installed-manifest" \
