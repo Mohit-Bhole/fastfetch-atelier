@@ -225,7 +225,7 @@ fi
 INSTALL_DIR="$abs_install"
 
 # Check minimal required tools
-for tool in tar sha256sum awk grep mktemp find sort; do
+for tool in tar gzip sha256sum awk grep mktemp find sort install realpath mv rm rmdir mkdir dirname basename cut; do
   command -v "$tool" >/dev/null 2>&1 || {
     echo "Error: Required tool '$tool' not found" >&2
     exit 1

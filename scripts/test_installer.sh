@@ -414,5 +414,22 @@ else
   bad "unexpected ~/.config/fastfetch subdir error: $(cat "$TMP/subdir-guard.err")"
 fi
 
+# Regression 7: required tools (e.g. install, gzip) must be checked up front
+NOINST_BIN="$TMP/noinst-bin"
+mkdir -p "$NOINST_BIN"
+for tool in bash tar gzip sha256sum awk grep mktemp find sort curl dirname basename mv rm realpath rmdir cut mkdir; do
+  tp="$(command -v "$tool" || true)"
+  if [[ -n "$tp" ]]; then ln -s "$tp" "$NOINST_BIN/$tool"; fi
+done
+if env -i "PATH=$NOINST_BIN" "HOME=$TEST_HOME" "XDG_CONFIG_HOME=$TEST_CONFIG" "XDG_STATE_HOME=$TEST_STATE" \
+  bash "$INSTALLER" --version "$TEST_VERSION" --base-url "$BASE_URL" --dir "$TMP/noinst-dir" \
+  >/dev/null 2>"$TMP/noinst.err"; then
+  bad "missing install command should fail"
+elif grep -q "Required tool 'install' not found" "$TMP/noinst.err"; then
+  ok "missing install command rejected up front"
+else
+  bad "missing install command failed late: $(cat "$TMP/noinst.err")"
+fi
+
 echo "=== Summary: $PASS passed, $FAIL failed ==="
 ((FAIL == 0))
