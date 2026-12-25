@@ -231,6 +231,37 @@ else
     bad "default mode failed with ASCII-only install: $out"
 fi
 
+# Regression: corrupt JSON manifests fall back cleanly without Python traceback
+BADJ="$TMP/bad-json"
+cp -R "$FX" "$BADJ"
+printf '{broken json' > "$BADJ/configs.json"
+printf '{broken json' > "$BADJ/stickers.json"
+if out="$(env -i "PATH=$MOCKBIN:/usr/local/bin:/usr/bin:/bin" "HOME=$HOME_A" "XDG_STATE_HOME=$STATE_LIC" "$BADJ/launch.sh" -c minimal --dry-run 2>&1)"; then
+    if has "$out" "configs/minimal.jsonc" && has "$out" "images/" && ! has "$out" "Traceback"; then
+        ok "corrupt manifests fall back cleanly without traceback"
+    else
+        bad "corrupt manifests unexpected output: $out"
+    fi
+else
+    bad "corrupt manifests crashed launch.sh: $out"
+fi
+
+# Regression: warn on stderr when running sticker mode on a non-Kitty terminal
+env -i "PATH=$MOCKBIN:/usr/local/bin:/usr/bin:/bin" "HOME=$HOME_A" "XDG_STATE_HOME=$STATE_LIC" "TERM=dumb" \
+    "$FX/launch.sh" -m sticker --sequential >/dev/null 2>"$TMP/nonkitty.err"
+if grep -q -- "--mode ascii" "$TMP/nonkitty.err"; then
+    ok "non-Kitty terminal emits --mode ascii hint"
+else
+    bad "non-Kitty terminal emitted no hint (stderr: $(cat "$TMP/nonkitty.err"))"
+fi
+env -i "PATH=$MOCKBIN:/usr/local/bin:/usr/bin:/bin" "HOME=$HOME_A" "XDG_STATE_HOME=$STATE_LIC" "TERM=xterm-kitty" "KITTY_WINDOW_ID=1" \
+    "$FX/launch.sh" -m sticker --sequential >/dev/null 2>"$TMP/kitty.err"
+if [[ ! -s "$TMP/kitty.err" ]]; then
+    ok "Kitty terminal emits no non-Kitty warning"
+else
+    bad "Kitty terminal unexpectedly warned: $(cat "$TMP/kitty.err")"
+fi
+
 echo "=== 5. Real FastFetch Config Validation ==="
 if command -v fastfetch >/dev/null 2>&1; then
     for cfg in "$ROOT/config.jsonc" "$ROOT/startup.jsonc" "$ROOT"/configs/*.jsonc; do

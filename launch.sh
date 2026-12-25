@@ -47,8 +47,13 @@ list_presets() {
   if [[ -f "$cfg_manifest" ]] && command -v python3 >/dev/null 2>&1; then
     local out
     if out="$(python3 -c '
-import json, sys
-d = json.load(open(sys.argv[1], encoding="utf-8"))
+import json, pathlib, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        d = json.load(fh)
+except (OSError, json.JSONDecodeError) as exc:
+    print(f"Warning: Ignoring invalid {pathlib.Path(sys.argv[1]).name}: {exc}", file=sys.stderr)
+    sys.exit(1)
 names = [c["name"] for c in d.get("configs", []) if isinstance(c.get("name"), str) and c["name"]]
 print(", ".join(names) if names else "none found")
 ' "$cfg_manifest" 2>/dev/null)"; then
@@ -148,7 +153,12 @@ resolve_preset_by_name() {
 import json, pathlib, sys
 base = pathlib.Path(sys.argv[3]).resolve(strict=True)
 target = sys.argv[2]
-d = json.load(open(sys.argv[1], encoding="utf-8"))
+try:
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        d = json.load(fh)
+except (OSError, json.JSONDecodeError) as exc:
+    print(f"Warning: Ignoring invalid {pathlib.Path(sys.argv[1]).name}: {exc}", file=sys.stderr)
+    sys.exit(1)
 for c in d.get("configs", []):
     if c.get("name") == target or c.get("filename") == target:
         rel = c.get("path", "")
@@ -261,7 +271,12 @@ allowed = pathlib.Path(allowed_arg).resolve(strict=True)
 if not allowed.is_relative_to(base):
     print(f"Error: Asset directory outside repository root: {allowed_arg}", file=sys.stderr)
     sys.exit(2)
-d = json.load(open(manifest_path, encoding="utf-8"))
+try:
+    with open(manifest_path, encoding="utf-8") as fh:
+        d = json.load(fh)
+except (OSError, json.JSONDecodeError) as exc:
+    print(f"Warning: Ignoring invalid {pathlib.Path(manifest_path).name}: {exc}", file=sys.stderr)
+    sys.exit(3)
 for item in d.get(key, []):
     rel = item.get("path", "")
     if not isinstance(rel, str) or not rel:
@@ -297,9 +312,14 @@ load_assets_from_fs() {
 
 read_manifest_assets() {
   local manifest_file="$1" key="$2" allowed_dir="$3"
-  local tmp_list
+  local tmp_list rc=0
   tmp_list="$(mktemp)"
-  if ! load_assets_from_manifest "$manifest_file" "$key" "$allowed_dir" >"$tmp_list"; then
+  load_assets_from_manifest "$manifest_file" "$key" "$allowed_dir" >"$tmp_list" || rc=$?
+  if ((rc == 3)); then
+    rm -f "$tmp_list"
+    assets=()
+    return 0
+  elif ((rc != 0)); then
     rm -f "$tmp_list"
     exit 1
   fi
@@ -384,9 +404,23 @@ fi
 
 selected="${assets[$index]}"
 
+is_kitty_graphics_term() {
+  [[ -n "${KITTY_WINDOW_ID:-}" || -n "${GHOSTTY_RESOURCES_DIR:-}" || -n "${WEZTERM_EXECUTABLE:-}" ]] && return 0
+  case "${TERM_PROGRAM:-}" in
+    kitty|ghostty|WezTerm|iTerm.app|konsole) return 0 ;;
+  esac
+  case "${TERM:-}" in
+    *kitty*|*ghostty*|wezterm*) return 0 ;;
+  esac
+  return 1
+}
+
 if [[ "$MODE" == "ascii" ]]; then
   cmd=(fastfetch --config "$CONFIG" --logo-type file --logo "$selected")
 else
+  if ! $DRY_RUN && ! is_kitty_graphics_term; then
+    echo "Note: Terminal '${TERM:-unknown}' may not support Kitty graphics; if no sticker appears, try: $(basename "$0") --mode ascii" >&2
+  fi
   cmd=(
     fastfetch
     --config "$CONFIG"

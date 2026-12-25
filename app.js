@@ -23,6 +23,15 @@
     return "";
   }
 
+  function readFavorites() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE.FAVS) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
   const state = {
     activeTab: "stickers",
     stickers: [],
@@ -38,7 +47,7 @@
     configCache: new Map(),
     configModalIndex: -1,
     filtered: [],
-    favorites: new Set(JSON.parse(localStorage.getItem(STORAGE.FAVS) || "[]")),
+    favorites: new Set(readFavorites()),
     selected: new Set(),
     selectMode: false,
     filter: "all",
@@ -127,6 +136,15 @@
     el.snackbar.classList.add("show");
     clearTimeout(snackTimer);
     snackTimer = setTimeout(() => el.snackbar.classList.remove("show"), 3000);
+  }
+
+  async function copyText(text, successMsg, failMsg = "Clipboard copy failed") {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(successMsg);
+    } catch {
+      toast(failMsg);
+    }
   }
 
   function formatBytes(bytes) {
@@ -609,8 +627,7 @@
         e.stopPropagation();
         try {
           const txt = await fetchAsciiText(item);
-          await navigator.clipboard.writeText(txt);
-          toast(`Copied ${item.name}`);
+          await copyText(txt, `Copied ${item.name}`, `Failed to copy ${item.name}`);
         } catch {
           toast(`Failed to copy ${item.name}`);
         }
@@ -700,7 +717,7 @@
       {
         logo: {
           type: "file",
-          source: `~/.config/fastfetch/${item.path}`,
+          source: `~/.local/share/fastfetch-atelier/${item.path}`,
         },
       },
       null,
@@ -780,8 +797,7 @@
         e.stopPropagation();
         try {
           const txt = await fetchConfigText(item);
-          await navigator.clipboard.writeText(txt);
-          toast(`Copied ${item.filename}`);
+          await copyText(txt, `Copied ${item.filename}`, `Failed to copy ${item.filename}`);
         } catch {
           toast(`Failed to copy ${item.filename}`);
         }
@@ -1134,12 +1150,15 @@
     el.previewImage.onload = () => {
       el.metaDims.textContent = `${el.previewImage.naturalWidth} × ${el.previewImage.naturalHeight} px`;
     };
+    el.previewImage.onerror = () => {
+      el.metaDims.textContent = "Unavailable";
+    };
 
     el.configSnippet.textContent = JSON.stringify(
       {
         logo: {
-          type: "kitty-direct",
-          source: `~/.config/fastfetch/${s.path}`,
+          type: "kitty",
+          source: `~/.local/share/fastfetch-atelier/${s.path}`,
           width: 28,
           height: 14,
         },
@@ -1211,6 +1230,13 @@
   }
 
   // Upload / Add Sticker
+  let lastUploadThumbUrl = null;
+
+  function isSafeUploadName(name) {
+    if (!name || name === "." || name === "..") return false;
+    return !name.includes("/") && !name.includes("\\") && !name.includes("..");
+  }
+
   function handleFiles(files) {
     const valid = [...files].filter((f) => f.type.startsWith("image/"));
     if (!valid.length) {
@@ -1219,7 +1245,9 @@
     }
     state.uploadQueue = valid;
     const first = valid[0];
-    el.uploadThumb.src = URL.createObjectURL(first);
+    if (lastUploadThumbUrl) URL.revokeObjectURL(lastUploadThumbUrl);
+    lastUploadThumbUrl = URL.createObjectURL(first);
+    el.uploadThumb.src = lastUploadThumbUrl;
     el.uploadFilename.value = first.name;
     el.uploadPreviewWrap.classList.remove("hidden");
     el.uploadQueueNote.classList.toggle("hidden", valid.length <= 1);
@@ -1279,6 +1307,9 @@
       for (let i = 0; i < state.uploadQueue.length; i++) {
         const file = state.uploadQueue[i];
         const rawName = i === 0 ? el.uploadFilename.value.trim() || file.name : file.name;
+        if (!isSafeUploadName(rawName)) {
+          throw new Error(`Invalid filename: ${rawName}`);
+        }
         const prepared = await prepareFileBytes(file, rawName, convertPng);
 
         if (state.token && state.repo) {
@@ -1499,16 +1530,16 @@
       if (!state.configsFiltered.length) return;
       openConfigModal((state.configModalIndex + 1) % state.configsFiltered.length);
     });
-    $("copyConfigCmdBtn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText($("cfgRunCmd").textContent);
-      toast("Command copied");
-    });
+    $("copyConfigCmdBtn").addEventListener("click", () => copyText($("cfgRunCmd").textContent, "Command copied"));
     const copyCurrentCfgSrc = async () => {
       const item = state.configsFiltered[state.configModalIndex];
       if (!item) return;
-      const txt = await fetchConfigText(item);
-      await navigator.clipboard.writeText(txt);
-      toast(`Copied ${item.filename}`);
+      try {
+        const txt = await fetchConfigText(item);
+        await copyText(txt, `Copied ${item.filename}`, `Failed to copy ${item.filename}`);
+      } catch {
+        toast(`Failed to copy ${item.filename}`);
+      }
     };
     $("copyConfigModalSrcBtn").addEventListener("click", copyCurrentCfgSrc);
     $("configModalCopyBtn").addEventListener("click", copyCurrentCfgSrc);
@@ -1534,16 +1565,16 @@
       if (!state.asciiFiltered.length) return;
       openAsciiModal((state.asciiModalIndex + 1) % state.asciiFiltered.length);
     });
-    $("copyAsciiConfigBtn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText($("asciiConfigSnippet").textContent);
-      toast("Fastfetch config copied");
-    });
+    $("copyAsciiConfigBtn").addEventListener("click", () => copyText($("asciiConfigSnippet").textContent, "Fastfetch config copied"));
     $("asciiCopyRawBtn").addEventListener("click", async () => {
       const item = state.asciiFiltered[state.asciiModalIndex];
       if (!item) return;
-      const txt = await fetchAsciiText(item);
-      await navigator.clipboard.writeText(txt);
-      toast(`Copied ${item.name}`);
+      try {
+        const txt = await fetchAsciiText(item);
+        await copyText(txt, `Copied ${item.name}`, `Failed to copy ${item.name}`);
+      } catch {
+        toast(`Failed to copy ${item.name}`);
+      }
     });
     $("asciiDownloadBtn").addEventListener("click", async () => {
       const item = state.asciiFiltered[state.asciiModalIndex];
@@ -1635,10 +1666,7 @@
     });
     el.previewCopyImgBtn.addEventListener("click", copyCurrentImage);
     el.previewDeleteBtn.addEventListener("click", deleteCurrentFromRepo);
-    $("copyConfigBtn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText(el.configSnippet.textContent);
-      toast("Fastfetch config copied");
-    });
+    $("copyConfigBtn").addEventListener("click", () => copyText(el.configSnippet.textContent, "Fastfetch config copied"));
 
     document.querySelectorAll(".bg-pill").forEach((pill) => {
       pill.addEventListener("click", () => setPreviewBg(pill.dataset.bg));

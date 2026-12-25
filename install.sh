@@ -257,7 +257,7 @@ file_sha256() {
 
 lookup_expected_sha() {
   local sums_file="$1" target_name="$2"
-  awk -v t="$target_name" '$2 == t { print $1; exit }' "$sums_file"
+  awk -v t="$target_name" '{ sub(/\r$/, ""); if ($2 == t) { print $1; exit } }' "$sums_file"
 }
 
 verify_sha256() {
@@ -296,11 +296,15 @@ validate_archive_safe() {
 
   while IFS= read -r path; do
     [[ -n "$path" ]] || continue
+    if [[ "$path" == *'\n'* || "$path" == *'\r'* ]]; then
+      echo "Error: Unsafe path '$path' in archive $(basename "$archive")" >&2
+      exit 1
+    fi
     is_safe_relpath "$path" || {
       echo "Error: Unsafe path '$path' in archive $(basename "$archive")" >&2
       exit 1
     }
-  done < <(tar -tzf "$archive")
+  done < <(tar --quoting-style=escape -tzf "$archive")
 
   while IFS= read -r line; do
     [[ -n "$line" ]] || continue
@@ -338,8 +342,16 @@ load_installed_manifest() {
       ascii_files=*) OLD_ASCII_FILES_CSV="${line#ascii_files=}" ;;
       file\|*)
         rest="${line#file|}"
+        if [[ "$rest" != *"|"* ]]; then
+          echo "Error: Malformed entry in $MANIFEST_NAME: $line" >&2
+          exit 1
+        fi
         hash="${rest%%|*}"
         rel="${rest#*|}"
+        if [[ ! "$hash" =~ ^[0-9a-fA-F]{64}$ ]]; then
+          echo "Error: Malformed checksum in $MANIFEST_NAME: $line" >&2
+          exit 1
+        fi
         if [[ -n "$rel" ]] && is_safe_relpath "$rel"; then
           OLD_FILE_HASHES["$rel"]="$hash"
         else
@@ -391,6 +403,12 @@ if $DO_UNINSTALL; then
       echo "Warning: Skipping out-of-scope path: $rel" >&2
       skipped=$((skipped + 1))
       continue
+    fi
+    if [[ -f "$target" && -n "${OLD_FILE_HASHES[$rel]+x}" ]]; then
+      cur_hash="$(file_sha256 "$target")"
+      if [[ "$cur_hash" != "${OLD_FILE_HASHES[$rel]}" ]]; then
+        echo "Warning: Removing locally modified file: $rel" >&2
+      fi
     fi
     if $DRY_RUN; then
       echo "[dry-run] remove: $target"
@@ -448,11 +466,15 @@ if $DO_UPDATE; then
   if [[ -z "$DEFAULT_PRESET" && -n "$OLD_DEFAULT_PRESET" ]]; then
     DEFAULT_PRESET="$OLD_DEFAULT_PRESET"
   fi
-  if ! $ALL_STICKERS && ((${#STICKER_IDS[@]} == 0)); then
-    if $OLD_ALL_STICKERS; then
+  if ! $ALL_STICKERS; then
+    if ((${#STICKER_IDS[@]} == 0)) && $OLD_ALL_STICKERS; then
       ALL_STICKERS=true
     elif [[ -n "$OLD_STICKERS_CSV" ]]; then
-      split_csv_into "$OLD_STICKERS_CSV" STICKER_IDS
+      old_stks=()
+      split_csv_into "$OLD_STICKERS_CSV" old_stks
+      for s in "${old_stks[@]}"; do
+        add_unique "$s" STICKER_IDS
+      done
     fi
   fi
   if ((${#ASCII_CATEGORIES[@]} == 0)) && [[ -n "$OLD_ASCII_CATS_CSV" ]]; then
@@ -514,7 +536,14 @@ fi
 
 # --- Staging workspace ---
 STAGE="$(mktemp -d -t ff-install-XXXXXX)"
-trap 'rm -rf "$STAGE"' EXIT
+PENDING_TMP_DEST=""
+PENDING_MF_TMP=""
+cleanup_stage() {
+  if [[ -n "$PENDING_TMP_DEST" ]]; then rm -f -- "$PENDING_TMP_DEST"; fi
+  if [[ -n "$PENDING_MF_TMP" ]]; then rm -f -- "$PENDING_MF_TMP"; fi
+  rm -rf "$STAGE"
+}
+trap cleanup_stage EXIT
 mkdir -p "$STAGE/dl" "$STAGE/out"
 
 echo "Downloading checksums ($SUMS_FILE) from $BASE_URL..."
@@ -744,8 +773,10 @@ while IFS= read -r -d '' staged_file; do
   mode="0644"
   [[ -x "$staged_file" ]] && mode="0755"
   tmp_dest="${dest}.fftmp.$$"
+  PENDING_TMP_DEST="$tmp_dest"
   install -m "$mode" "$staged_file" "$tmp_dest"
   mv -f -- "$tmp_dest" "$dest"
+  PENDING_TMP_DEST=""
   NEW_FILE_HASHES["$rel"]="$new_hash"
   installed_count=$((installed_count + 1))
 done < <(find "$STAGE/out" -type f -print0 | LC_ALL=C sort -z)
@@ -757,6 +788,7 @@ join_csv() {
 }
 
 mf_tmp="$INSTALL_DIR/${MANIFEST_NAME}.tmp.$$"
+PENDING_MF_TMP="$mf_tmp"
 {
   echo "version=$VERSION"
   [[ -n "$DEFAULT_PRESET" ]] && echo "default_preset=$DEFAULT_PRESET"
@@ -772,6 +804,7 @@ mf_tmp="$INSTALL_DIR/${MANIFEST_NAME}.tmp.$$"
   fi
 } > "$mf_tmp"
 mv -f -- "$mf_tmp" "$INSTALL_DIR/$MANIFEST_NAME"
+PENDING_MF_TMP=""
 
 echo ""
 echo "Installed FastFetch Atelier $VERSION into: $INSTALL_DIR"

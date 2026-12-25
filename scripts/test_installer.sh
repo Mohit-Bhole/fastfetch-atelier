@@ -98,13 +98,14 @@ PY
 }
 
 echo "=== 1. Build Release Artifacts ==="
+EXPECTED_STICKERS="$(python3 -c 'import json, sys; print(len(json.load(open(sys.argv[1], encoding="utf-8"))["stickers"]))' "$REPO_ROOT/stickers.json")"
 RELEASE_DIR="$TMP/release/$TEST_VERSION"
 RUNTIME_DIR="$REPO_ROOT/dist/stickers-runtime-768"
 if [[ -f "$RUNTIME_DIR/stickers.json" && -d "$RUNTIME_DIR/images" ]]; then
   echo "  Using existing runtime stickers dir: $RUNTIME_DIR"
 else
   RUNTIME_DIR="$TMP/runtime-stickers-fixture"
-  echo "  dist/stickers-runtime-768 absent; generating 415 deterministic 1x1 PNG fixtures"
+  echo "  dist/stickers-runtime-768 absent; generating $EXPECTED_STICKERS deterministic 1x1 PNG fixtures"
   python3 - "$REPO_ROOT" "$RUNTIME_DIR" <<'PY'
 import json
 import pathlib
@@ -236,10 +237,10 @@ ALL_DIR="$TMP/install-all"
   --all-stickers >/dev/null
 
 installed_png_count="$(find "$ALL_DIR/images" -maxdepth 1 -type f -name '*.png' | wc -l)"
-if ((installed_png_count == 415)) && [[ -f "$ALL_DIR/stickers.json" ]]; then
-  ok "--all-stickers installed 415 PNGs and runtime stickers.json"
+if ((installed_png_count == EXPECTED_STICKERS)) && [[ -f "$ALL_DIR/stickers.json" ]]; then
+  ok "--all-stickers installed $EXPECTED_STICKERS PNGs and runtime stickers.json"
 else
-  bad "--all-stickers installed $installed_png_count PNGs (expected 415)"
+  bad "--all-stickers installed $installed_png_count PNGs (expected $EXPECTED_STICKERS)"
 fi
 
 echo "=== 4. Update with Locally Edited File & Unowned Files ==="
@@ -329,7 +330,14 @@ else
 fi
 
 echo "=== 6. Uninstall (unowned files survive) ==="
-"${RUN_ENV[@]}" bash "$INSTALLER" --uninstall --dir "$INSTALL_DIR" >/dev/null
+uninstall_err="$TMP/uninstall.err"
+"${RUN_ENV[@]}" bash "$INSTALLER" --uninstall --dir "$INSTALL_DIR" >/dev/null 2>"$uninstall_err"
+
+if grep -q "Warning: Removing locally modified file: configs/minimal.jsonc" "$uninstall_err"; then
+  ok "--uninstall warns when removing locally modified tracked file"
+else
+  bad "--uninstall silently removed locally modified file (stderr: $(cat "$uninstall_err"))"
+fi
 
 if [[ ! -e "$INSTALL_DIR/launch.sh" \
   && ! -e "$INSTALL_DIR/.installed-manifest" \
@@ -428,6 +436,164 @@ elif grep -q "Required tool 'install' not found" "$TMP/noinst.err"; then
   ok "missing install command rejected up front"
 else
   bad "missing install command failed late: $(cat "$TMP/noinst.err")"
+fi
+
+# Regression 6: archive entry containing newline must be rejected by validate_archive_safe
+NL_RELEASE="$TMP/nl-release"
+cp -R "$RELEASE_DIR" "$NL_RELEASE"
+python3 - "$NL_RELEASE/fastfetch-atelier-core-${TEST_VERSION}.tar.gz" <<'PY'
+import io, sys, tarfile
+with tarfile.open(sys.argv[1], "w:gz") as tf:
+    info = tarfile.TarInfo(name="safe\nevil.txt")
+    info.size = 4
+    tf.addfile(info, io.BytesIO(b"evil"))
+PY
+(cd -- "$NL_RELEASE" && sha256sum -- "fastfetch-atelier-core-${TEST_VERSION}.tar.gz" "fastfetch-atelier-stickers-runtime-768-${TEST_VERSION}.tar.gz" "fastfetch-atelier-ascii-pack-${TEST_VERSION}.tar.gz" sticker-*.png | LC_ALL=C sort -k2) > "$NL_RELEASE/SHA256SUMS.txt"
+NL_PORT_FILE="$TMP/nl.port"
+NL_PID=""
+start_http_server "$NL_RELEASE" "$NL_PORT_FILE" NL_PID
+NL_URL="http://127.0.0.1:$(<"$NL_PORT_FILE")"
+if "${RUN_ENV[@]}" bash "$INSTALLER" --version "$TEST_VERSION" --base-url "$NL_URL" --dir "$TMP/nl-install" \
+  >/dev/null 2>"$TMP/nl.err"; then
+  bad "archive entry with newline should have been rejected"
+elif grep -q "Unsafe path" "$TMP/nl.err"; then
+  ok "rejected archive entry containing newline"
+else
+  bad "unexpected newline archive error: $(cat "$TMP/nl.err")"
+fi
+kill "$NL_PID" 2>/dev/null || true
+wait "$NL_PID" 2>/dev/null || true
+
+# Regression 11: --update --stickers <new> preserves previously saved sticker IDs
+UPD_MERGE_DIR="$TMP/upd-merge-stk"
+"${RUN_ENV[@]}" bash "$INSTALLER" \
+  --version "$TEST_VERSION" --base-url "$BASE_URL" --dir "$UPD_MERGE_DIR" \
+  --config minimal --stickers 253 >/dev/null
+"${RUN_ENV[@]}" bash "$INSTALLER" \
+  --update --version "$TEST_VERSION" --base-url "$BASE_URL" --dir "$UPD_MERGE_DIR" \
+  --stickers 572 >/dev/null
+saved_stks="$(grep '^stickers=' "$UPD_MERGE_DIR/.installed-manifest" || true)"
+if [[ "$saved_stks" == *"253"* && "$saved_stks" == *"572"* ]]; then
+  ok "--update --stickers merges previously saved sticker IDs"
+else
+  bad "--update --stickers dropped saved IDs: $saved_stks"
+fi
+
+# Regression 13: CRLF SHA256SUMS.txt must be accepted
+CRLF_RELEASE="$TMP/crlf-release"
+cp -R "$RELEASE_DIR" "$CRLF_RELEASE"
+awk '{ sub(/\r$/, ""); printf "%s\r\n", $0 }' "$RELEASE_DIR/SHA256SUMS.txt" > "$CRLF_RELEASE/SHA256SUMS.txt"
+CRLF_PORT_FILE="$TMP/crlf.port"
+CRLF_PID=""
+start_http_server "$CRLF_RELEASE" "$CRLF_PORT_FILE" CRLF_PID
+CRLF_URL="http://127.0.0.1:$(<"$CRLF_PORT_FILE")"
+if "${RUN_ENV[@]}" bash "$INSTALLER" --version "$TEST_VERSION" --base-url "$CRLF_URL" --dir "$TMP/crlf-install" --config minimal \
+  >/dev/null 2>"$TMP/crlf.err"; then
+  ok "CRLF SHA256SUMS.txt verified cleanly"
+else
+  bad "CRLF SHA256SUMS.txt rejected: $(cat "$TMP/crlf.err")"
+fi
+kill "$CRLF_PID" 2>/dev/null || true
+wait "$CRLF_PID" 2>/dev/null || true
+
+# Regression 18: build_release.sh --validate-only must reject archives containing symlinks
+SYM_REL="$TMP/sym-release"
+cp -R "$RELEASE_DIR" "$SYM_REL"
+python3 - "$SYM_REL/fastfetch-atelier-core-${TEST_VERSION}.tar.gz" <<'PY'
+import sys, tarfile
+with tarfile.open(sys.argv[1], "w:gz") as tf:
+    info = tarfile.TarInfo(name="evil-link")
+    info.type = tarfile.SYMTYPE
+    info.linkname = "/etc/hostname"
+    tf.addfile(info)
+PY
+(cd -- "$SYM_REL" && sha256sum -- "fastfetch-atelier-core-${TEST_VERSION}.tar.gz" "fastfetch-atelier-stickers-runtime-768-${TEST_VERSION}.tar.gz" "fastfetch-atelier-ascii-pack-${TEST_VERSION}.tar.gz" sticker-*.png | LC_ALL=C sort -k2) > "$SYM_REL/SHA256SUMS.txt"
+if bash "$BUILDER" --version "$TEST_VERSION" --out-dir "$SYM_REL" --validate-only >/dev/null 2>"$TMP/symrel.err"; then
+  bad "build_release.sh --validate-only should reject symlink entry"
+elif grep -q "non-regular entry" "$TMP/symrel.err"; then
+  ok "build_release.sh --validate-only rejects symlink entries"
+else
+  bad "unexpected build_release.sh symlink error: $(cat "$TMP/symrel.err")"
+fi
+
+# Regression S1: interrupted commit must clean up *.fftmp.* and manifest temp files
+S1_BIN="$TMP/s1-bin"
+mkdir -p "$S1_BIN"
+for tool in bash tar gzip sha256sum awk grep mktemp find sort install realpath rm rmdir mkdir dirname basename cut curl; do
+  tp="$(command -v "$tool" || true)"
+  if [[ -n "$tp" ]]; then ln -s "$tp" "$S1_BIN/$tool"; fi
+done
+cat > "$S1_BIN/mv" <<'EOF'
+#!/usr/bin/env bash
+exit 143
+EOF
+chmod +x "$S1_BIN/mv"
+S1_DIR="$TMP/s1-install"
+env -i "PATH=$S1_BIN" "HOME=$TEST_HOME" "XDG_CONFIG_HOME=$TEST_CONFIG" "XDG_STATE_HOME=$TEST_STATE" \
+  bash "$INSTALLER" --version "$TEST_VERSION" --base-url "$BASE_URL" --dir "$S1_DIR" --config minimal \
+  >/dev/null 2>&1 || true
+s1_leftovers="$(find "$S1_DIR" \( -name '*.fftmp.*' -o -name '*.tmp.*' \) 2>/dev/null | wc -l)"
+if ((s1_leftovers == 0)); then
+  ok "interrupted commit cleans up temporary files"
+else
+  bad "interrupted commit left $s1_leftovers temporary file(s)"
+fi
+
+# Regression S7: malformed manifest line 'file|onlyonefield' must be rejected
+S7_DIR="$TMP/s7-corrupt-mf"
+mkdir -p "$S7_DIR"
+printf 'version=v1.0.0\nfile|onlyonefield\n' > "$S7_DIR/.installed-manifest"
+printf 'USER_DATA\n' > "$S7_DIR/onlyonefield"
+if "${RUN_ENV[@]}" bash "$INSTALLER" --uninstall --dir "$S7_DIR" >/dev/null 2>"$TMP/s7.err"; then
+  bad "malformed manifest line should have been rejected"
+elif [[ -f "$S7_DIR/onlyonefield" ]] && grep -q "Malformed" "$TMP/s7.err"; then
+  ok "malformed manifest line rejected and user file preserved"
+else
+  bad "unexpected malformed manifest behavior: $(cat "$TMP/s7.err")"
+fi
+
+# Regression: build_release.sh derives sticker/ASCII counts from manifests (reduced fixture)
+RED_REPO="$TMP/reduced-repo"
+RED_RT="$TMP/reduced-rt"
+RED_OUT="$TMP/reduced-out"
+mkdir -p "$RED_REPO/scripts" "$RED_REPO/configs" "$RED_REPO/assets/ascii/logos" "$RED_REPO/assets/ascii/licenses" "$RED_RT/images"
+cp "$BUILDER" "$RED_REPO/scripts/build_release.sh"
+chmod +x "$RED_REPO/scripts/build_release.sh"
+cp "$REPO_ROOT/launch.sh" "$RED_REPO/launch.sh"
+cp "$REPO_ROOT/config.jsonc" "$REPO_ROOT/startup.jsonc" "$REPO_ROOT/configs.json" "$RED_REPO/"
+cp "$REPO_ROOT/configs/"*.jsonc "$RED_REPO/configs/"
+cp "$REPO_ROOT/assets/ascii/CREDITS.md" "$REPO_ROOT/assets/ascii/metadata.json" "$RED_REPO/assets/ascii/"
+cp "$REPO_ROOT/assets/ascii/licenses/"* "$RED_REPO/assets/ascii/licenses/"
+printf 'A\n' > "$RED_REPO/assets/ascii/logos/a.txt"
+printf 'B\n' > "$RED_REPO/assets/ascii/logos/b.txt"
+printf '{"count":2,"ascii":[{"name":"a.txt","path":"assets/ascii/logos/a.txt"},{"name":"b.txt","path":"assets/ascii/logos/b.txt"}]}\n' > "$RED_REPO/ascii.json"
+printf 'PNG1' > "$RED_RT/images/001.png"
+printf 'PNG2' > "$RED_RT/images/002.png"
+printf '{"directory":"images","maxDimension":768,"count":2,"stickers":[{"name":"001.png","path":"images/001.png"},{"name":"002.png","path":"images/002.png"}]}\n' > "$RED_RT/stickers.json"
+cp "$RED_RT/stickers.json" "$RED_REPO/stickers.json"
+
+if bash "$RED_REPO/scripts/build_release.sh" --version v0.0.1-red --out-dir "$RED_OUT" --runtime-stickers-dir "$RED_RT" >/dev/null 2>"$TMP/red.err"; then
+  ok "build_release.sh succeeds on reduced 2-sticker / 2-ASCII fixture"
+else
+  bad "build_release.sh failed on reduced fixture: $(cat "$TMP/red.err")"
+fi
+
+printf '{"count":0,"stickers":[]}\n' > "$RED_REPO/stickers.json"
+if bash "$RED_REPO/scripts/build_release.sh" --version v0.0.1-zero --out-dir "$TMP/zero-out" --runtime-stickers-dir "$RED_RT" >/dev/null 2>"$TMP/zero.err"; then
+  bad "build_release.sh should fail when manifest count is zero"
+elif grep -q "count must be > 0" "$TMP/zero.err"; then
+  ok "build_release.sh rejects zero manifest count"
+else
+  bad "build_release.sh zero count unexpected error: $(cat "$TMP/zero.err")"
+fi
+
+printf '{broken json\n' > "$RED_REPO/stickers.json"
+if bash "$RED_REPO/scripts/build_release.sh" --version v0.0.1-bad --out-dir "$TMP/badjson-out" --runtime-stickers-dir "$RED_RT" >/dev/null 2>"$TMP/badjson.err"; then
+  bad "build_release.sh should fail when manifest is unreadable"
+elif grep -q "Failed to read manifest" "$TMP/badjson.err"; then
+  ok "build_release.sh rejects unreadable manifest"
+else
+  bad "build_release.sh unreadable manifest unexpected error: $(cat "$TMP/badjson.err")"
 fi
 
 echo "=== Summary: $PASS passed, $FAIL failed ==="

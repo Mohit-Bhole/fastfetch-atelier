@@ -11,8 +11,6 @@ VERSION="v1.0.0"
 OUT_DIR=""
 RUNTIME_STICKERS_DIR="$REPO_ROOT/dist/stickers-runtime-768"
 VALIDATE_ONLY=false
-EXPECTED_STICKERS=415
-EXPECTED_ASCII=93
 REPRO_MTIME="UTC 2026-01-01"
 
 usage() {
@@ -30,9 +28,9 @@ Options:
 
 Artifacts generated:
   fastfetch-atelier-core-<ver>.tar.gz                 Launcher, configs, and minimal runtime metadata
-  fastfetch-atelier-stickers-runtime-768-<ver>.tar.gz 415 optimized 768px PNG stickers + runtime manifest
-  sticker-<NNN>.png                                   415 individual sticker PNGs matching the archive
-  fastfetch-atelier-ascii-pack-<ver>.tar.gz           93 ASCII/ANSI artworks, metadata, credits, licenses
+  fastfetch-atelier-stickers-runtime-768-<ver>.tar.gz Optimized 768px PNG stickers + runtime manifest
+  sticker-<NNN>.png                                   Individual sticker PNGs matching the archive
+  fastfetch-atelier-ascii-pack-<ver>.tar.gz           ASCII/ANSI artworks, metadata, credits, licenses
   SHA256SUMS.txt                                      SHA-256 checksums for every release artifact
 EOF
 }
@@ -76,6 +74,39 @@ check_cmd gzip
 check_cmd sha256sum
 check_cmd find
 check_cmd sort
+check_cmd python3
+
+read_manifest_count() {
+  local manifest_path="$1" key="$2"
+  local count
+  if ! count="$(python3 - "$manifest_path" "$key" <<'PY'
+import json, sys
+
+path, key = sys.argv[1], sys.argv[2]
+try:
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+except (OSError, json.JSONDecodeError) as exc:
+    print(f"Error: Failed to read manifest '{path}': {exc}", file=sys.stderr)
+    sys.exit(1)
+
+items = data.get(key) if isinstance(data, dict) else None
+if not isinstance(items, list):
+    print(f"Error: Manifest '{path}' missing list field '{key}'", file=sys.stderr)
+    sys.exit(1)
+if len(items) == 0:
+    print(f"Error: Manifest '{path}' field '{key}' count must be > 0", file=sys.stderr)
+    sys.exit(1)
+print(len(items))
+PY
+  )"; then
+    exit 1
+  fi
+  printf '%s\n' "$count"
+}
+
+EXPECTED_STICKERS="$(read_manifest_count "$REPO_ROOT/stickers.json" "stickers")"
+EXPECTED_ASCII="$(read_manifest_count "$REPO_ROOT/ascii.json" "ascii")"
 
 # Produce a deterministic .tar.gz from a staging directory (no leading "./")
 make_repro_tar() {
@@ -108,7 +139,21 @@ make_repro_tar() {
 
 check_archive_paths_safe() {
   local archive="$1"
-  local entry
+  local listing line mode entry
+
+  if ! listing="$(tar -tvzf "$archive" 2>&1)"; then
+    echo "Validation FAILED: unreadable archive $(basename "$archive")" >&2
+    exit 1
+  fi
+  while IFS= read -r line; do
+    [[ -n "$line" ]] || continue
+    mode="${line:0:1}"
+    if [[ "$mode" != "-" && "$mode" != "d" ]]; then
+      echo "Validation FAILED: non-regular entry (type '$mode') in $(basename "$archive"): $line" >&2
+      exit 1
+    fi
+  done <<< "$listing"
+
   while IFS= read -r entry; do
     if [[ -z "$entry" ]]; then
       continue
@@ -127,7 +172,7 @@ check_archive_paths_safe() {
         exit 1
         ;;
     esac
-  done < <(tar -tzf "$archive")
+  done < <(tar --quoting-style=escape -tzf "$archive")
 }
 
 CORE_TAR="fastfetch-atelier-core-${VERSION}.tar.gz"
