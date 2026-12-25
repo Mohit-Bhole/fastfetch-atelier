@@ -162,25 +162,23 @@ A curated 15-sticker sample from the 415-sticker collection, rendered using ligh
 **Download only what you need.** `install.sh` is pure Bash (`curl` or `wget`, `tar`, `sha256sum`) — **no Git, Python, Node, or Pillow required**. It installs into `${XDG_DATA_HOME:-$HOME/.local/share}/fastfetch-atelier` by default and refuses to overwrite `~/.config/fastfetch`. If an older `fastfetch-stickers` installation exists, it is left untouched (no automatic migration).
 
 > [!NOTE]
-> **Release & repository status:** The `v1.0.0` release packages below have been built and verified locally with `scripts/build_release.sh`, **not yet published** as a GitHub Release. Remote `./install.sh` commands require publishing the matching tagged release first (or passing `--base-url <url>` to point at a mirror or local HTTP server). The repository is published as `Mohit-Bhole/fastfetch-atelier`.
+> **Release & repository status:** `v1.0.0` excludes sticker assets (only core code/configs, `LICENSE`, and the ASCII/ANSI pack are included in the release archives). Sticker packs can still be built later with `scripts/build_release.sh --include-stickers`.
 
 ### Measured release package sizes (`v1.0.0`)
 
 | Artifact | Exact Size | Contents |
 | --- | ---: | --- |
-| `fastfetch-atelier-core-v1.0.0.tar.gz` | **5.25 KiB** (5,376 B) | `launch.sh`, all 6 `.jsonc` configs, `configs.json` |
+| `fastfetch-atelier-core-v1.0.0.tar.gz` | **6.65 KiB** (6,809 B) | `LICENSE`, `launch.sh`, all 6 `.jsonc` configs, `configs.json` |
 | `fastfetch-atelier-ascii-pack-v1.0.0.tar.gz` | **41.33 KiB** (42,324 B) | 93 normalized artworks, `metadata.json`, `ascii.json`, `CREDITS.md`, 3 license files |
-| `fastfetch-atelier-stickers-runtime-768-v1.0.0.tar.gz` | **73.01 MiB** (76,558,474 B) | All 415 optimized `768px` runtime PNGs + runtime `stickers.json` |
-| `sticker-<NNN>.png` (individual) | **17.3–789.5 KiB** (median 89.3 KiB) | Single `768px` PNG matching the archive byte-for-byte |
-| `SHA256SUMS.txt` | **33.56 KiB** (34,361 B) | SHA-256 checksums for every archive and individual sticker |
+| `SHA256SUMS.txt` | **212 B** (212 B) | SHA-256 checksums for both release archives |
+
+> Sticker archives and individual `sticker-*.png` files are **not included** in `v1.0.0`. Running `install.sh --stickers` or `--all-stickers` against `v1.0.0` exits with a clear error before making changes.
 
 ### Selective install examples
 
 ```sh
 ./install.sh
 ./install.sh --config minimal
-./install.sh --config minimal --stickers 253,260,572
-./install.sh --config minimal --all-stickers
 ./install.sh --config ascii --ascii-category logos,retro
 ./install.sh --config ascii --ascii-file logos/arch.txt
 ./install.sh --configs minimal,detailed,cyberpunk
@@ -222,8 +220,8 @@ cd ~/fastfetch-atelier
 | --- | --- |
 | `--config <preset>` | Install one preset and save it as `.default-config` |
 | `--configs <p1,p2,...>` | Install multiple presets |
-| `--stickers <id1,id2,...>` | Download individual optimized sticker PNGs |
-| `--all-stickers` | Download the full 415-sticker runtime archive |
+| `--stickers <id1,id2,...>` | Download individual optimized sticker PNGs (releases built with `--include-stickers`; rejected in `v1.0.0`) |
+| `--all-stickers` | Download the full runtime sticker archive (releases built with `--include-stickers`; rejected in `v1.0.0`) |
 | `--ascii-category <c1,c2,...>` | Install selected ASCII/ANSI categories |
 | `--ascii-file <rel/path>` | Install specific artwork files |
 | `--update` | Update saved components, preserving locally modified files |
@@ -308,8 +306,8 @@ Collaborators can manage stickers in `images/` through GitHub Sync using a fine-
 
 ## Known Limitations
 
-- The `v1.0.0` release archives were built and tested locally but have **not yet been published** as a GitHub Release.
-- Original images occupy approximately 970 MiB; optimized runtime PNGs occupy approximately 73 MiB and gallery thumbnails approximately 21 MiB.
+- The `v1.0.0` GitHub Release ships only the core package (`LICENSE`, `launch.sh`, configs) and ASCII/ANSI artwork pack — **no sticker assets are included in `v1.0.0`**.
+- The Git repository still holds approximately 970 MiB of original images under `images/`; optimized runtime PNGs (~73 MiB) are only produced when building with `--include-stickers`, and gallery thumbnails occupy ~21 MiB.
 - `images/050.png` contains WebP data despite its extension; manifest metadata records its actual format.
 - Browser batch ZIP downloads are built in memory; the gallery warns above 100 MiB.
 - OS-age display uses GNU `stat -c %W /` and reports unavailable when the filesystem does not expose birth time.
@@ -340,6 +338,7 @@ fastfetch-atelier/
 │   └── test_launcher.sh
 ├── config.jsonc
 ├── startup.jsonc
+├── LICENSE
 ├── install.sh
 ├── launch.sh
 ├── stickers.json
@@ -357,17 +356,18 @@ fastfetch-atelier/
 ./scripts/build_release.sh --version v1.0.0
 ```
 
-The script creates the core, ASCII, and optimized sticker archives, individual sticker assets, and `SHA256SUMS.txt` under `dist/release/v1.0.0/`.
+By default, the script creates the core archive (including `LICENSE`), the ASCII/ANSI pack, and `SHA256SUMS.txt` under `dist/release/v1.0.0/` **without sticker assets**. Pass `--include-stickers` to additionally build the optimized runtime sticker archive and individual `sticker-*.png` files.
 
 ---
 
 ## Credits & Licenses
 
-- **Stickers:** 415 total, collected from multiple sources. Only 53 are sourced from `Maheswara660/fastfetch`, verified against upstream commit `2df4f8b`. Third-party artwork remains the property of its creators. For credit or removal requests, [open an issue](https://github.com/Mohit-Bhole/fastfetch-atelier/issues).
+- **Code & Configuration (MIT):** Copyright (c) 2026 Mohit Bhole. See [`LICENSE`](LICENSE). The MIT License covers **only** the code and configuration files in this repository (`install.sh`, `launch.sh`, `app.js`, `index.html`, `styles.css`, `scripts/`, `.github/`, `config.jsonc`, `startup.jsonc`, `configs/`). **Stickers and third-party ASCII/ANSI artwork are not covered by the MIT License.**
+- **Stickers (not included in `v1.0.0` release archives):** 415 total in the repository history/gallery, collected from multiple sources. Only 53 are sourced from `Maheswara660/fastfetch`, verified against upstream commit `2df4f8b`; the remaining 362 have no traceable upstream artist or license. Third-party artwork remains the property of its creators. For credit or removal requests, [open an issue](https://github.com/Mohit-Bhole/fastfetch-atelier/issues).
   - **53 stickers (`001.png`–`210.png`, sparse set):** [Maheswara660/fastfetch](https://github.com/Maheswara660/fastfetch/tree/main/images), commit `2df4f8b`.
   - **42 stickers (`211.png`–`252.png`):** maintainer's personal collection, added in commit `4f9eaea`.
   - **320 stickers (`253.png`–`572.png`):** added through historical [PR #1](https://github.com/Mohit-Bhole/fastfetch-stickers/pull/1) (commit `9c52a2d`).
-- **ASCII/ANSI artwork:** See [`assets/ascii/CREDITS.md`](assets/ascii/CREDITS.md) for per-file attribution and licenses.
+- **ASCII/ANSI artwork (not covered by MIT):** See [`assets/ascii/CREDITS.md`](assets/ascii/CREDITS.md) for per-file attribution and licenses.
   - FastFetch logos: MIT.
   - NNBnh ANSI artwork: GPL-3.0.
   - Roy/SAC artwork: Free Art License 1.3. Original CP437 files are preserved under `assets/ascii-originals/roy/`.

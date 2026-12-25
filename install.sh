@@ -552,6 +552,19 @@ if ! download_file "$BASE_URL/$SUMS_FILE" "$STAGE/dl/$SUMS_FILE"; then
   exit 1
 fi
 
+# Reject sticker requests immediately if this release does not ship sticker assets
+if $ALL_STICKERS && [[ -z "$(lookup_expected_sha "$STAGE/dl/$SUMS_FILE" "$STICKERS_TAR")" ]]; then
+  echo "Error: Sticker assets are not included in this release ($VERSION)." >&2
+  exit 1
+fi
+if ((${#STICKER_IDS[@]} > 0)); then
+  has_any_sticker="$(awk '{ sub(/\r$/, ""); if ($2 ~ /^sticker-.*\.png$/) { print "yes"; exit } }' "$STAGE/dl/$SUMS_FILE")"
+  if [[ "$has_any_sticker" != "yes" ]]; then
+    echo "Error: Sticker assets are not included in this release ($VERSION)." >&2
+    exit 1
+  fi
+fi
+
 # 1. Core package
 echo "Downloading $CORE_TAR..."
 if ! download_file "$BASE_URL/$CORE_TAR" "$STAGE/dl/$CORE_TAR"; then
@@ -570,6 +583,9 @@ tar -xzf "$STAGE/dl/$CORE_TAR" -C "$STAGE/extract-core"
 
 # Stage core files into $STAGE/out
 install -m 0755 "$STAGE/extract-core/launch.sh" "$STAGE/out/launch.sh"
+if [[ -f "$STAGE/extract-core/LICENSE" ]]; then
+  install -m 0644 "$STAGE/extract-core/LICENSE" "$STAGE/out/LICENSE"
+fi
 
 find_preset_in_core() {
   local name="$1"

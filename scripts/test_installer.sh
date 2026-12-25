@@ -164,8 +164,9 @@ fi
 bash "$BUILDER" \
   --version "$TEST_VERSION" \
   --out-dir "$RELEASE_DIR" \
+  --include-stickers \
   --runtime-stickers-dir "$RUNTIME_DIR" >/dev/null
-ok "scripts/build_release.sh built and validated $TEST_VERSION"
+ok "scripts/build_release.sh --include-stickers built and validated $TEST_VERSION"
 
 PORT_FILE="$TMP/good.port"
 start_http_server "$RELEASE_DIR" "$PORT_FILE" SERVER_PID
@@ -190,6 +191,7 @@ INSTALL_DIR="$TMP/install-selective"
   --ascii-category logos >/dev/null
 
 if [[ -x "$INSTALL_DIR/launch.sh" \
+  && -f "$INSTALL_DIR/LICENSE" \
   && -f "$INSTALL_DIR/.installed-manifest" \
   && -f "$INSTALL_DIR/.default-config" \
   && -f "$INSTALL_DIR/configs/minimal.jsonc" \
@@ -559,6 +561,7 @@ RED_OUT="$TMP/reduced-out"
 mkdir -p "$RED_REPO/scripts" "$RED_REPO/configs" "$RED_REPO/assets/ascii/logos" "$RED_REPO/assets/ascii/licenses" "$RED_RT/images"
 cp "$BUILDER" "$RED_REPO/scripts/build_release.sh"
 chmod +x "$RED_REPO/scripts/build_release.sh"
+cp "$REPO_ROOT/LICENSE" "$RED_REPO/LICENSE"
 cp "$REPO_ROOT/launch.sh" "$RED_REPO/launch.sh"
 cp "$REPO_ROOT/config.jsonc" "$REPO_ROOT/startup.jsonc" "$REPO_ROOT/configs.json" "$RED_REPO/"
 cp "$REPO_ROOT/configs/"*.jsonc "$RED_REPO/configs/"
@@ -572,14 +575,14 @@ printf 'PNG2' > "$RED_RT/images/002.png"
 printf '{"directory":"images","maxDimension":768,"count":2,"stickers":[{"name":"001.png","path":"images/001.png"},{"name":"002.png","path":"images/002.png"}]}\n' > "$RED_RT/stickers.json"
 cp "$RED_RT/stickers.json" "$RED_REPO/stickers.json"
 
-if bash "$RED_REPO/scripts/build_release.sh" --version v0.0.1-red --out-dir "$RED_OUT" --runtime-stickers-dir "$RED_RT" >/dev/null 2>"$TMP/red.err"; then
-  ok "build_release.sh succeeds on reduced 2-sticker / 2-ASCII fixture"
+if bash "$RED_REPO/scripts/build_release.sh" --version v0.0.1-red --out-dir "$RED_OUT" --include-stickers --runtime-stickers-dir "$RED_RT" >/dev/null 2>"$TMP/red.err"; then
+  ok "build_release.sh --include-stickers succeeds on reduced 2-sticker / 2-ASCII fixture"
 else
   bad "build_release.sh failed on reduced fixture: $(cat "$TMP/red.err")"
 fi
 
 printf '{"count":0,"stickers":[]}\n' > "$RED_REPO/stickers.json"
-if bash "$RED_REPO/scripts/build_release.sh" --version v0.0.1-zero --out-dir "$TMP/zero-out" --runtime-stickers-dir "$RED_RT" >/dev/null 2>"$TMP/zero.err"; then
+if bash "$RED_REPO/scripts/build_release.sh" --version v0.0.1-zero --out-dir "$TMP/zero-out" --include-stickers --runtime-stickers-dir "$RED_RT" >/dev/null 2>"$TMP/zero.err"; then
   bad "build_release.sh should fail when manifest count is zero"
 elif grep -q "count must be > 0" "$TMP/zero.err"; then
   ok "build_release.sh rejects zero manifest count"
@@ -588,13 +591,64 @@ else
 fi
 
 printf '{broken json\n' > "$RED_REPO/stickers.json"
-if bash "$RED_REPO/scripts/build_release.sh" --version v0.0.1-bad --out-dir "$TMP/badjson-out" --runtime-stickers-dir "$RED_RT" >/dev/null 2>"$TMP/badjson.err"; then
+if bash "$RED_REPO/scripts/build_release.sh" --version v0.0.1-bad --out-dir "$TMP/badjson-out" --include-stickers --runtime-stickers-dir "$RED_RT" >/dev/null 2>"$TMP/badjson.err"; then
   bad "build_release.sh should fail when manifest is unreadable"
 elif grep -q "Failed to read manifest" "$TMP/badjson.err"; then
   ok "build_release.sh rejects unreadable manifest"
 else
   bad "build_release.sh unreadable manifest unexpected error: $(cat "$TMP/badjson.err")"
 fi
+
+# Regression: default build_release.sh excludes stickers; install.sh rejects --stickers/--all-stickers cleanly
+NO_STK_REL="$TMP/release-no-stickers/$TEST_VERSION"
+if bash "$BUILDER" --version "$TEST_VERSION" --out-dir "$NO_STK_REL" >/dev/null 2>"$TMP/nostk-build.err"; then
+  nostk_pngs="$(find "$NO_STK_REL" -maxdepth 1 -type f -name 'sticker-*.png' | wc -l)"
+  nostk_sums="$(wc -l < "$NO_STK_REL/SHA256SUMS.txt")"
+  if ((nostk_pngs == 0 && nostk_sums == 2)) && [[ ! -e "$NO_STK_REL/fastfetch-atelier-stickers-runtime-768-${TEST_VERSION}.tar.gz" ]]; then
+    ok "default build_release.sh excludes sticker archive and individual PNGs"
+  else
+    bad "default build_release.sh included unexpected sticker files (pngs=$nostk_pngs, sums=$nostk_sums)"
+  fi
+else
+  bad "default build_release.sh failed: $(cat "$TMP/nostk-build.err")"
+fi
+
+NOSTK_PORT_FILE="$TMP/nostk.port"
+NOSTK_PID=""
+start_http_server "$NO_STK_REL" "$NOSTK_PORT_FILE" NOSTK_PID
+NOSTK_URL="http://127.0.0.1:$(<"$NOSTK_PORT_FILE")"
+
+NOSTK_INSTALL="$TMP/nostk-install"
+if "${RUN_ENV[@]}" bash "$INSTALLER" --version "$TEST_VERSION" --base-url "$NOSTK_URL" --dir "$NOSTK_INSTALL" --config ascii --ascii-category logos >/dev/null 2>"$TMP/nostk-ok.err"; then
+  if [[ -f "$NOSTK_INSTALL/LICENSE" && -x "$NOSTK_INSTALL/launch.sh" ]]; then
+    ok "core + ASCII install from no-stickers release includes LICENSE"
+  else
+    bad "no-stickers install missing LICENSE or launch.sh"
+  fi
+else
+  bad "core + ASCII install from no-stickers release failed: $(cat "$TMP/nostk-ok.err")"
+fi
+
+NOSTK_ALL="$TMP/nostk-all"
+if "${RUN_ENV[@]}" bash "$INSTALLER" --version "$TEST_VERSION" --base-url "$NOSTK_URL" --dir "$NOSTK_ALL" --all-stickers >/dev/null 2>"$TMP/nostk-all.err"; then
+  bad "--all-stickers should fail on release without stickers"
+elif [[ ! -e "$NOSTK_ALL" ]] && grep -q "not included in this release" "$TMP/nostk-all.err"; then
+  ok "--all-stickers fails cleanly before changes when stickers absent"
+else
+  bad "unexpected --all-stickers error: $(cat "$TMP/nostk-all.err")"
+fi
+
+NOSTK_ONE="$TMP/nostk-one"
+if "${RUN_ENV[@]}" bash "$INSTALLER" --version "$TEST_VERSION" --base-url "$NOSTK_URL" --dir "$NOSTK_ONE" --stickers 253 >/dev/null 2>"$TMP/nostk-one.err"; then
+  bad "--stickers should fail on release without stickers"
+elif [[ ! -e "$NOSTK_ONE" ]] && grep -q "not included in this release" "$TMP/nostk-one.err"; then
+  ok "--stickers fails cleanly before changes when stickers absent"
+else
+  bad "unexpected --stickers error: $(cat "$TMP/nostk-one.err")"
+fi
+
+kill "$NOSTK_PID" 2>/dev/null || true
+wait "$NOSTK_PID" 2>/dev/null || true
 
 echo "=== Summary: $PASS passed, $FAIL failed ==="
 ((FAIL == 0))
