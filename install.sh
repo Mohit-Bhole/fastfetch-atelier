@@ -668,6 +668,40 @@ fi
 
 # --- Commit staged files into INSTALL_DIR ---
 mkdir -p -- "$INSTALL_DIR"
+real_install="$(cd -- "$INSTALL_DIR" && pwd -P)"
+
+# Pre-flight: reject any staged destination whose parent path traverses a symlink
+# or resolves outside real_install before modifying anything.
+ensure_dest_in_install_dir() {
+  local rel="$1" root="$2"
+  local cur="$root"
+  local IFS='/'
+  local -a parts=()
+  read -r -a parts <<< "$rel"
+  local i last_idx=$(( ${#parts[@]} - 1 )) part real_dest
+  for i in "${!parts[@]}"; do
+    part="${parts[$i]}"
+    [[ -n "$part" ]] || continue
+    cur="$cur/$part"
+    if ((i < last_idx)) && [[ -L "$cur" ]]; then
+      echo "Error: Refusing to write through symlinked directory: $rel" >&2
+      exit 1
+    fi
+  done
+  if command -v realpath >/dev/null 2>&1; then
+    real_dest="$(realpath -m -- "$root/$rel")"
+    if [[ "$real_dest" != "$root"/* ]]; then
+      echo "Error: Refusing to write outside install directory: $rel" >&2
+      exit 1
+    fi
+  fi
+}
+
+while IFS= read -r -d '' staged_file; do
+  rel="${staged_file#"$STAGE/out/"}"
+  ensure_dest_in_install_dir "$rel" "$real_install"
+done < <(find "$STAGE/out" -type f -print0 | LC_ALL=C sort -z)
+
 declare -A NEW_FILE_HASHES=()
 # Keep existing tracked hashes (for previously installed files not part of this run)
 if ((${#OLD_FILE_HASHES[@]} > 0)); then

@@ -350,5 +350,31 @@ else
   bad "--uninstall removed or damaged unowned user files"
 fi
 
+echo "=== 7. Regression Tests ==="
+SYM_INST="$TMP/sym-install"
+OUT_TARGET="$TMP/outside-target"
+mkdir -p "$OUT_TARGET"
+"${RUN_ENV[@]}" bash "$INSTALLER" \
+  --version "$TEST_VERSION" \
+  --base-url "$BASE_URL" \
+  --dir "$SYM_INST" \
+  --config minimal >/dev/null
+rm -rf "$SYM_INST/configs"
+ln -s "$OUT_TARGET" "$SYM_INST/configs"
+if "${RUN_ENV[@]}" bash "$INSTALLER" \
+  --version "$TEST_VERSION" \
+  --base-url "$BASE_URL" \
+  --dir "$SYM_INST" \
+  --config detailed \
+  >/dev/null 2>"$TMP/sym.err"; then
+  bad "symlinked subdirectory should have been rejected"
+else
+  if [[ ! -e "$OUT_TARGET/detailed.jsonc" ]] && grep -q "symlinked directory" "$TMP/sym.err"; then
+    ok "blocked symlinked subdirectory write outside --dir"
+  else
+    bad "unexpected symlinked subdirectory failure: $(cat "$TMP/sym.err")"
+  fi
+fi
+
 echo "=== Summary: $PASS passed, $FAIL failed ==="
 ((FAIL == 0))
