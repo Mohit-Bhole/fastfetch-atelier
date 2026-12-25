@@ -395,5 +395,24 @@ else
   bad "--uninstall without realpath damaged install (manifest/launch.sh missing)"
 fi
 
+# Regression 3: missing realpath must not bypass ~/.config/fastfetch guard, and subdirectories are blocked
+mkdir -p "$TEST_CONFIG/fastfetch"
+if env -i "PATH=$NOREAL_BIN" "HOME=$TEST_HOME" "XDG_CONFIG_HOME=$TEST_CONFIG" "XDG_STATE_HOME=$TEST_STATE" \
+  bash "$INSTALLER" --dry-run --dir "$TEST_CONFIG/fastfetch/" \
+  >/dev/null 2>"$TMP/noreal-guard.err"; then
+  bad "missing realpath should not bypass ~/.config/fastfetch guard"
+else
+  ok "missing realpath blocked before ~/.config/fastfetch guard"
+fi
+
+if "${RUN_ENV[@]}" bash "$INSTALLER" --dry-run --dir "$TEST_CONFIG/fastfetch/sub" \
+  >/dev/null 2>"$TMP/subdir-guard.err"; then
+  bad "subdirectory of ~/.config/fastfetch should be blocked"
+elif grep -q "Refusing to install" "$TMP/subdir-guard.err"; then
+  ok "blocked install into subdirectory of ~/.config/fastfetch"
+else
+  bad "unexpected ~/.config/fastfetch subdir error: $(cat "$TMP/subdir-guard.err")"
+fi
+
 echo "=== Summary: $PASS passed, $FAIL failed ==="
 ((FAIL == 0))

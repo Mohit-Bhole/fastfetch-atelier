@@ -210,15 +210,14 @@ if [[ ! "$BASE_URL" =~ ^https?:// ]]; then
   exit 1
 fi
 
-# Never overwrite ~/.config/fastfetch
-if command -v realpath >/dev/null 2>&1; then
-  abs_install="$(realpath -m -- "$INSTALL_DIR")"
-  abs_user_ff="$(realpath -m -- "${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch")"
-else
-  abs_install="$INSTALL_DIR"
-  abs_user_ff="${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch"
+# Never overwrite ~/.config/fastfetch or any subdirectory inside it
+if ! command -v realpath >/dev/null 2>&1; then
+  echo "Error: Required tool 'realpath' not found (cannot safely verify install directory)." >&2
+  exit 1
 fi
-if [[ "$abs_install" == "$abs_user_ff" ]]; then
+abs_install="$(realpath -m -- "$INSTALL_DIR")"
+abs_user_ff="$(realpath -m -- "${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch")"
+if [[ "$abs_install" == "$abs_user_ff" || "$abs_install" == "$abs_user_ff"/* ]]; then
   echo "Error: Refusing to install into existing FastFetch config directory: $abs_user_ff" >&2
   echo "Choose a dedicated directory (default: \${XDG_DATA_HOME:-\$HOME/.local/share}/fastfetch-atelier)." >&2
   exit 1
