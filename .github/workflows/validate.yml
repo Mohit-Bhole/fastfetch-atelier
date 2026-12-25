@@ -22,6 +22,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y shellcheck
       - name: Run full repository validation
         run: bash scripts/test_configs.sh
+      - name: Run end-to-end installer test
+        run: bash scripts/test_installer.sh
 
   distro-matrix:
     name: Distro Compatibility (${{ matrix.distro }})
