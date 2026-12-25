@@ -430,5 +430,31 @@ else
   bad "missing install command failed late: $(cat "$TMP/noinst.err")"
 fi
 
+# Regression 6: archive entry containing newline must be rejected by validate_archive_safe
+NL_RELEASE="$TMP/nl-release"
+cp -R "$RELEASE_DIR" "$NL_RELEASE"
+python3 - "$NL_RELEASE/fastfetch-atelier-core-${TEST_VERSION}.tar.gz" <<'PY'
+import io, sys, tarfile
+with tarfile.open(sys.argv[1], "w:gz") as tf:
+    info = tarfile.TarInfo(name="safe\nevil.txt")
+    info.size = 4
+    tf.addfile(info, io.BytesIO(b"evil"))
+PY
+(cd -- "$NL_RELEASE" && sha256sum -- "fastfetch-atelier-core-${TEST_VERSION}.tar.gz" "fastfetch-atelier-stickers-runtime-768-${TEST_VERSION}.tar.gz" "fastfetch-atelier-ascii-pack-${TEST_VERSION}.tar.gz" sticker-*.png | LC_ALL=C sort -k2) > "$NL_RELEASE/SHA256SUMS.txt"
+NL_PORT_FILE="$TMP/nl.port"
+NL_PID=""
+start_http_server "$NL_RELEASE" "$NL_PORT_FILE" NL_PID
+NL_URL="http://127.0.0.1:$(<"$NL_PORT_FILE")"
+if "${RUN_ENV[@]}" bash "$INSTALLER" --version "$TEST_VERSION" --base-url "$NL_URL" --dir "$TMP/nl-install" \
+  >/dev/null 2>"$TMP/nl.err"; then
+  bad "archive entry with newline should have been rejected"
+elif grep -q "Unsafe path" "$TMP/nl.err"; then
+  ok "rejected archive entry containing newline"
+else
+  bad "unexpected newline archive error: $(cat "$TMP/nl.err")"
+fi
+kill "$NL_PID" 2>/dev/null || true
+wait "$NL_PID" 2>/dev/null || true
+
 echo "=== Summary: $PASS passed, $FAIL failed ==="
 ((FAIL == 0))

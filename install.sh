@@ -296,11 +296,15 @@ validate_archive_safe() {
 
   while IFS= read -r path; do
     [[ -n "$path" ]] || continue
+    if [[ "$path" == *'\n'* || "$path" == *'\r'* ]]; then
+      echo "Error: Unsafe path '$path' in archive $(basename "$archive")" >&2
+      exit 1
+    fi
     is_safe_relpath "$path" || {
       echo "Error: Unsafe path '$path' in archive $(basename "$archive")" >&2
       exit 1
     }
-  done < <(tar -tzf "$archive")
+  done < <(tar --quoting-style=escape -tzf "$archive")
 
   while IFS= read -r line; do
     [[ -n "$line" ]] || continue
