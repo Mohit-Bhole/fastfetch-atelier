@@ -452,11 +452,15 @@ if $DO_UPDATE; then
   if [[ -z "$DEFAULT_PRESET" && -n "$OLD_DEFAULT_PRESET" ]]; then
     DEFAULT_PRESET="$OLD_DEFAULT_PRESET"
   fi
-  if ! $ALL_STICKERS && ((${#STICKER_IDS[@]} == 0)); then
-    if $OLD_ALL_STICKERS; then
+  if ! $ALL_STICKERS; then
+    if ((${#STICKER_IDS[@]} == 0)) && $OLD_ALL_STICKERS; then
       ALL_STICKERS=true
     elif [[ -n "$OLD_STICKERS_CSV" ]]; then
-      split_csv_into "$OLD_STICKERS_CSV" STICKER_IDS
+      old_stks=()
+      split_csv_into "$OLD_STICKERS_CSV" old_stks
+      for s in "${old_stks[@]}"; do
+        add_unique "$s" STICKER_IDS
+      done
     fi
   fi
   if ((${#ASCII_CATEGORIES[@]} == 0)) && [[ -n "$OLD_ASCII_CATS_CSV" ]]; then

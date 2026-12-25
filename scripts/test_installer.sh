@@ -456,5 +456,20 @@ fi
 kill "$NL_PID" 2>/dev/null || true
 wait "$NL_PID" 2>/dev/null || true
 
+# Regression 11: --update --stickers <new> preserves previously saved sticker IDs
+UPD_MERGE_DIR="$TMP/upd-merge-stk"
+"${RUN_ENV[@]}" bash "$INSTALLER" \
+  --version "$TEST_VERSION" --base-url "$BASE_URL" --dir "$UPD_MERGE_DIR" \
+  --config minimal --stickers 253 >/dev/null
+"${RUN_ENV[@]}" bash "$INSTALLER" \
+  --update --version "$TEST_VERSION" --base-url "$BASE_URL" --dir "$UPD_MERGE_DIR" \
+  --stickers 572 >/dev/null
+saved_stks="$(grep '^stickers=' "$UPD_MERGE_DIR/.installed-manifest" || true)"
+if [[ "$saved_stks" == *"253"* && "$saved_stks" == *"572"* ]]; then
+  ok "--update --stickers merges previously saved sticker IDs"
+else
+  bad "--update --stickers dropped saved IDs: $saved_stks"
+fi
+
 echo "=== Summary: $PASS passed, $FAIL failed ==="
 ((FAIL == 0))
