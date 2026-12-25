@@ -1230,6 +1230,13 @@
   }
 
   // Upload / Add Sticker
+  let lastUploadThumbUrl = null;
+
+  function isSafeUploadName(name) {
+    if (!name || name === "." || name === "..") return false;
+    return !name.includes("/") && !name.includes("\\") && !name.includes("..");
+  }
+
   function handleFiles(files) {
     const valid = [...files].filter((f) => f.type.startsWith("image/"));
     if (!valid.length) {
@@ -1238,7 +1245,9 @@
     }
     state.uploadQueue = valid;
     const first = valid[0];
-    el.uploadThumb.src = URL.createObjectURL(first);
+    if (lastUploadThumbUrl) URL.revokeObjectURL(lastUploadThumbUrl);
+    lastUploadThumbUrl = URL.createObjectURL(first);
+    el.uploadThumb.src = lastUploadThumbUrl;
     el.uploadFilename.value = first.name;
     el.uploadPreviewWrap.classList.remove("hidden");
     el.uploadQueueNote.classList.toggle("hidden", valid.length <= 1);
@@ -1298,6 +1307,9 @@
       for (let i = 0; i < state.uploadQueue.length; i++) {
         const file = state.uploadQueue[i];
         const rawName = i === 0 ? el.uploadFilename.value.trim() || file.name : file.name;
+        if (!isSafeUploadName(rawName)) {
+          throw new Error(`Invalid filename: ${rawName}`);
+        }
         const prepared = await prepareFileBytes(file, rawName, convertPng);
 
         if (state.token && state.repo) {
