@@ -538,5 +538,18 @@ else
   bad "interrupted commit left $s1_leftovers temporary file(s)"
 fi
 
+# Regression S7: malformed manifest line 'file|onlyonefield' must be rejected
+S7_DIR="$TMP/s7-corrupt-mf"
+mkdir -p "$S7_DIR"
+printf 'version=v1.0.0\nfile|onlyonefield\n' > "$S7_DIR/.installed-manifest"
+printf 'USER_DATA\n' > "$S7_DIR/onlyonefield"
+if "${RUN_ENV[@]}" bash "$INSTALLER" --uninstall --dir "$S7_DIR" >/dev/null 2>"$TMP/s7.err"; then
+  bad "malformed manifest line should have been rejected"
+elif [[ -f "$S7_DIR/onlyonefield" ]] && grep -q "Malformed" "$TMP/s7.err"; then
+  ok "malformed manifest line rejected and user file preserved"
+else
+  bad "unexpected malformed manifest behavior: $(cat "$TMP/s7.err")"
+fi
+
 echo "=== Summary: $PASS passed, $FAIL failed ==="
 ((FAIL == 0))

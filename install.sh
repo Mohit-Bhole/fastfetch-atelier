@@ -342,8 +342,16 @@ load_installed_manifest() {
       ascii_files=*) OLD_ASCII_FILES_CSV="${line#ascii_files=}" ;;
       file\|*)
         rest="${line#file|}"
+        if [[ "$rest" != *"|"* ]]; then
+          echo "Error: Malformed entry in $MANIFEST_NAME: $line" >&2
+          exit 1
+        fi
         hash="${rest%%|*}"
         rel="${rest#*|}"
+        if [[ ! "$hash" =~ ^[0-9a-fA-F]{64}$ ]]; then
+          echo "Error: Malformed checksum in $MANIFEST_NAME: $line" >&2
+          exit 1
+        fi
         if [[ -n "$rel" ]] && is_safe_relpath "$rel"; then
           OLD_FILE_HASHES["$rel"]="$hash"
         else
