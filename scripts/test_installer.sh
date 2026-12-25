@@ -495,5 +495,25 @@ fi
 kill "$CRLF_PID" 2>/dev/null || true
 wait "$CRLF_PID" 2>/dev/null || true
 
+# Regression 18: build_release.sh --validate-only must reject archives containing symlinks
+SYM_REL="$TMP/sym-release"
+cp -R "$RELEASE_DIR" "$SYM_REL"
+python3 - "$SYM_REL/fastfetch-atelier-core-${TEST_VERSION}.tar.gz" <<'PY'
+import sys, tarfile
+with tarfile.open(sys.argv[1], "w:gz") as tf:
+    info = tarfile.TarInfo(name="evil-link")
+    info.type = tarfile.SYMTYPE
+    info.linkname = "/etc/hostname"
+    tf.addfile(info)
+PY
+(cd -- "$SYM_REL" && sha256sum -- "fastfetch-atelier-core-${TEST_VERSION}.tar.gz" "fastfetch-atelier-stickers-runtime-768-${TEST_VERSION}.tar.gz" "fastfetch-atelier-ascii-pack-${TEST_VERSION}.tar.gz" sticker-*.png | LC_ALL=C sort -k2) > "$SYM_REL/SHA256SUMS.txt"
+if bash "$BUILDER" --version "$TEST_VERSION" --out-dir "$SYM_REL" --validate-only >/dev/null 2>"$TMP/symrel.err"; then
+  bad "build_release.sh --validate-only should reject symlink entry"
+elif grep -q "non-regular entry" "$TMP/symrel.err"; then
+  ok "build_release.sh --validate-only rejects symlink entries"
+else
+  bad "unexpected build_release.sh symlink error: $(cat "$TMP/symrel.err")"
+fi
+
 echo "=== Summary: $PASS passed, $FAIL failed ==="
 ((FAIL == 0))

@@ -108,7 +108,21 @@ make_repro_tar() {
 
 check_archive_paths_safe() {
   local archive="$1"
-  local entry
+  local listing line mode entry
+
+  if ! listing="$(tar -tvzf "$archive" 2>&1)"; then
+    echo "Validation FAILED: unreadable archive $(basename "$archive")" >&2
+    exit 1
+  fi
+  while IFS= read -r line; do
+    [[ -n "$line" ]] || continue
+    mode="${line:0:1}"
+    if [[ "$mode" != "-" && "$mode" != "d" ]]; then
+      echo "Validation FAILED: non-regular entry (type '$mode') in $(basename "$archive"): $line" >&2
+      exit 1
+    fi
+  done <<< "$listing"
+
   while IFS= read -r entry; do
     if [[ -z "$entry" ]]; then
       continue
@@ -127,7 +141,7 @@ check_archive_paths_safe() {
         exit 1
         ;;
     esac
-  done < <(tar -tzf "$archive")
+  done < <(tar --quoting-style=escape -tzf "$archive")
 }
 
 CORE_TAR="fastfetch-atelier-core-${VERSION}.tar.gz"
