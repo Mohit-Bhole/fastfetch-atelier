@@ -138,6 +138,15 @@
     snackTimer = setTimeout(() => el.snackbar.classList.remove("show"), 3000);
   }
 
+  async function copyText(text, successMsg, failMsg = "Clipboard copy failed") {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(successMsg);
+    } catch {
+      toast(failMsg);
+    }
+  }
+
   function formatBytes(bytes) {
     if (!bytes && bytes !== 0) return "—";
     if (bytes < 1024) return `${bytes} B`;
@@ -618,8 +627,7 @@
         e.stopPropagation();
         try {
           const txt = await fetchAsciiText(item);
-          await navigator.clipboard.writeText(txt);
-          toast(`Copied ${item.name}`);
+          await copyText(txt, `Copied ${item.name}`, `Failed to copy ${item.name}`);
         } catch {
           toast(`Failed to copy ${item.name}`);
         }
@@ -789,8 +797,7 @@
         e.stopPropagation();
         try {
           const txt = await fetchConfigText(item);
-          await navigator.clipboard.writeText(txt);
-          toast(`Copied ${item.filename}`);
+          await copyText(txt, `Copied ${item.filename}`, `Failed to copy ${item.filename}`);
         } catch {
           toast(`Failed to copy ${item.filename}`);
         }
@@ -1142,6 +1149,9 @@
 
     el.previewImage.onload = () => {
       el.metaDims.textContent = `${el.previewImage.naturalWidth} × ${el.previewImage.naturalHeight} px`;
+    };
+    el.previewImage.onerror = () => {
+      el.metaDims.textContent = "Unavailable";
     };
 
     el.configSnippet.textContent = JSON.stringify(
@@ -1508,16 +1518,16 @@
       if (!state.configsFiltered.length) return;
       openConfigModal((state.configModalIndex + 1) % state.configsFiltered.length);
     });
-    $("copyConfigCmdBtn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText($("cfgRunCmd").textContent);
-      toast("Command copied");
-    });
+    $("copyConfigCmdBtn").addEventListener("click", () => copyText($("cfgRunCmd").textContent, "Command copied"));
     const copyCurrentCfgSrc = async () => {
       const item = state.configsFiltered[state.configModalIndex];
       if (!item) return;
-      const txt = await fetchConfigText(item);
-      await navigator.clipboard.writeText(txt);
-      toast(`Copied ${item.filename}`);
+      try {
+        const txt = await fetchConfigText(item);
+        await copyText(txt, `Copied ${item.filename}`, `Failed to copy ${item.filename}`);
+      } catch {
+        toast(`Failed to copy ${item.filename}`);
+      }
     };
     $("copyConfigModalSrcBtn").addEventListener("click", copyCurrentCfgSrc);
     $("configModalCopyBtn").addEventListener("click", copyCurrentCfgSrc);
@@ -1543,16 +1553,16 @@
       if (!state.asciiFiltered.length) return;
       openAsciiModal((state.asciiModalIndex + 1) % state.asciiFiltered.length);
     });
-    $("copyAsciiConfigBtn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText($("asciiConfigSnippet").textContent);
-      toast("Fastfetch config copied");
-    });
+    $("copyAsciiConfigBtn").addEventListener("click", () => copyText($("asciiConfigSnippet").textContent, "Fastfetch config copied"));
     $("asciiCopyRawBtn").addEventListener("click", async () => {
       const item = state.asciiFiltered[state.asciiModalIndex];
       if (!item) return;
-      const txt = await fetchAsciiText(item);
-      await navigator.clipboard.writeText(txt);
-      toast(`Copied ${item.name}`);
+      try {
+        const txt = await fetchAsciiText(item);
+        await copyText(txt, `Copied ${item.name}`, `Failed to copy ${item.name}`);
+      } catch {
+        toast(`Failed to copy ${item.name}`);
+      }
     });
     $("asciiDownloadBtn").addEventListener("click", async () => {
       const item = state.asciiFiltered[state.asciiModalIndex];
@@ -1644,10 +1654,7 @@
     });
     el.previewCopyImgBtn.addEventListener("click", copyCurrentImage);
     el.previewDeleteBtn.addEventListener("click", deleteCurrentFromRepo);
-    $("copyConfigBtn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText(el.configSnippet.textContent);
-      toast("Fastfetch config copied");
-    });
+    $("copyConfigBtn").addEventListener("click", () => copyText(el.configSnippet.textContent, "Fastfetch config copied"));
 
     document.querySelectorAll(".bg-pill").forEach((pill) => {
       pill.addEventListener("click", () => setPreviewBg(pill.dataset.bg));

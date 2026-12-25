@@ -66,6 +66,13 @@ assert.deepStrictEqual(readFavorites(), []);
 assert(!src.includes("~/.config/fastfetch/"), "Snippet still hardcodes ~/.config/fastfetch/");
 assert(!src.includes('"kitty-direct"'), "Snippet still uses kitty-direct instead of kitty");
 assert(src.includes("~/.local/share/fastfetch-atelier/"), "Snippet missing default install dir");
+
+// Regression 17: previewImage.onerror handler and guarded clipboard copy helper
+assert(src.includes("el.previewImage.onerror"), "Missing el.previewImage.onerror handler");
+const clipHelperMatch = src.match(/async function copyText\([\s\S]*?\n  \}/);
+assert(clipHelperMatch, "Missing guarded copyText() helper in app.js");
+const directClipCalls = src.match(/navigator\.clipboard\.writeText\(/g) || [];
+assert.strictEqual(directClipCalls.length, 1, `Expected only copyText() to call navigator.clipboard.writeText, found ${directClipCalls.length}`);
 console.log("  PASS: app.js ANSI, placeholder, and XSS checks");
 JS
 else
