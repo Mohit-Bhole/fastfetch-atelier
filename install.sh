@@ -420,7 +420,7 @@ if $DO_UNINSTALL; then
   # Remove empty subdirectories deepest-first
   if ((${#dirs_to_try[@]} > 0)); then
     while IFS= read -r d; do
-      [[ -d "$d" ]] && rmdir -- "$d" 2>/dev/null || true
+      if [[ -d "$d" ]]; then rmdir -- "$d" 2>/dev/null || true; fi
     done < <(printf '%s\n' "${dirs_to_try[@]}" | awk '{ print length($0) " " $0 }' | LC_ALL=C sort -rn | cut -d' ' -f2- | awk '!seen[$0]++')
   fi
   # Remove install root only if completely empty
