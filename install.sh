@@ -6,7 +6,7 @@ set -euo pipefail
 # extraction, rejects unsafe archive entries, and tracks installed files for
 # safe updates and uninstalls.
 
-REPO="Mohit-Bhole/fastfetch-stickers"
+REPO="Mohit-Bhole/fastfetch-atelier"
 DEFAULT_VERSION="v1.0.0"
 VERSION="$DEFAULT_VERSION"
 BASE_URL="${FASTFETCH_RELEASE_BASE_URL:-}"
