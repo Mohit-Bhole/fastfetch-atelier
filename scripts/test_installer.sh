@@ -515,5 +515,28 @@ else
   bad "unexpected build_release.sh symlink error: $(cat "$TMP/symrel.err")"
 fi
 
+# Regression S1: interrupted commit must clean up *.fftmp.* and manifest temp files
+S1_BIN="$TMP/s1-bin"
+mkdir -p "$S1_BIN"
+for tool in bash tar gzip sha256sum awk grep mktemp find sort install realpath rm rmdir mkdir dirname basename cut curl; do
+  tp="$(command -v "$tool" || true)"
+  if [[ -n "$tp" ]]; then ln -s "$tp" "$S1_BIN/$tool"; fi
+done
+cat > "$S1_BIN/mv" <<'EOF'
+#!/usr/bin/env bash
+exit 143
+EOF
+chmod +x "$S1_BIN/mv"
+S1_DIR="$TMP/s1-install"
+env -i "PATH=$S1_BIN" "HOME=$TEST_HOME" "XDG_CONFIG_HOME=$TEST_CONFIG" "XDG_STATE_HOME=$TEST_STATE" \
+  bash "$INSTALLER" --version "$TEST_VERSION" --base-url "$BASE_URL" --dir "$S1_DIR" --config minimal \
+  >/dev/null 2>&1 || true
+s1_leftovers="$(find "$S1_DIR" \( -name '*.fftmp.*' -o -name '*.tmp.*' \) 2>/dev/null | wc -l)"
+if ((s1_leftovers == 0)); then
+  ok "interrupted commit cleans up temporary files"
+else
+  bad "interrupted commit left $s1_leftovers temporary file(s)"
+fi
+
 echo "=== Summary: $PASS passed, $FAIL failed ==="
 ((FAIL == 0))

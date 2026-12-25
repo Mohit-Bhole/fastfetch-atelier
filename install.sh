@@ -528,7 +528,14 @@ fi
 
 # --- Staging workspace ---
 STAGE="$(mktemp -d -t ff-install-XXXXXX)"
-trap 'rm -rf "$STAGE"' EXIT
+PENDING_TMP_DEST=""
+PENDING_MF_TMP=""
+cleanup_stage() {
+  if [[ -n "$PENDING_TMP_DEST" ]]; then rm -f -- "$PENDING_TMP_DEST"; fi
+  if [[ -n "$PENDING_MF_TMP" ]]; then rm -f -- "$PENDING_MF_TMP"; fi
+  rm -rf "$STAGE"
+}
+trap cleanup_stage EXIT
 mkdir -p "$STAGE/dl" "$STAGE/out"
 
 echo "Downloading checksums ($SUMS_FILE) from $BASE_URL..."
@@ -758,8 +765,10 @@ while IFS= read -r -d '' staged_file; do
   mode="0644"
   [[ -x "$staged_file" ]] && mode="0755"
   tmp_dest="${dest}.fftmp.$$"
+  PENDING_TMP_DEST="$tmp_dest"
   install -m "$mode" "$staged_file" "$tmp_dest"
   mv -f -- "$tmp_dest" "$dest"
+  PENDING_TMP_DEST=""
   NEW_FILE_HASHES["$rel"]="$new_hash"
   installed_count=$((installed_count + 1))
 done < <(find "$STAGE/out" -type f -print0 | LC_ALL=C sort -z)
@@ -771,6 +780,7 @@ join_csv() {
 }
 
 mf_tmp="$INSTALL_DIR/${MANIFEST_NAME}.tmp.$$"
+PENDING_MF_TMP="$mf_tmp"
 {
   echo "version=$VERSION"
   [[ -n "$DEFAULT_PRESET" ]] && echo "default_preset=$DEFAULT_PRESET"
@@ -786,6 +796,7 @@ mf_tmp="$INSTALL_DIR/${MANIFEST_NAME}.tmp.$$"
   fi
 } > "$mf_tmp"
 mv -f -- "$mf_tmp" "$INSTALL_DIR/$MANIFEST_NAME"
+PENDING_MF_TMP=""
 
 echo ""
 echo "Installed FastFetch Atelier $VERSION into: $INSTALL_DIR"
